@@ -55,10 +55,9 @@ public class SesionController implements Serializable {
         if (user != null) {
             if (validador(dni)) {
                 try {
- 
+
                     // 1. Conectar a la base de datos
                     conn = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
-                    System.out.println("hola\n ");
                     // 2. Consulta para obtener el usuario por DNI
                     String sql = "SELECT PASSWD, ROL FROM USUARIO WHERE DNI = ?";
                     stmt = conn.prepareStatement(sql);
@@ -68,22 +67,29 @@ public class SesionController implements Serializable {
                     if (rs.next()) {
                         String storedPassword = rs.getString("PASSWD");
                         role = rs.getString("ROL");
-                        System.out.println("contraseña: " + storedPassword +"\n");
+                        System.out.println("contraseña: " + storedPassword + "\n");
                         // 3. Verificar contraseña
                         if (storedPassword.equals(password)) {
                             // Credenciales correctas
                             System.out.println("Role devuelto por servicio: " + role);
+                            this.usuarioActual = user; 
+                            
                             return role;
-                             // Coinciden
                         } else {
-                            // Contraseña incorrecta, devuelve el rol
+                            FacesContext.getCurrentInstance().addMessage(
+                                    null,
+                                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error de acceso",
+                                            "contraseña incorrecta."));
                             return null;
+
                         }
                     } else {
-                        // DNI no existe en la base de datos
-                        return null;
+                        FacesContext.getCurrentInstance().addMessage(
+                            null,
+                            new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error de acceso",
+                                    "Usuario no encontrado."));
+                    return null;
                     }
-
                 } catch (SQLException e) {
                     e.printStackTrace();
                     return null;
@@ -111,25 +117,8 @@ public class SesionController implements Serializable {
 
             }
 
-            // 2. Autenticación exitosa
-            this.usuarioActual = user;
-
-            // 3. Limpiar campos
-            this.dni = null;
-            this.password = null;
-
-            // MODIFICADO: Redirección forzada para asegurar la navegación a listado.xhtml
-            return "listado?faces-redirect=true";
-        } else {
-            // 4. Autenticación fallida: AÑADIR MENSAJE DE ERROR A JSF
-
-            FacesContext.getCurrentInstance().addMessage(
-                    null,
-                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error de acceso", "DNI o contraseña incorrectos."));
-
-            // Retornar NULL o "" para permanecer en la misma página y mostrar el mensaje
-            return null;
         }
+        return null;
     }
 
     private boolean validador(String dni2) {
@@ -151,6 +140,7 @@ public class SesionController implements Serializable {
 
         return letterPart == correctLetter;
     }
+
 
     /**
      * Invalida la sesión actual y redirige a la página de login.
@@ -177,15 +167,15 @@ public class SesionController implements Serializable {
     }
 
     public boolean isAdmin() {
-        return isLogged() && "ADMIN".equals(this.usuarioActual.getRol());
+        return isLogged() && "Administrador".equals(this.usuarioActual.getRol());
     }
 
     public boolean isTecnico() {
-        return isLogged() && "TECNICO".equals(this.usuarioActual.getRol());
+        return isLogged() && "Tecnico".equals(this.usuarioActual.getRol());
     }
 
     public boolean isUsuarioNormal() {
-        return isLogged() && "USUARIO".equals(this.usuarioActual.getRol());
+        return isLogged() && "Usuario".equals(this.usuarioActual.getRol());
     }
 
     // **********************************************

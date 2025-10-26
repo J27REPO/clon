@@ -1,34 +1,33 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
-"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html"
       xmlns:f="jakarta.faces.core"
-      xmlns:p="http://primefaces.org/ui">
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://java.sun.com/jsf/facelets">
+
 
 <h:head>
     <title>Gestión de Incidencias - Listado</title>
 </h:head>
 
 <h:body>
+    <!-- Growl de notificaciones -->
     <p:growl id="growl" showDetail="true" sticky="false" life="3000"/>
 
+    <!-- Menú dinámico según rol -->
     <h:form>
-        <p:panel header="Bienvenido, #{sesionController.usuarioActual.nombre}" style="margin-bottom: 20px;">
-            <h:outputText value="Rol: #{sesionController.usuarioActual.rol}" style="margin-right: 20px;"/>
-            <p:commandLink action="#{sesionController.logout}" value="Cerrar Sesión" style="float: right;" immediate="true"/>
-            <p:commandButton value="Nueva Incidencia" 
-                             action="#{incidenciasController.initCreacion}" 
-                             style="margin-left: 10px;"
-                             rendered="#{sesionController.isUsuarioNormal() or sesionController.isAdmin()}"/>
-        </p:panel>
+        <ui:include src="#{sesionController.isAdmin() ? '/templates/menu_admin.xhtml' : 
+                  sesionController.isTecnico() ? '/templates/menu_tecnico.xhtml' : 
+                  '/templates/menu_usuario.xhtml'}" />
+
     </h:form>
-    
+
+
+    <!-- Panel de listado de incidencias -->
     <p:panel header="Listado de Incidencias">
         <h:form>
             <p:dataTable var="inc" 
                          value="#{incidenciasController.listaIncidencias}" 
-                         emptyMessage="No hay incidencias que mostrar para su rol."
+                         emptyMessage="No hay incidencias que mostrar"
                          paginator="true" rows="10"
                          style="width: 100%;">
                 <p:column headerText="ID" width="50" sortBy="#{inc.id}">

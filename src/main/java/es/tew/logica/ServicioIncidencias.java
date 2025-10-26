@@ -52,7 +52,7 @@ public class ServicioIncidencias {
     // --- LÓGICA DE INCIDENCIA ---
 
     public IncidenciaDTO crearIncidencia(IncidenciaDTO incidencia) {
-        incidencia.setEstado("ABIERTA");
+        incidencia.setEstado("Abierta");
         
         // CORRECCIÓN: Capturamos la incidencia devuelta con el ID ya asignado.
         IncidenciaDTO incidenciaGuardada = incidenciaDAO.save(incidencia);
@@ -60,7 +60,7 @@ public class ServicioIncidencias {
         // Ahora usamos el objeto con el ID correcto para guardar el historial.
         HistorialEstadoDTO historial = new HistorialEstadoDTO();
         historial.setIncidencia(incidenciaGuardada);
-        historial.setEstadoNuevo("ABIERTA");
+        historial.setEstadoNuevo("Abierta");
         historial.setUsuario(incidenciaGuardada.getSolicitante());
         
         historialEstadoDAO.save(historial);
@@ -94,11 +94,11 @@ public class ServicioIncidencias {
         if (usuario == null) return null;
 
         switch (usuario.getRol()) {
-            case "ADMIN":
+            case "Administrador":
                 return incidenciaDAO.findAll();
-            case "TECNICO":
+            case "Tecnico":
                 return incidenciaDAO.findByTecnicoDni(usuario.getDni());
-            case "USUARIO":
+            case "Usuario":
                 return incidenciaDAO.findBySolicitanteDni(usuario.getDni());
             default:
                 return null;

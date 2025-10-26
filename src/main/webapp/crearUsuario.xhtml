@@ -1,5 +1,5 @@
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
-    xmlns:p="http://primefaces.org/ui" xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    xmlns:p="http://primefaces.org/ui" xmlns:ui="jakarta.faces.facelets">
 
 <h:head>
     <title>Dar de Alta Nuevo Usuario</title>
@@ -43,8 +43,11 @@
             </p:panelGrid>
 
             <div style="margin-top: 15px;">
-                <p:commandButton value="Crear Empleado" action="#{usuarioController.guardarEmpleado}"
-                    update="panelPassword msgs" icon="pi pi-check" style="margin-right: 10px;" />
+                <p:commandButton value="Crear Empleado" 
+                action="#{usuarioController.guardarEmpleado}"
+                update="msgs" icon="pi pi-check" 
+                style="margin-right: 10px;" />
+
 
                 <p:button value="Cancelar" outcome="/listado.xhtml" icon="pi pi-times"
                     styleClass="ui-button-secondary" />

@@ -58,8 +58,8 @@ public void init() {
             System.out.println("Empleado creado. Contraseña generada: " + contrasenaGenerada);
             System.out.println("rol generada: " + nuevoEmpleado.getRol());
             this.nuevoEmpleado = new UsuarioDTO();
-            // Mantener el nuevoEmpleado con la contraseña para mostrar en la vista
-            return null; // quedarse en la misma página
+            
+            return "/listadoUsuarios.xhtml?faces-redirect=true";
 
         } catch (Exception e) {
             e.printStackTrace();

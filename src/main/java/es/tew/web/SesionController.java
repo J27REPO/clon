@@ -32,7 +32,7 @@ public class SesionController implements Serializable {
     private String password;
 
     // Propiedad que mantiene el usuario autenticado en la sesión
-    private UsuarioDTO usuarioActual;
+    public static UsuarioDTO usuarioActual;
 
     /**
      * Intenta autenticar al usuario usando el DNI y la contraseña introducidos.

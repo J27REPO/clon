@@ -2,23 +2,35 @@ package es.tew.dao;
 
 import es.tew.dto.UsuarioDTO;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import jakarta.inject.Inject;
+import es.tew.web.SesionController;
+import es.tew.web.UsuarioController;
+
 
 /**
  * Implementación de UsuarioDAO utilizando JDBC.
  */
 public class UsuarioDaoJdbc implements UsuarioDAO {
-
+    @Inject
+    UsuarioController usuarioController;
     // Nombres de columnas para evitar errores de tipeo
     private static final String DNI = "DNI";
     private static final String NOMBRE = "NOMBRE";
     private static final String APELLIDOS = "APELLIDOS";
     private static final String PASSWD = "PASSWD";
     private static final String ROL = "ROL";
+
+
+    private static final String url = "jdbc:hsqldb:hsql://localhost/localDB";
+    private static final String USER = "SA";
+    private static final String PASSWORD = "";
 
     private UsuarioDTO mapRowToDTO(ResultSet rs) throws SQLException {
         UsuarioDTO user = new UsuarioDTO();
@@ -34,19 +46,29 @@ public class UsuarioDaoJdbc implements UsuarioDAO {
         String sql = "SELECT * FROM USUARIO WHERE DNI = ? AND PASSWD = ?";
         
         // CORREGIDO: La conexión NO se incluye en el try-with-resources
-        try (PreparedStatement ps = DAOFactory.getConnection().prepareStatement(sql)) {
+        try {
+            Class.forName("org.hsqldb.jdbc.JDBCDriver");
+        } catch (ClassNotFoundException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        try (Connection con = DriverManager.getConnection(url, USER, PASSWORD)) {
+           PreparedStatement ps= con.prepareStatement(sql);
             ps.setString(1, dni);
             ps.setString(2, password);
-            
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return mapRowToDTO(rs);
-                }
+            ResultSet rs=ps.executeQuery();
+            while(rs.next()){
+                SesionController.usuarioActual.setDni((String)rs.getString("DNI"));
+                SesionController.usuarioActual.setNombre((String)rs.getString("NOMBRE"));
+                SesionController.usuarioActual.setApellidos((String)rs.getString("APELLIDOS"));
+                SesionController.usuarioActual.setRol((String)rs.getString("ROL"));
+
             }
         } catch (SQLException e) {
             System.err.println("Error en findByDniAndPassword: " + e.getMessage());
             e.printStackTrace();
         }
+       
         return null;
     }
 

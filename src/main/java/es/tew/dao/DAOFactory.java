@@ -11,7 +11,7 @@ import java.sql.Statement;
 public abstract class DAOFactory {
 
     private static final String DRIVER = "org.hsqldb.jdbcDriver";
-    private static final String URL = "jdbc:hsqldb:mem:incidenciasDB;sql.syntax_ora=true";
+    private static final String URL = "jdbc:hsqldb:hsql://localhost/localDB";
     private static final String USER = "SA";
     private static final String PASSWORD = "";
     private static Connection connection = null;
@@ -19,6 +19,12 @@ public abstract class DAOFactory {
     static {
         try {
             Class.forName(DRIVER);
+            try {
+                Connection con = DriverManager.getConnection(URL, USER, PASSWORD);
+            } catch (SQLException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
         } catch (ClassNotFoundException e) {
             System.err.println("ERROR CRÍTICO: No se pudo cargar el driver de HSQLDB.");
             e.printStackTrace();
@@ -27,21 +33,10 @@ public abstract class DAOFactory {
 
     public static Connection getConnection() throws SQLException {
         if (connection == null || connection.isClosed()) {
-            initializeDatabase();
         }
         return connection;
     }
 
-    private static void initializeDatabase() {
-        try {
-            connection = DriverManager.getConnection(URL, USER, PASSWORD);
-            executeScript("data/LocalDB.script");
-        } catch (Exception e) {
-            System.err.println("ERROR FATAL al inicializar la BDD: " + e.getMessage());
-            connection = null;
-            throw new RuntimeException(e);
-        }
-    }
 
     private static void executeScript(String scriptPath) throws SQLException, IOException {
         try (InputStream is = DAOFactory.class.getClassLoader().getResourceAsStream(scriptPath)) {

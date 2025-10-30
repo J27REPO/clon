@@ -9,10 +9,7 @@
         <param-value>Development</param-value>
     </context-param>
 
-    <!-- AÑADE ESTE BLOQUE PARA REGISTRAR EL LISTENER -->
-    <listener>
-        <listener-class>es.tew.web.DatabaseInitializerListener</listener-class>
-    </listener>
+ 
 
     <!-- Configuración del Servlet de JSF -->
     <servlet>

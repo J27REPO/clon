@@ -4,52 +4,106 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.SQLException; // Es mejor ser específico
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 import es.tew.model.Usuario;
 
-public class UsuarioDaoImpl implements UsuarioDao {
-    // Los datos de conexión son correctos para HSQLDB standalone
-    private static final String URL = "jdbc:hsqldb:hsql://localhost/localDB";
-    private static final String USER = "SA";
-    private static final String PASSWORD = "";
+public class UsuarioDaoImpl implements UsuarioDAO{
 
     @Override
-    public Usuario findByDniAndPassword(String dni, String password) {
-        
-        String SQL = "SELECT * FROM USUARIOS WHERE DNI = ? AND PASSWD = ?";
-
+    public int saveUsuario(Usuario usuario) {
         try {
-            Class.forName("org.hsqldb.jdbcDriver");
-        } catch (ClassNotFoundException e) {
-            throw new RuntimeException("No se encontró el driver de HSQLDB", e);
-        }
+            Class.forName("org.hsqldb.jdbc.JDBCDriver");
+            try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement stmt = conn.prepareStatement(SQL)) {
+ PreparedStatement pstmt = con.prepareStatement(
+                 "INSERT INTO USUARIOS (DNI, PASSWD, ROL, NOMBRE,APELLIDOS) VALUES (?, ?, ?, ?,?)")) {
+
+            pstmt.setString(1, usuario.getDni());
+            pstmt.setString(2, usuario.getPassword());
+            pstmt.setString(3, usuario.getRol());
+            pstmt.setString(4, usuario.getNombre());
+            pstmt.setString(5, usuario.getApellidos());
+
             
-            stmt.setString(1, dni);
-            stmt.setString(2, password);
 
-            try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    Usuario usuario = new Usuario();
-                    usuario.setDni(rs.getString("DNI"));
-                    usuario.setNombre(rs.getString("NOMBRE"));
-                    usuario.setApellidos(rs.getString("APELLIDOS"));
-                    usuario.setPassword(rs.getString("PASSWD"));
-                    usuario.setRol(rs.getString("ROL"));
-                    
-                    return usuario; 
-                }
+            int resultado = pstmt.executeUpdate();
+            return resultado;
+
+            } catch (SQLException e) {
+                e.printStackTrace();
+                throw new RuntimeException(e);
             }
-        } catch (SQLException e) {
-             
-            e.printStackTrace();  
-            throw new RuntimeException("Error al consultar la base de datos", e);
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+            
+        }
+    }
+
+    @Override
+    public List<Usuario> getAllUsuarios() {
+        try {
+            Class.forName("org.hsqldb.jdbc.JDBCDriver");
+            try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
+                    Statement stmt = con.createStatement();) {
+                ResultSet rs = stmt.executeQuery("SELECT DNI,ROL,NOMBRE,APELLIDOS FROM USUARIOS");
+                List<Usuario> usuarios = new ArrayList<>();
+                while (rs.next()) {
+                    usuarios.add(new Usuario(rs.getString("DNI"), rs.getString("ROL"), rs.getString("NOMBRE"), rs.getString("APELLIDOS")));
+                    
+                        }
+                return usuarios;
+            } catch (SQLException e) {
+                e.printStackTrace();
+                throw new RuntimeException(e);
+            }
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+            
+        }
+    }
+    
+    public Optional<Usuario> getUsuarioLogin(Usuario loginUsuario){
+        if(loginUsuario==null || loginUsuario.getDni()==null || loginUsuario.getPassword()==null) {
+            return Optional.empty();
         }
         
-         
-        return null; 
+        try {
+            Class.forName("org.hsqldb.jdbc.JDBCDriver");
+            try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
+            PreparedStatement pstmt = con.prepareStatement(
+                "Select DNI,ROL,NOMBRE,APELLIDOS from USUARIOS where DNI=? and PASSWD=? ")) {
+                    pstmt.setString(1, loginUsuario.getDni());
+                    pstmt.setString(2, loginUsuario.getPassword());
+                    ResultSet rs = pstmt.executeQuery();
+                    if (rs.next()) {
+                        Usuario u = new Usuario();
+                        u.setDni(rs.getString("DNI"));
+                        u.setRol(rs.getString("ROL"));
+                        u.setNombre(rs.getString("NOMBRE"));
+                        u.setApellidos(rs.getString("APELLIDOS"));
+                        return Optional.of(u);
+            } }
+            catch (SQLException e) {
+                e.printStackTrace();
+                throw new RuntimeException(e);
+            }
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+            
+        }
+        return Optional.empty();
+
+
     }
 }
+
+    
+

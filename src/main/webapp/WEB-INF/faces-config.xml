@@ -16,7 +16,7 @@
         <from-view-id>/login.xhtml</from-view-id>
         
         <navigation-case>
-            <from-outcome>exitoLogin</from-outcome>
+            <from-outcome>exito</from-outcome>
             <to-view-id>/listado.xhtml</to-view-id>
             <redirect/>
         </navigation-case>

@@ -4,19 +4,19 @@ import java.io.Serializable;
 
 public class Usuario implements Serializable {
     private String dni;
+    private String rol;
     private String nombre;  
     private String apellidos;
     private String password;
-    private String rol;
+   
 
     public Usuario(){
 
     }
-    public Usuario(String dni, String nombre, String apellidos, String password, String rol) {
+    public Usuario(String dni, String rol, String nombre, String apellidos) {
         this.dni = dni;
         this.nombre = nombre;
         this.apellidos = apellidos;
-        this.password = password;
         this.rol = rol;
     }
 

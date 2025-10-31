@@ -1,52 +1,45 @@
 package es.tew.model;
 
 import java.io.Serializable;
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 public class Comentario implements Serializable {
-    private Long id;
-    private String texto;
-    private Timestamp fecha;
-    private Usuario autor;
-    private Incidencia incidencia;
-    public Comentario(){
-        this.fecha = new Timestamp(System.currentTimeMillis());
-    }
-    public Long getId() {
+    private int id;
+    private int incidenciaId;
+    private String autor;
+    private LocalDateTime fecha;
+    private String mensaje;
+    public int getId() {
         return id;
     }
-    public void setId(Long id) {
+    public void setId(int id) {
         this.id = id;
     }
-
-    public String getTexto() {
-        return texto;
+    public int getIncidenciaId() {
+        return incidenciaId;
     }
-
-    public void setTexto(String texto) {
-        this.texto = texto;
+    public void setIncidenciaId(int incidenciaId) {
+        this.incidenciaId = incidenciaId;
     }
-
-    public Usuario getAutor() {
+    public String getAutor() {
         return autor;
     }
-
-    public void setAutor(Usuario autor) {
+    public void setAutor(String autor) {
         this.autor = autor;
     }
-    public Incidencia getIncidencia() {
-        return incidencia;
-    }
-
-    public void setIncidencia(Incidencia incidencia) {
-        this.incidencia = incidencia;
-    }
-    public Timestamp getFecha() {
+    public LocalDateTime getFecha() {
         return fecha;
     }
-    public void setFecha(Timestamp fecha) {
+    public void setFecha(LocalDateTime fecha) {
         this.fecha = fecha;
     }
+    public String getMensaje() {
+        return mensaje;
+    }
+    public void setMensaje(String mensaje) {
+        this.mensaje = mensaje;
+    }
 
-
+    
+   
 }

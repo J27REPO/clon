@@ -1,16 +1,13 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
-    xmlns:p="http://primefaces.org/ui">
-
-<h:head>
-    <title>Gestión de Incidencias - Login</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-</h:head>
-
-<h:body>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+xmlns:h="http://java.sun.com/jsf/html"
+xmlns:f="http://java.sun.com/jsf/core"
+xmlns:ui="http://java.sun.com/jsf/facelets"
+xmlns:p="http://primefaces.org/ui"
+template="/templates/menu_login.xhtml">
+<ui:define name="subtitle">#{msgs.login_subtitulo}</ui:define>
+<ui:define name="cuerpo">
     <div align="center" style="margin-top: 50px;">
-        <p:panel header="Acceso al Sistema" style="width: 400px;">
+        <p:panel header="#{msgs.login_subtitulo}" style="width: 400px;">
 
         <h:form id="loginForm">
             <p:messages id="messages" showDetail="false" showSummary="true" autoUpdate="true" closable="true" />
@@ -19,23 +16,23 @@
         
                 <h:outputLabel for="dni" value="DNI:" />
                 <p:inputText id="dni"
-                             value="#{sesionController.dni}"
+                             value="#{BeanLogin.user.dni}"
                              required="true"
                              requiredMessage="El DNI es obligatorio">
                     <f:validateRegex pattern="^\d{8}[A-Za-z]$" />
                 </p:inputText>
         
-                <h:outputLabel for="password" value="Contraseña:" />
+                <h:outputLabel for="password" value="#{msgs.login_contrasena}:" />
                 <p:password id="password"
-                            value="#{sesionController.password}"
+                            value="#{BeanLogin.user.password}"
                             required="true"
                             requiredMessage="La contraseña es obligatoria"
                             feedback="false" />
         
             </h:panelGrid>
         
-            <p:commandButton value="Entrar"
-                             action="#{sesionController.login}"
+            <p:commandButton value="#{msgs.login_enviar}"
+                             action="#{BeanLogin.login}"
                              update="loginForm"
                              style="margin-top: 20px;" />
         </h:form>
@@ -44,6 +41,5 @@
 
         </p:panel>
     </div>
-</h:body>
-
-</html>
+</ui:define>
+</ui:composition>

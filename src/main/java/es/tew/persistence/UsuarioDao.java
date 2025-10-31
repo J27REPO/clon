@@ -1,17 +1,13 @@
+
 package es.tew.persistence;
+import java.util.List;
+import java.util.Optional;
 
 import es.tew.model.Usuario;
 
-// Interfaz para el DAO de Usuarios
-public interface UsuarioDao {
+public interface UsuarioDAO {
+int saveUsuario(Usuario usuario);
+List<Usuario> getAllUsuarios();
+Optional<Usuario> getUsuarioLogin(Usuario loginUsuario);
 
-    /**
-     * Busca un usuario por DNI y Contraseña.
-     * @param dni El DNI del usuario.
-     * @param password La contraseña.
-     * @return Un objeto Usuario si se encuentra y la contraseña coincide, null en caso contrario.
-     */
-    Usuario findByDniAndPassword(String dni, String password);
-    
-    
 }

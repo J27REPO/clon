@@ -55,7 +55,7 @@ public class BeanLogin implements Serializable {
         try {
             Map<String, Object> session = FacesContext.getCurrentInstance().getExternalContext().getSessionMap();
             session.put("LOGGEDIN_USER", null);
-            return "exito";
+            return "exitoLogout";
         } catch (Exception e) {
             return "error";
         }
@@ -64,5 +64,18 @@ public class BeanLogin implements Serializable {
     public boolean isLogged() {
         Map<String, Object> session = FacesContext.getCurrentInstance().getExternalContext().getSessionMap();
         return session.getOrDefault("LOGGEDIN_USER", null) != null;
+    }
+
+    public boolean isAdmin() {
+        return isLogged() && "Administrador".equals(user.getRol());
+    }
+
+    public boolean isTecnico() {
+        return isLogged() && "Tecnico".equals(user.getRol());
+    }
+
+    public boolean isUsuario() {
+        // Se puede deducir, o comprobar la cadena si hay más roles
+        return isLogged() && "Usuario".equals(user.getRol()); 
     }
 }

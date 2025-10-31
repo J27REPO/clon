@@ -15,8 +15,8 @@
 
     <!-- Menú dinámico según rol -->
     <h:form>
-        <ui:include src="#{sesionController.isAdmin() ? '/templates/menu_admin.xhtml' : 
-                  sesionController.isTecnico() ? '/templates/menu_tecnico.xhtml' : 
+        <ui:include src="#{BeanLogin.isAdmin() ? '/templates/menu_admin.xhtml' : 
+                  BeanLogin.isTecnico() ? '/templates/menu_tecnico.xhtml' : 
                   '/templates/menu_usuario.xhtml'}" />
 
     </h:form>

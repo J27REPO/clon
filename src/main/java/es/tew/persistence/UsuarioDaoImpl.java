@@ -103,7 +103,81 @@ public class UsuarioDaoImpl implements UsuarioDAO{
 
 
     }
-}
+
+    @Override
+    public Usuario findTecnicoConMenosIncidencias() {
+        String dniTecnico = null;
+        
+        try {
+            Class.forName("org.hsqldb.jdbc.JDBCDriver");
+            
+            try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
+                 Statement stmt = con.createStatement();
+                 ResultSet rs = stmt.executeQuery(
+                         "SELECT U.DNI FROM USUARIOS U " +
+                         "WHERE U.ROL = 'Tecnico' " +
+                         "ORDER BY ( " +
+                         "    SELECT COUNT(*) FROM INCIDENCIAS I " +
+                         "    WHERE I.TECNICO = U.DNI " +
+                         ") ASC " +
+                         "LIMIT 1")
+            ) {
+                if (rs.next()) {
+                    dniTecnico = rs.getString("DNI");
+                }
+                
+                
+            } catch (SQLException e) {
+                e.printStackTrace();
+                throw new RuntimeException(e);
+            }
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
+        
+       
+        if (dniTecnico == null) {
+            return null; // No se encontró ningún técnico
+        }
+        
+        
+        return this.findByDni(dniTecnico); 
+    }
+
+    @Override
+    public Usuario findByDni(String dni) {
+        if (dni == null) {
+            return null;
+        }
+        try {
+            Class.forName("org.hsqldb.jdbc.JDBCDriver");
+            try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
+                 PreparedStatement pstmt = con.prepareStatement(
+                         "Select DNI,ROL,NOMBRE,APELLIDOS from USUARIOS where DNI=? ")) {
+                pstmt.setString(1, dni);
+                ResultSet rs = pstmt.executeQuery();
+                if (rs.next()) {
+                    Usuario u = new Usuario();
+                    u.setDni(rs.getString("DNI"));
+                    u.setRol(rs.getString("ROL"));
+                    u.setNombre(rs.getString("NOMBRE"));
+                    u.setApellidos(rs.getString("APELLIDOS"));
+                    return u;
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+                throw new RuntimeException(e);
+            }
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
+        return null;
+    }
+    }
+                    
+
 
     
 

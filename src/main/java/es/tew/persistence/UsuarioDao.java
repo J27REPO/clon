@@ -9,5 +9,6 @@ public interface UsuarioDAO {
 int saveUsuario(Usuario usuario);
 List<Usuario> getAllUsuarios();
 Optional<Usuario> getUsuarioLogin(Usuario loginUsuario);
-
+Usuario findTecnicoConMenosIncidencias();
+Usuario findByDni(String dni);
 }

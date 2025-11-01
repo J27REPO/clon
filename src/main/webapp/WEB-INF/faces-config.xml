@@ -14,13 +14,11 @@
 
     <navigation-rule>
         <from-view-id>/login.xhtml</from-view-id>
-        
         <navigation-case>
             <from-outcome>exito</from-outcome>
             <to-view-id>/listado.xhtml</to-view-id>
             <redirect/>
         </navigation-case>
-        
         <navigation-case>
             <from-outcome>errorLogin</from-outcome>
             <to-view-id>/login.xhtml</to-view-id>
@@ -28,13 +26,15 @@
     </navigation-rule>
 
     <navigation-rule>
-        <from-view-id>*</from-view-id> <navigation-case>
+        <from-view-id>*</from-view-id> 
+        <navigation-case>
             <from-outcome>exitoLogout</from-outcome>
             <to-view-id>/login.xhtml</to-view-id>
             <redirect/>
         </navigation-case>
     </navigation-rule>
-        <navigation-rule>
+    
+    <navigation-rule>
         <from-view-id>/listado.xhtml</from-view-id>
         
         <navigation-case>
@@ -46,6 +46,11 @@
             <from-outcome>crearIncidencia</from-outcome>
             <to-view-id>/crearIncidencia.xhtml</to-view-id>
         </navigation-case>
+        
+        </navigation-rule>
+
+    <navigation-rule>
+        <from-view-id>/crearIncidencia.xhtml</from-view-id>
         
         <navigation-case>
             <from-outcome>exitoCreacion</from-outcome>
@@ -62,12 +67,10 @@
             <from-outcome>Usuario</from-outcome>
             <to-view-id>/listado.xhtml</to-view-id>
         </navigation-case>
-
         <navigation-case>
             <from-outcome>Tecnico</from-outcome>
             <to-view-id>/listado.xhtml</to-view-id>
         </navigation-case>
-
         <navigation-case>
             <from-outcome>Administrador</from-outcome>
             <to-view-id>/listado.xhtml</to-view-id>

@@ -11,7 +11,9 @@ public class Incidencia implements Serializable {
     private String categoria;
     private Usuario solicitante;
     private Usuario tecnico;
-
+    private String estado;
+    private String solicitanteDni;
+    private String tecnicoDni;
     public int getId() {
         return id;
     }
@@ -53,6 +55,24 @@ public class Incidencia implements Serializable {
     }
     public void setTecnico(Usuario tecnico) {
         this.tecnico = tecnico;
+    }
+    public String getEstado() {
+        return estado;
+    }
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
+    public void setSolicitanteDni(String string) {
+        solicitanteDni = string;
+    }
+    public void setTecnicoDni(String string) {
+        tecnicoDni = string;
+    }
+    public String getSolicitanteDni() {
+        return solicitanteDni;
+    }
+    public String getTecnicoDni() {
+        return tecnicoDni;
     }
 
    

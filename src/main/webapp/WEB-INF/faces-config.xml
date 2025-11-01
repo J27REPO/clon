@@ -77,4 +77,13 @@
         </navigation-case>
     </navigation-rule>
 
+        <navigation-rule>
+        <from-view-id>/crearUsuario.xhtml</from-view-id>
+
+        <navigation-case>
+            <from-outcome>limpiar</from-outcome>
+            <to-view-id>/listadoUsuarios.xhtml</to-view-id>
+        </navigation-case>
+    </navigation-rule>
+
 </faces-config>

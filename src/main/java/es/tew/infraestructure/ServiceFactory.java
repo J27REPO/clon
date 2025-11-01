@@ -1,15 +1,20 @@
 package es.tew.infraestructure;
 
-import es.tew.business.UsuarioServiceImpl;
+import es.tew.business.loginServiceImpl;
 import es.tew.business.IncidenciaService;
 import es.tew.business.IncidenciaServiceImpl;
+import es.tew.business.LoginService;
 import es.tew.business.UsuarioService;
+import es.tew.business.UsuarioServiceImpl;
 
 public class ServiceFactory {
-    public static UsuarioService getUsuarioService() {
-        return new UsuarioServiceImpl();
+    public static LoginService getLoginService() {
+        return new loginServiceImpl();
     }
     public static IncidenciaService getIncidenciaService() {
         return new IncidenciaServiceImpl();
+    }
+    public static UsuarioService getUsuarioService() {
+        return new UsuarioServiceImpl();
     }
 }

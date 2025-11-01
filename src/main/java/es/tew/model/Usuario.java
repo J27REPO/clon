@@ -20,6 +20,7 @@ public class Usuario implements Serializable {
         this.rol = rol;
     }
 
+
     public String getDni() {
         return dni;
     }

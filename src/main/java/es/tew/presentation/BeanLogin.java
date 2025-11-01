@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.Map;
 import java.util.Optional;
 import java.util.ResourceBundle;
-import es.tew.business.UsuarioService;
+import es.tew.business.LoginService;
 import es.tew.infraestructure.ServiceFactory;
 import es.tew.model.Usuario;
 import jakarta.enterprise.context.SessionScoped;
@@ -17,7 +17,7 @@ import jakarta.inject.Named;
 @SessionScoped
 public class BeanLogin implements Serializable {
 
-    private final UsuarioService userService = ServiceFactory.getUsuarioService();
+    private final LoginService userService = ServiceFactory.getLoginService();
     private Usuario user = new Usuario();
 
     public Usuario getUser() {

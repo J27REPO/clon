@@ -1,16 +1,47 @@
 package es.tew.business;
 
-import java.util.Optional;
+import java.util.List;
+import java.util.Random;
 
 import es.tew.infraestructure.PersistenceFactory;
 import es.tew.model.Usuario;
 
 
-public class UsuarioServiceImpl implements UsuarioService{
+public class UsuarioServiceImpl implements UsuarioService {
 
-public Optional<Usuario> getUsuarioLogin(Usuario usuario) {
+    @Override
+    public List<Usuario> getUsuarios() {
+        return PersistenceFactory.getUsuarioDAO().getUsuarios();
+       
+    }
 
-    return PersistenceFactory.getUsuarioDAO().getUsuarioLogin(usuario);
+    @Override
+    public int saveUsuario(Usuario Usuario) {
+        return PersistenceFactory.getUsuarioDAO().saveUsuario(Usuario);
+        
+    }
 
-}
+    @Override
+    public boolean UsuarioExiste(Usuario usuario) {
+        return PersistenceFactory.getUsuarioDAO().UsuarioExiste(usuario);
+    }
+
+    @Override
+    public String generarcontraseña(){
+        String letras = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        Random random = new Random();
+        StringBuilder contrasena = new StringBuilder();
+
+        for (int i = 0; i < 5; i++) {
+            int index = random.nextInt(letras.length());
+            contrasena.append(letras.charAt(index));
+        }
+
+        return contrasena.toString();
+
+
+    }
+    
+
+    
 }

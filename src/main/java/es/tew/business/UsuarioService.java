@@ -1,9 +1,12 @@
 package es.tew.business;
 
-import java.util.Optional;
+import java.util.List;
+
 import es.tew.model.Usuario;
 
 public interface UsuarioService {
-    public Optional<Usuario> getUsuarioLogin(Usuario usuario);
-
+    List<Usuario> getUsuarios();
+    int saveUsuario(Usuario Usuario);
+    boolean UsuarioExiste(Usuario usuario);
+    String generarcontraseña();
 }

@@ -1,5 +1,4 @@
 package es.tew.persistence;
-
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -9,10 +8,11 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Random;
 
 import es.tew.model.Usuario;
 
-public class UsuarioDaoImpl implements UsuarioDAO{
+public class UsuarioDAOImpl implements UsuarioDAO{
 
     @Override
     public int saveUsuario(Usuario usuario) {
@@ -28,7 +28,6 @@ public class UsuarioDaoImpl implements UsuarioDAO{
             pstmt.setString(3, usuario.getRol());
             pstmt.setString(4, usuario.getNombre());
             pstmt.setString(5, usuario.getApellidos());
-
             
 
             int resultado = pstmt.executeUpdate();
@@ -43,19 +42,21 @@ public class UsuarioDaoImpl implements UsuarioDAO{
             throw new RuntimeException(e);
             
         }
+       
+
     }
 
     @Override
-    public List<Usuario> getAllUsuarios() {
+    public List<Usuario>getUsuarios(){
         try {
             Class.forName("org.hsqldb.jdbc.JDBCDriver");
             try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
                     Statement stmt = con.createStatement();) {
-                ResultSet rs = stmt.executeQuery("SELECT DNI,ROL,NOMBRE,APELLIDOS FROM USUARIOS");
+                ResultSet rs = stmt.executeQuery("SELECT DNI, ROL, NOMBRE,APELLIDOS FROM USUARIOS");
                 List<Usuario> usuarios = new ArrayList<>();
                 while (rs.next()) {
-                    usuarios.add(new Usuario(rs.getString("DNI"), rs.getString("ROL"), rs.getString("NOMBRE"), rs.getString("APELLIDOS")));
-                    
+                    usuarios.add(new Usuario(rs.getString("DNI"), rs.getString("ROL"), rs.getString("Nombre"),
+                            rs.getString("APELLIDOS") ));              
                         }
                 return usuarios;
             } catch (SQLException e) {
@@ -68,7 +69,31 @@ public class UsuarioDaoImpl implements UsuarioDAO{
             
         }
     }
-    
+    @Override
+    public boolean UsuarioExiste(Usuario usuario) {
+        try {
+            Class.forName("org.hsqldb.jdbc.JDBCDriver");
+            try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
+            PreparedStatement pstmt = con.prepareStatement(
+                "SELECT DNI FROM USUARIOS WHERE DNI = ?")) {
+
+       pstmt.setString(1, usuario.getDni());
+
+       try (ResultSet rs = pstmt.executeQuery()) {
+           // Si rs.next() devuelve true → existe al menos un registro
+           return rs.next();
+       }
+            } catch (SQLException e) {
+                e.printStackTrace();
+                throw new RuntimeException(e);
+            }
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+            
+        }
+    }
+
     public Optional<Usuario> getUsuarioLogin(Usuario loginUsuario){
         if(loginUsuario==null || loginUsuario.getDni()==null || loginUsuario.getPassword()==null) {
             return Optional.empty();
@@ -104,80 +129,8 @@ public class UsuarioDaoImpl implements UsuarioDAO{
 
     }
 
-    @Override
-    public Usuario findTecnicoConMenosIncidencias() {
-        String dniTecnico = null;
-        
-        try {
-            Class.forName("org.hsqldb.jdbc.JDBCDriver");
-            
-            try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
-                 Statement stmt = con.createStatement();
-                 ResultSet rs = stmt.executeQuery(
-                         "SELECT U.DNI FROM USUARIOS U " +
-                         "WHERE U.ROL = 'Tecnico' " +
-                         "ORDER BY ( " +
-                         "    SELECT COUNT(*) FROM INCIDENCIAS I " +
-                         "    WHERE I.TECNICO = U.DNI " +
-                         ") ASC " +
-                         "LIMIT 1")
-            ) {
-                if (rs.next()) {
-                    dniTecnico = rs.getString("DNI");
-                }
-                
-                
-            } catch (SQLException e) {
-                e.printStackTrace();
-                throw new RuntimeException(e);
-            }
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
-            throw new RuntimeException(e);
-        }
-        
-       
-        if (dniTecnico == null) {
-            return null; // No se encontró ningún técnico
-        }
-        
-        
-        return this.findByDni(dniTecnico); 
-    }
 
-    @Override
-    public Usuario findByDni(String dni) {
-        if (dni == null) {
-            return null;
-        }
-        try {
-            Class.forName("org.hsqldb.jdbc.JDBCDriver");
-            try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
-                 PreparedStatement pstmt = con.prepareStatement(
-                         "Select DNI,ROL,NOMBRE,APELLIDOS from USUARIOS where DNI=? ")) {
-                pstmt.setString(1, dni);
-                ResultSet rs = pstmt.executeQuery();
-                if (rs.next()) {
-                    Usuario u = new Usuario();
-                    u.setDni(rs.getString("DNI"));
-                    u.setRol(rs.getString("ROL"));
-                    u.setNombre(rs.getString("NOMBRE"));
-                    u.setApellidos(rs.getString("APELLIDOS"));
-                    return u;
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-                throw new RuntimeException(e);
-            }
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
-            throw new RuntimeException(e);
-        }
-        return null;
     }
-    }
-                    
-
 
     
 

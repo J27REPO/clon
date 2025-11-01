@@ -63,7 +63,7 @@ public class IncidenciaServiceImpl implements IncidenciaService {
         incidencia.setFechaCreacion(LocalDateTime.now());
         incidencia.setSolicitante(solicitante);
 
-        Usuario tecnicoAsignado = usuarioDAO.findTecnicoConMenosIncidencias(); 
+        Usuario tecnicoAsignado = null; 
         
         if (tecnicoAsignado == null) {
             throw new Exception("No hay técnicos disponibles para asignar la incidencia.");
@@ -77,12 +77,12 @@ public class IncidenciaServiceImpl implements IncidenciaService {
     
     private void hydrateIncidencia(Incidencia inc) {
         if (inc.getSolicitanteDni() != null) {
-            Usuario solicitante = usuarioDAO.findByDni(inc.getSolicitanteDni());
+            Usuario solicitante = null;
             inc.setSolicitante(solicitante);
         }
         
         if (inc.getTecnicoDni() != null) {
-            Usuario tecnico = usuarioDAO.findByDni(inc.getTecnicoDni());
+            Usuario tecnico = null;
             inc.setTecnico(tecnico);
         }
     }

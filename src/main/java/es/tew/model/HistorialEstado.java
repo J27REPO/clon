@@ -1,16 +1,20 @@
 package es.tew.model;
 
 import java.io.Serializable;
-import java.time.LocalDateTime;
+import java.sql.Timestamp;
 
 public class HistorialEstado implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private int id;
     private int incidenciaId;
-    private LocalDateTime fecha;
+    private Timestamp fecha;
     private String estadoAnterior;
     private String estadoNuevo;
+    public HistorialEstado(int int1, Timestamp timestamp) {
+    id=int1;
+    fecha=timestamp;
+    }
     public static long getSerialversionuid() {
         return serialVersionUID;
     }
@@ -26,10 +30,10 @@ public class HistorialEstado implements Serializable {
     public void setIncidenciaId(int incidenciaId) {
         this.incidenciaId = incidenciaId;
     }
-    public LocalDateTime getFecha() {
+    public Timestamp getFecha() {
         return fecha;
     }
-    public void setFecha(LocalDateTime fecha) {
+    public void setFecha(Timestamp fecha) {
         this.fecha = fecha;
     }
     public String getEstadoAnterior() {

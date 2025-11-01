@@ -8,7 +8,9 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import es.tew.model.Incidencia;
 
@@ -179,5 +181,35 @@ public class IncidenciaDAOImpl implements IncidenciaDAO {
         inc.setTecnicoDni(rs.getString("TECNICO"));
         
         return inc;
+    }
+
+
+    @Override
+    public Map<String, Integer> incidenciasCategoria() {
+        Map<String, Integer> resultados = new HashMap<>();
+
+        try {
+            Class.forName("org.hsqldb.jdbc.JDBCDriver");
+            try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
+                 Statement stmt = con.createStatement();
+                 ResultSet rs = stmt.executeQuery("SELECT CATEGORIA, COUNT(*) AS TOTAL FROM INCIDENCIAS  WHERE CATEGORIA IN ('Internet', 'Telefonia', 'Ordenador') GROUP BY CATEGORIA")) {
+    
+                while (rs.next()) {
+                    String categoria = rs.getString("CATEGORIA");
+                    int total = rs.getInt("TOTAL");
+                    resultados.put(categoria, total);
+                }
+    
+            } catch (SQLException e) {
+                e.printStackTrace();
+                throw new RuntimeException(e);
+            }
+    
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
+    
+        return resultados;
     }
 }

@@ -4,17 +4,18 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.sql.DriverManager;
-import java.security.Timestamp;
 import java.sql.Connection;
 
 import es.tew.model.HistorialEstado;
+import es.tew.model.Incidencia;
+import jakarta.validation.constraints.Null;
 
 public class HistorialEstadoDAOImpl implements HistorialEstadoDAO {
 
@@ -114,6 +115,10 @@ public class HistorialEstadoDAOImpl implements HistorialEstadoDAO {
 @Override
 public HashMap<String, Integer> contarIncidenciasEstado() {
     HashMap<String,Integer> estados= new HashMap<>();
+    estados.put("Abierta", 0);
+    estados.put("En progreso", 0);
+    estados.put("Pendiente de usuario", 0);
+    estados.put("Cerrada", 0);
     try {
         Class.forName("org.hsqldb.jdbc.JDBCDriver");
         try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
@@ -147,12 +152,17 @@ public List<HistorialEstado> HistorialEstadoCerrada() {
             Class.forName("org.hsqldb.jdbc.JDBCDriver");
             try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
                     Statement stmt = con.createStatement();) {
-                ResultSet rs = stmt.executeQuery("SELECT INCIDENCIA,FECHA FROM HISTORIALESTADO where Estado_Nuevo='Cerrado' ");
+                ResultSet rs = stmt.executeQuery("SELECT INCIDENCIA,FECHA FROM HISTORIALESTADOS where Estado_Nuevo='Cerrada' ");
                 List<HistorialEstado> Historial = new ArrayList<>();
                 
                 while (rs.next()) {
                     Historial.add(new HistorialEstado(rs.getInt("INCIDENCIA"), rs.getObject("FECHA",LocalDateTime.class)) );           
                 }
+
+                if(Historial.isEmpty()){
+                    System.out.println("La lista de historial cerrado es nula.");
+                }
+
                 return Historial;
 
             } catch (SQLException e) {
@@ -177,14 +187,15 @@ public List<HistorialEstado> HistorialEstadoAbierta_C(List<HistorialEstado> h) {
             Class.forName("org.hsqldb.jdbc.JDBCDriver");
             try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
                  PreparedStatement pstmt = con.prepareStatement(
-                     "SELECT INCIDENCIA,FECHA FROM HISTORIALESTADO where Estado_Nuevo='Abierta' AND INCIDENCIA=?")) {
+                     "SELECT INCIDENCIA,FECHA FROM HISTORIALESTADOS where Estado_Nuevo='Abierta' AND INCIDENCIA=?")) {
 
-                pstmt.setInt(1, iterator.next().getId());
+                pstmt.setInt(1, iterator.next().getIncidenciaId());
                 ResultSet rs = pstmt.executeQuery();
 
                 if (rs.next()) {  // Hay que mover rs.next() para leer datos
                     Historial.add(new HistorialEstado(rs.getInt("INCIDENCIA"), rs.getObject("FECHA",LocalDateTime.class)));
                 }
+
             } catch (SQLException e) {
                 e.printStackTrace();
                 throw new RuntimeException(e);
@@ -194,12 +205,77 @@ public List<HistorialEstado> HistorialEstadoAbierta_C(List<HistorialEstado> h) {
             throw new RuntimeException(e);
         }
     }
-
-    return Historial;  // <-- mover return fuera del while
+    if(Historial.isEmpty()){
+        System.out.println("La lista de historial abierta es nula.");
+    }
+    return Historial;  
 }
 
+@Override
+public HistorialEstado IncidenciaMasAntigua() {
+    System.out.println("Buscando la incidencia más antigua pendiente...");
+    List<HistorialEstado> abiertas = new ArrayList<>();
+    List<HistorialEstado> cerradas = new ArrayList<>();
+    HistorialEstado hist=new HistorialEstado();
+    try {
+        Class.forName("org.hsqldb.jdbc.JDBCDriver");
+        try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
+             Statement stmt = con.createStatement()) {
 
+            // Incidencias abiertas
+            ResultSet rsAbiertas = stmt.executeQuery(
+                "SELECT INCIDENCIA, FECHA FROM HISTORIALESTADOS WHERE ESTADO_NUEVO='Abierto'");
+            while (rsAbiertas.next()) {
+                abiertas.add(new HistorialEstado(
+                    rsAbiertas.getInt("INCIDENCIA"),
+                    rsAbiertas.getObject("FECHA", LocalDateTime.class)
+                ));
+            }
 
+            // Incidencias cerradas
+            ResultSet rsCerradas = stmt.executeQuery(
+                "SELECT INCIDENCIA, FECHA FROM HISTORIALESTADOS WHERE ESTADO_NUEVO='Cerrada'");
+            while (rsCerradas.next()) {
+                cerradas.add(new HistorialEstado(
+                    rsCerradas.getInt("INCIDENCIA"),
+                    rsCerradas.getObject("FECHA", LocalDateTime.class)
+                ));
+            }
+        }
+
+        if (abiertas.isEmpty()) {
+            System.out.println("La lista de historial abierta es nula.");
+        }
+        if (cerradas.isEmpty()) {
+            System.out.println("La lista de historial cerrada es nula.");
+        }
+        Iterator<HistorialEstado> itr= cerradas.iterator();
+        while(itr.hasNext()){
+            hist=itr.next();
+            if (abiertas.contains(hist)) {
+                abiertas.remove(hist);
+            }
+
+        }
+
+        if (abiertas.isEmpty()) {
+            System.out.println("No hay incidencias pendientes.");
+            return null; // No hay incidencias pendientes
+        }
+
+        abiertas.sort(Comparator.comparing(HistorialEstado::getFecha));
+        System.out.println("Incidencia más antigua pendiente: " + abiertas.get(0).getIncidenciaId());
+        return abiertas.get(0); // La más antigua
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        throw new RuntimeException(e);
+    } catch (ClassNotFoundException e) {
+        e.printStackTrace();
+        throw new RuntimeException(e);
     }
+}
+
+}
     
 

@@ -8,9 +8,11 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import es.tew.model.HistorialEstado;
 import es.tew.model.Incidencia;
 // Ya no importa Usuario
 
@@ -158,8 +160,32 @@ public class IncidenciaDAOImpl implements IncidenciaDAO {
 
     @Override
     public Map<String, Integer> incidenciasCategoria() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'incidenciasCategoria'");
+        HashMap<String,Integer> categorias= new HashMap<>();
+    categorias.put("Internet", 0);
+    categorias.put("Ordenador", 0);
+    categorias.put("Telefonia", 0);
+    try {
+        Class.forName("org.hsqldb.jdbc.JDBCDriver");
+        try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
+            Statement stmt = con.createStatement();) {
+            ResultSet rs = stmt.executeQuery("SELECT CATEGORIA, COUNT(*) AS total FROM INCIDENCIAS GROUP BY CATEGORIA" );
+            
+            while (rs.next()) {
+                String estado = rs.getString("CATEGORIA");
+                int total = rs.getInt("total");
+                categorias.put(estado, total);       
+            }
+            return categorias;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
+    } catch (ClassNotFoundException e) {
+        e.printStackTrace();
+        throw new RuntimeException(e);
+        
+    }
     }
 
 
@@ -169,4 +195,24 @@ public class IncidenciaDAOImpl implements IncidenciaDAO {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'update'");
     }
+
+    @Override
+    public Incidencia findByIncidencia(HistorialEstado id) {
+        String SQL = "SELECT * FROM INCIDENCIAS WHERE ID = ?";
+        try {
+            Class.forName("org.hsqldb.jdbc.JDBCDriver");
+            try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
+                 PreparedStatement pstmt = con.prepareStatement(SQL)) {
+                pstmt.setInt(1, id.getIncidenciaId());
+                try (ResultSet rs = pstmt.executeQuery()) {
+                    if (rs.next()) {
+                        return buildIncidenciaFromResultSet(rs);
+                    }
+                }
+            } catch (SQLException e) { e.printStackTrace(); throw new RuntimeException(e); }
+        } catch (ClassNotFoundException e) { e.printStackTrace(); throw new RuntimeException(e); }
+        return null; 
+    }
+
+   
 }

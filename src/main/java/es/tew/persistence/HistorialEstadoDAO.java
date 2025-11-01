@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.List; // ¡Añadir import!
 import es.tew.model.HistorialEstado;
 
+
 public interface HistorialEstadoDAO {
 
     void save(HistorialEstado historial);
@@ -19,4 +20,5 @@ public interface HistorialEstadoDAO {
         List<HistorialEstado> HistorialEstadoCerrada();
     List<HistorialEstado> HistorialEstadoAbierta_C(List<HistorialEstado> h);
     HashMap<String, Integer> contarIncidenciasEstado();
+    HistorialEstado IncidenciaMasAntigua();
 }

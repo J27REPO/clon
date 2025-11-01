@@ -1,8 +1,6 @@
 package es.tew.presentation;
 
 import java.io.Serializable;
-import java.sql.Time;
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +15,6 @@ import es.tew.model.Comentario;
 import es.tew.model.HistorialEstado;
 import es.tew.model.Incidencia;
 import es.tew.model.Usuario;
-import jakarta.ejb.Local;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;

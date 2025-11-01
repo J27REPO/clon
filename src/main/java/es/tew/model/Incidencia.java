@@ -1,7 +1,6 @@
 package es.tew.model;
 
 import java.io.Serializable;
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
 
@@ -17,6 +16,7 @@ public class Incidencia implements Serializable {
     private String solicitanteDni;
     private String tecnicoDni;
 
+  
     public int getId() {
         return id;
     }

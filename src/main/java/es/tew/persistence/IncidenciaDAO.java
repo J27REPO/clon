@@ -2,6 +2,8 @@ package es.tew.persistence;
 
 import java.util.Map;
 import java.util.List;
+
+import es.tew.model.HistorialEstado;
 import es.tew.model.Incidencia;
 
 
@@ -13,4 +15,5 @@ public interface IncidenciaDAO {
     List<Incidencia> findBySolicitanteDni(String solicitanteDni);
     Map<String, Integer> incidenciasCategoria();
     void update(Incidencia incidencia);
+    public Incidencia findByIncidencia(HistorialEstado he);
 }

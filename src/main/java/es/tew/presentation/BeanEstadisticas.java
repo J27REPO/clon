@@ -1,20 +1,15 @@
 package es.tew.presentation;
 
 import java.io.Serializable;
-import java.sql.Timestamp;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-
 import es.tew.business.EstadisticasService;
-import es.tew.business.UsuarioService;
 import es.tew.infraestructure.ServiceFactory;
-import es.tew.model.Usuario;
+import es.tew.model.Incidencia;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
-import jakarta.enterprise.context.SessionScoped;
-import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Named;
+
 
 @Named("BeanEstadisticas")
 @RequestScoped
@@ -30,21 +25,35 @@ public class BeanEstadisticas implements Serializable{
  private int numInternet;
  private int numTelefonia;
  private int numOrdenador;
- private Timestamp tiempoMedio;
+ private String tiempoMedio;
+ private Incidencia incidenciaMasAntigua;
 
     @PostConstruct
     public void init() {
+        try{
     estadisticasCategorias=estadisticasService.contIncidenciasPorCategoria();
     estadisticasEstados=estadisticasService.contIncidenciasPorEstado();
-    numAbiertas=estadisticasEstados.get("Abierta");
-    numAbiertas=estadisticasEstados.get("En Progreso");
-    numAbiertas=estadisticasEstados.get("Pendiente de usuario");
-    numAbiertas=estadisticasEstados.get("Cerrada");
-    numInternet=estadisticasCategorias.get("Internet");
-    numTelefonia=estadisticasCategorias.get("Telefonia");
-    numOrdenador=estadisticasCategorias.get("Ordenador");
+
+    numAbiertas   = estadisticasEstados.get("Abierta");
+    numProgreso   = estadisticasEstados.get("En progreso");
+    numPendiente  = estadisticasEstados.get("Pendiente de usuario");
+    numCerradas   = estadisticasEstados.get("Cerrada");    
+    numInternet   = estadisticasCategorias.get("Internet");
+    numTelefonia  = estadisticasCategorias.get("Telefonia");
+    numOrdenador  = estadisticasCategorias.get("Ordenador");    
     tiempoMedio=estadisticasService.tiempoMedioResolucion();
+    try {
+        incidenciaMasAntigua = estadisticasService.IncidenciaMasAntigua();
+    } catch (NullPointerException npe) {
+        incidenciaMasAntigua = null;
+        System.err.println("No se pudo calcular la incidencia más antigua: " + npe.getMessage());
     }
+
+} catch (Exception e) {
+    e.printStackTrace();
+}
+        }
+    
 
     public EstadisticasService getEstadisticasService() {
         return estadisticasService;
@@ -122,12 +131,20 @@ public class BeanEstadisticas implements Serializable{
         this.numOrdenador = numOrdenador;
     }
 
-    public Timestamp getTiempoMedio() {
+    public String getTiempoMedio() {
         return tiempoMedio;
     }
 
-    public void setTiempoMedio(Timestamp tiempoMedio) {
+    public void setTiempoMedio(String tiempoMedio) {
         this.tiempoMedio = tiempoMedio;
+    }
+
+    public Incidencia getIncidenciaMasAntigua() {
+        return incidenciaMasAntigua;
+    }
+
+    public void setIncidenciaMasAntigua(Incidencia incidenciaMasAntigua) {
+        this.incidenciaMasAntigua = incidenciaMasAntigua;
     }
 
 

@@ -1,7 +1,6 @@
 package es.tew.model;
 
 import java.io.Serializable;
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
 public class HistorialEstado implements Serializable {
@@ -13,7 +12,7 @@ public class HistorialEstado implements Serializable {
     private String estadoAnterior;
     private String estadoNuevo;
     public HistorialEstado(int int1, LocalDateTime timestamp) {
-    id=int1;
+    incidenciaId=int1;
     fecha=timestamp;}
     public HistorialEstado() {
     }

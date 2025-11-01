@@ -18,16 +18,73 @@
     </h:form>
 
     <p:panel header="Estadísticas de Incidencias">
-        <h:panelGrid columns="3" cellpadding="10">
-            <h:outputText value="Incidencias Abiertas: #{BeanEstadisticas.numAbiertas}" />
-            <h:outputText value="Incidencias En progreso: #{BeanEstadisticas.numProgreso}" />
-            <h:outputText value="Incidencias Pendiente de usuario: #{BeanEstadisticas.numPendiente}" />
-            <h:outputText value="Incidencias Cerradas: #{BeanEstadisticas.numCerradas}" />
-            <h:outputText value="Incidencias de tipo Internet: #{BeanEstadisticas.numInternet}" />
-            <h:outputText value="Incidencias Telefonia: #{BeanEstadisticas.numTelefonia}" />
-            <h:outputText value="Incidencias Ordenador #{BeanEstadisticas.numOrdenador}" />
-            <h:outputText value="Tiempo Medio de Resolución: #{BeanEstadisticas.tiempoMedio}" />
+        <h:panelGrid columns="1" cellpadding="8">
+    
+            <!-- Estados de incidencias -->
+            <h:outputText value="Estados: 
+                Abiertas: #{BeanEstadisticas.numAbiertas}, 
+                En progreso: #{BeanEstadisticas.numProgreso}, 
+                Pendiente de usuario: #{BeanEstadisticas.numPendiente}, 
+                Cerradas: #{BeanEstadisticas.numCerradas}" />
+    
+            <!-- Tipos de incidencias -->
+            <h:outputText value="Tipos: 
+                Internet: #{BeanEstadisticas.numInternet}, 
+                Telefonía: #{BeanEstadisticas.numTelefonia}, 
+                Ordenador: #{BeanEstadisticas.numOrdenador}" />
+    
+            <!-- Tiempo medio -->
+            <h:outputText value="Tiempo medio de resolución: #{BeanEstadisticas.tiempoMedio}" />
+
         </h:panelGrid>
+    </p:panel>
+    
+    <p:panel header="Listado de Incidencias">
+        <h:form>
+            <p:dataTable var="inc" 
+            value="#{BeanEstadisticas.incidenciaMasAntigua}"
+                         emptyMessage="No hay incidencias que mostrar"
+                         paginator="true" rows="10"
+                         style="width: 100%;">
+                
+                <p:column headerText="ID" width="50" sortBy="#{inc.id}">
+                    <h:outputText value="#{inc.id}" />
+                </p:column>
+                
+                <p:column headerText="Título" sortBy="#{inc.titulo}">
+                    <h:outputText value="#{inc.titulo}" />
+                </p:column>
+                
+                <p:column headerText="Estado" width="100" sortBy="#{inc.estado}">
+                    <h:outputText value="#{inc.estado}" />
+                </p:column>
+                
+                <p:column headerText="Categoría" width="100" sortBy="#{inc.categoria}">
+                    <h:outputText value="#{inc.categoria}" />
+                </p:column>
+                
+                <p:column headerText="Solicitante" width="150" sortBy="#{inc.solicitante.apellidos}">
+                    <h:outputText value="#{inc.solicitante.nombre} #{inc.solicitante.apellidos}" />
+                </p:column>
+                
+                <p:column headerText="Técnico Asignado" width="150" sortBy="#{inc.tecnico.apellidos}">
+                    <h:outputText value="#{inc.tecnico != null ? (inc.tecnico.nombre) : 'Pendiente'}" />
+                </p:column>
+                
+                <p:column headerText="Fecha Creación" width="150" sortBy="#{inc.fechaCreacion}">
+                    <h:outputText value="#{inc.fechaCreacion}">
+                        <f:convertDateTime pattern="dd/MM/yyyy HH:mm" type="localDateTime" />
+                    </h:outputText>
+                </p:column>
+                
+                <p:column headerText="Acciones">
+                    <h:link outcome="detalle" value="Ver Detalle">
+                        <f:param name="id" value="#{inc.id}" />
+                    </h:link>
+                </p:column>
+                
+            </p:dataTable>
+        </h:form>
     </p:panel>
     
 </h:body>

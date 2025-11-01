@@ -18,4 +18,5 @@ public class HistorialEstadoServiceImpl implements HistorialEstadoService {
     public void save(HistorialEstado historial) throws Exception {
         historialDAO.save(historial);
     }
+    
 }

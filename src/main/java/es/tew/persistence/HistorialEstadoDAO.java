@@ -1,5 +1,6 @@
 package es.tew.persistence;
 
+import java.util.HashMap;
 import java.util.List; // ¡Añadir import!
 import es.tew.model.HistorialEstado;
 
@@ -15,4 +16,7 @@ public interface HistorialEstadoDAO {
      * ordenado por fecha.
      */
     List<HistorialEstado> findByIncidenciaId(long incidenciaId);
+        List<HistorialEstado> HistorialEstadoCerrada();
+    List<HistorialEstado> HistorialEstadoAbierta_C(List<HistorialEstado> h);
+    HashMap<String, Integer> contarIncidenciasEstado();
 }

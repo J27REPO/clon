@@ -12,5 +12,5 @@ public interface IncidenciaDAO {
     List<Incidencia> findByTecnicoDni(String tecnicoDni);
     List<Incidencia> findBySolicitanteDni(String solicitanteDni);
     Map<String, Integer> incidenciasCategoria();
-
+    void update(Incidencia incidencia);
 }

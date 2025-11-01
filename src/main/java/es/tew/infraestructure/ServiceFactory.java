@@ -1,6 +1,10 @@
 package es.tew.infraestructure;
 
 import es.tew.business.loginServiceImpl;
+import es.tew.business.ComentarioService;
+import es.tew.business.ComentarioServiceImpl;
+import es.tew.business.HistorialEstadoService;
+import es.tew.business.HistorialEstadoServiceImpl;
 import es.tew.business.IncidenciaService;
 import es.tew.business.IncidenciaServiceImpl;
 import es.tew.business.LoginService;
@@ -16,5 +20,13 @@ public class ServiceFactory {
     }
     public static UsuarioService getUsuarioService() {
         return new UsuarioServiceImpl();
+    }
+    public static ComentarioService getComentarioService() {
+        return new ComentarioServiceImpl();
+    }
+    
+    public static HistorialEstadoService getHistorialEstadoService() {
+        return new HistorialEstadoServiceImpl();
+        
     }
 }

@@ -11,4 +11,5 @@ public interface IncidenciaService {
     Incidencia crearNuevaIncidencia(Incidencia incidencia, Usuario solicitante) throws Exception;
     List<Incidencia> listarIncidenciasPorUsuario(Usuario usuario) throws Exception;
     Optional<Incidencia> findById(Long id);
+    void updateIncidencia(Incidencia incidencia) throws Exception;
 }

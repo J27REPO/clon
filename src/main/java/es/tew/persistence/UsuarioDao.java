@@ -10,4 +10,7 @@ public interface UsuarioDAO {
     List<Usuario> getUsuarios();
     boolean UsuarioExiste(Usuario usuario);
     Optional<Usuario> getUsuarioLogin(Usuario loginUsuario);
+    Usuario findTecnicoConMenosIncidencias();
+    Usuario findByDni(String dni);
+    List<Usuario> getTecnicos();
 }

@@ -1,0 +1,35 @@
+package es.tew.business;
+
+import java.util.List;
+import es.tew.infraestructure.PersistenceFactory;
+import es.tew.model.Comentario;
+import es.tew.model.Usuario;
+import es.tew.persistence.ComentarioDAO;
+import es.tew.persistence.UsuarioDAO;
+
+public class ComentarioServiceImpl implements ComentarioService {
+
+    private ComentarioDAO comentarioDAO = PersistenceFactory.getComentarioDAO();
+    private UsuarioDAO usuarioDAO = PersistenceFactory.getUsuarioDAO();
+
+    @Override
+    public void save(Comentario comentario) throws Exception {
+        
+        comentarioDAO.save(comentario);
+    }
+
+    @Override
+    public List<Comentario> findByIncidenciaId(long incidenciaId) throws Exception {
+        
+        List<Comentario> comentariosPlanos = comentarioDAO.findByIncidenciaId(incidenciaId);
+        
+        for (Comentario com : comentariosPlanos) {
+            if (com.getAutorDni() != null) {
+                Usuario autor = usuarioDAO.findByDni(com.getAutorDni());
+                com.setAutor(autor);
+            }
+        }
+        
+        return comentariosPlanos;
+    }
+}

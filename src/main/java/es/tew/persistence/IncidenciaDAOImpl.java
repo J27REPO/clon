@@ -11,15 +11,17 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import es.tew.model.Incidencia;
+// Ya no importa Usuario
 
 public class IncidenciaDAOImpl implements IncidenciaDAO {
 
     @Override
     public Incidencia saveIncidencia(Incidencia incidencia) {
-        String SQL_INSERT = "INSERT INTO INCIDENCIAS (TITULO, DESCRIPCION, FECHA_CREACION, CATEGORIA, SOLICITANTE, TECNICO, ESTADO) " +
-                            "VALUES (?, ?, ?, ?, ?, ?, ?)";
+        
+        // CORREGIDO: Quitado ESTADO del INSERT
+        String SQL_INSERT = "INSERT INTO INCIDENCIAS (TITULO, DESCRIPCION, FECHA_CREACION, CATEGORIA, SOLICITANTE, TECNICO) " +
+                            "VALUES (?, ?, ?, ?, ?, ?)";
                             
         try {
             Class.forName("org.hsqldb.jdbc.JDBCDriver");
@@ -30,9 +32,9 @@ public class IncidenciaDAOImpl implements IncidenciaDAO {
                 pstmt.setString(2, incidencia.getDescripcion());
                 pstmt.setObject(3, incidencia.getFechaCreacion()); 
                 pstmt.setString(4, incidencia.getCategoria());
-                pstmt.setString(5, incidencia.getSolicitante().getDni());
-                pstmt.setString(6, incidencia.getTecnico().getDni());
-                pstmt.setString(7, incidencia.getEstado());
+                pstmt.setString(5, incidencia.getSolicitante().getDni());  
+                pstmt.setString(6, incidencia.getTecnico().getDni()); 
+                
 
                 int resultado = pstmt.executeUpdate();
                 
@@ -60,103 +62,98 @@ public class IncidenciaDAOImpl implements IncidenciaDAO {
         }
     }
 
+   
+    
     @Override
     public Incidencia findById(Long id) {
-        String SQL_INCIDENCIA = "SELECT * FROM INCIDENCIAS WHERE ID = ?";
-        
+        String SQL = "SELECT * FROM INCIDENCIAS WHERE ID = ?";
         try {
             Class.forName("org.hsqldb.jdbc.JDBCDriver");
             try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
-                 PreparedStatement pstmt = con.prepareStatement(SQL_INCIDENCIA)) {
-                 
+                 PreparedStatement pstmt = con.prepareStatement(SQL)) {
                 pstmt.setLong(1, id);
-                
                 try (ResultSet rs = pstmt.executeQuery()) {
                     if (rs.next()) {
                         return buildIncidenciaFromResultSet(rs);
                     }
                 }
-            } catch (SQLException e) {
-                e.printStackTrace();
-                throw new RuntimeException(e);
-            }
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
-            throw new RuntimeException(e);
-        }
+            } catch (SQLException e) { e.printStackTrace(); throw new RuntimeException(e); }
+        } catch (ClassNotFoundException e) { e.printStackTrace(); throw new RuntimeException(e); }
         return null; 
     }
 
     @Override
     public List<Incidencia> findAll() {
-        String SQL_INCIDENCIA = "SELECT * FROM INCIDENCIAS";
+        String SQL = "SELECT * FROM INCIDENCIAS";
         List<Incidencia> incidencias = new ArrayList<>();
-        
         try {
             Class.forName("org.hsqldb.jdbc.JDBCDriver");
             try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
                  Statement stmt = con.createStatement();
-                 ResultSet rs = stmt.executeQuery(SQL_INCIDENCIA)) {
-                 
+                 ResultSet rs = stmt.executeQuery(SQL)) {
                 while (rs.next()) {
                     incidencias.add(buildIncidenciaFromResultSet(rs));
                 }
-            } catch (SQLException e) {
-                e.printStackTrace();
-                throw new RuntimeException(e);
-            }
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
-            throw new RuntimeException(e);
-        }
+            } catch (SQLException e) { e.printStackTrace(); throw new RuntimeException(e); }
+        } catch (ClassNotFoundException e) { e.printStackTrace(); throw new RuntimeException(e); }
         return incidencias;
     }
 
     @Override
     public List<Incidencia> findByTecnicoDni(String tecnicoDni) {
-        String SQL_INCIDENCIA = "SELECT * FROM INCIDENCIAS WHERE TECNICO = ?";
+        String SQL = "SELECT * FROM INCIDENCIAS WHERE TECNICO = ?";
         List<Incidencia> incidencias = new ArrayList<>();
-        
         try {
             Class.forName("org.hsqldb.jdbc.JDBCDriver");
             try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
-                 PreparedStatement pstmt = con.prepareStatement(SQL_INCIDENCIA)) {
-                 
+                 PreparedStatement pstmt = con.prepareStatement(SQL)) {
                 pstmt.setString(1, tecnicoDni);
-                
                 try (ResultSet rs = pstmt.executeQuery()) {
                     while (rs.next()) {
                         incidencias.add(buildIncidenciaFromResultSet(rs));
                     }
                 }
-            } catch (SQLException e) {
-                e.printStackTrace();
-                throw new RuntimeException(e);
-            }
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
-            throw new RuntimeException(e);
-        }
+            } catch (SQLException e) { e.printStackTrace(); throw new RuntimeException(e); }
+        } catch (ClassNotFoundException e) { e.printStackTrace(); throw new RuntimeException(e); }
         return incidencias;
     }
 
     @Override
     public List<Incidencia> findBySolicitanteDni(String solicitanteDni) {
-        String SQL_INCIDENCIA = "SELECT * FROM INCIDENCIAS WHERE SOLICITANTE = ?";
+        String SQL = "SELECT * FROM INCIDENCIAS WHERE SOLICITANTE = ?";
         List<Incidencia> incidencias = new ArrayList<>();
-        
         try {
             Class.forName("org.hsqldb.jdbc.JDBCDriver");
             try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
-                 PreparedStatement pstmt = con.prepareStatement(SQL_INCIDENCIA)) {
-                 
+                 PreparedStatement pstmt = con.prepareStatement(SQL)) {
                 pstmt.setString(1, solicitanteDni);
-                
                 try (ResultSet rs = pstmt.executeQuery()) {
                     while (rs.next()) {
                         incidencias.add(buildIncidenciaFromResultSet(rs));
                     }
                 }
+            } catch (SQLException e) { e.printStackTrace(); throw new RuntimeException(e); }
+        } catch (ClassNotFoundException e) { e.printStackTrace(); throw new RuntimeException(e); }
+        return incidencias;
+    }
+    @Override
+    public void update(Incidencia incidencia) {
+        String SQL = "UPDATE INCIDENCIAS SET TECNICO = ? WHERE ID = ?";
+        
+        try {
+            Class.forName("org.hsqldb.jdbc.JDBCDriver");
+            try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
+                 PreparedStatement pstmt = con.prepareStatement(SQL)) {
+                
+                if (incidencia.getTecnico() != null) {
+                    pstmt.setString(1, incidencia.getTecnico().getDni());
+                } else {
+                    pstmt.setNull(1, java.sql.Types.VARCHAR); // Si se desasigna
+                }
+                pstmt.setInt(2, incidencia.getId());
+                
+                pstmt.executeUpdate();
+
             } catch (SQLException e) {
                 e.printStackTrace();
                 throw new RuntimeException(e);
@@ -165,17 +162,17 @@ public class IncidenciaDAOImpl implements IncidenciaDAO {
             e.printStackTrace();
             throw new RuntimeException(e);
         }
-        return incidencias;
     }
 
+    
     private Incidencia buildIncidenciaFromResultSet(ResultSet rs) throws SQLException {
         Incidencia inc = new Incidencia();
         inc.setId(rs.getInt("ID"));
         inc.setTitulo(rs.getString("TITULO"));
         inc.setDescripcion(rs.getString("DESCRIPCION"));
         inc.setFechaCreacion(rs.getObject("FECHA_CREACION", LocalDateTime.class));
-        inc.setEstado(rs.getString("ESTADO"));
         inc.setCategoria(rs.getString("CATEGORIA"));
+        
         
         inc.setSolicitanteDni(rs.getString("SOLICITANTE"));
         inc.setTecnicoDni(rs.getString("TECNICO"));

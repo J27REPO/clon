@@ -1,0 +1,34 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <title>Gestión de Incidencias - Listado</title>
+</h:head>
+
+<h:body>
+    <p:growl id="growl" showDetail="true" sticky="false" life="3000"/>
+
+    <h:form>
+        <ui:include src="#{BeanLogin.isAdmin() ? '/templates/menu_admin.xhtml' : 
+                          BeanLogin.isTecnico() ? '/templates/menu_tecnico.xhtml' : 
+                          '/templates/menu_usuario.xhtml'}" />
+    </h:form>
+
+    <p:panel header="Estadísticas de Incidencias">
+        <h:panelGrid columns="3" cellpadding="10">
+            <h:outputText value="Incidencias Abiertas: #{BeanEstadisticas.numAbiertas}" />
+            <h:outputText value="Incidencias En progreso: #{BeanEstadisticas.numProgreso}" />
+            <h:outputText value="Incidencias Pendiente de usuario: #{BeanEstadisticas.numPendiente}" />
+            <h:outputText value="Incidencias Cerradas: #{BeanEstadisticas.numCerradas}" />
+            <h:outputText value="Incidencias de tipo Internet: #{BeanEstadisticas.numInternet}" />
+            <h:outputText value="Incidencias Telefonia: #{BeanEstadisticas.numTelefonia}" />
+            <h:outputText value="Incidencias Ordenador #{BeanEstadisticas.numOrdenador}" />
+            <h:outputText value="Tiempo Medio de Resolución: #{BeanEstadisticas.tiempoMedio}" />
+        </h:panelGrid>
+    </p:panel>
+    
+</h:body>
+</html>

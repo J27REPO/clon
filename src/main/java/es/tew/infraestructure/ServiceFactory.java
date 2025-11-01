@@ -3,6 +3,8 @@ package es.tew.infraestructure;
 import es.tew.business.loginServiceImpl;
 import es.tew.business.ComentarioService;
 import es.tew.business.ComentarioServiceImpl;
+import es.tew.business.EstadisticasService;
+import es.tew.business.EstadisticasServiceImpl;
 import es.tew.business.HistorialEstadoService;
 import es.tew.business.HistorialEstadoServiceImpl;
 import es.tew.business.IncidenciaService;
@@ -28,5 +30,8 @@ public class ServiceFactory {
     public static HistorialEstadoService getHistorialEstadoService() {
         return new HistorialEstadoServiceImpl();
         
+    }
+    public static EstadisticasService getEstadisticasService() {
+        return new EstadisticasServiceImpl();
     }
 }

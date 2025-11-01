@@ -146,11 +146,11 @@ public List<HistorialEstado> HistorialEstadoCerrada() {
             Class.forName("org.hsqldb.jdbc.JDBCDriver");
             try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
                     Statement stmt = con.createStatement();) {
-                ResultSet rs = stmt.executeQuery("SELECT ID,FECHA FROM HISTORIALESTADO where Estado_Nuevo='Cerrado' ");
+                ResultSet rs = stmt.executeQuery("SELECT INCIDENCIA,FECHA FROM HISTORIALESTADO where Estado_Nuevo='Cerrado' ");
                 List<HistorialEstado> Historial = new ArrayList<>();
                 
                 while (rs.next()) {
-                    Historial.add(new HistorialEstado(rs.getInt("ID"), rs.getTimestamp("FECHA")) );           
+                    Historial.add(new HistorialEstado(rs.getInt("INCIDENCIA"), rs.getTimestamp("FECHA")) );           
                 }
                 return Historial;
 
@@ -176,13 +176,13 @@ public List<HistorialEstado> HistorialEstadoAbierta_C(List<HistorialEstado> h) {
             Class.forName("org.hsqldb.jdbc.JDBCDriver");
             try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
                  PreparedStatement pstmt = con.prepareStatement(
-                     "SELECT ID,FECHA FROM HISTORIALESTADO where Estado_Nuevo='Abierta' AND ID=?")) {
+                     "SELECT INCIDENCIA,FECHA FROM HISTORIALESTADO where Estado_Nuevo='Abierta' AND INCIDENCIA=?")) {
 
                 pstmt.setInt(1, iterator.next().getId());
                 ResultSet rs = pstmt.executeQuery();
 
                 if (rs.next()) {  // Hay que mover rs.next() para leer datos
-                    Historial.add(new HistorialEstado(rs.getInt("ID"), rs.getTimestamp("FECHA")));
+                    Historial.add(new HistorialEstado(rs.getInt("INCIDENCIA"), rs.getTimestamp("FECHA")));
                 }
             } catch (SQLException e) {
                 e.printStackTrace();

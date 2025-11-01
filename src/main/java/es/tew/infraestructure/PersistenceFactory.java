@@ -23,5 +23,5 @@ public static IncidenciaDAO getIncidenciaDAO() {
     public static ComentarioDAO getComentarioDAO() {
         return new ComentarioDAOImpl();
     }
-    
+
 }

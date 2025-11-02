@@ -16,60 +16,50 @@
     <h:form id="formCrear">
         <ui:include src="#{BeanLogin.isAdmin() ? '/templates/menu_admin.xhtml' : 
                           BeanLogin.isTecnico() ? '/templates/menu_tecnico.xhtml' : 
-              
-            '/templates/menu_usuario.xhtml'}" />
+                          '/templates/menu_usuario.xhtml'}" />
 
-        <p:panel header="#{msgs.crearIncidencia}" style="margin-bottom: 20px;">
+        <p:panel header="#{msgs.crearIncidencian}" style="margin-bottom: 20px;">
         
             <p:messages id="msgs" showDetail="true" closable="true"/>
 
             <p:panelGrid columns="2" layout="grid" columnClasses="ui:grid-col-2, ui:grid-col-10">
                 <h:outputLabel for="titulo" value="#{msgs.incidenciaTitulo}:"/>
                 <p:inputText id="titulo" 
- 
-                            value="#{BeanIncidencias.nuevaIncidencia.titulo}" 
+                             value="#{BeanIncidencias.nuevaIncidencia.titulo}" 
                              required="true" 
                              requiredMessage="#{msgs.crearIncidenciaTituloObligatorio}" 
-           
-                  style="width: 100%;"/>
+                             style="width: 100%;"/>
 
                 <h:outputLabel for="categoria" value="#{msgs.incidenciaCategoria}:"/>
                 <p:selectOneMenu id="categoria" 
                                  value="#{BeanIncidencias.nuevaIncidencia.categoria}"
-            
-                     required="true"
+                                 required="true"
                                  requiredMessage="#{msgs.crearIncidenciaCategoriaObligatorio}">
                     <f:selectItem itemLabel="#{msgs.crearIncidenciaSeleccione}" itemValue="#{null}" noSelectionOption="true" />
-                    <f:selectItem itemLabel="#{msgs.estadisticasInternet}" 
-itemValue="Internet"/>
+                    <f:selectItem itemLabel="#{msgs.estadisticasInternet}" itemValue="Internet"/>
                     <f:selectItem itemLabel="#{msgs.estadisticasTelefonia}" itemValue="Telefonia"/>
                     <f:selectItem itemLabel="#{msgs.estadisticasOrdenador}" itemValue="Ordenador"/>
                 </p:selectOneMenu>
                 
-                <h:outputLabel for="descripcion" value="Descripción:"/>
-      
-          <p:inputTextarea id="descripcion" 
+                <h:outputLabel for="descripcion" value="#{msgs.incidenciaDescripcion}:"/>
+                <p:inputTextarea id="descripcion" 
                                  value="#{BeanIncidencias.nuevaIncidencia.descripcion}" 
                                  rows="6" 
-                    
-             style="width: 100%;"
-required="true"
+                                 style="width: 100%;"
+                                 required="true"
                                  requiredMessage="La descripción es obligatoria"/>
             </p:panelGrid>
             
-            <p:commandButton value="#{msgs.crearIncidenciaCrear}" 
-                          
-   action="#{BeanIncidencias.guardarIncidencia}" 
+            <p:commandButton value="#{msgs.crearIncidenciacrear}" 
+                             action="#{BeanIncidencias.guardarIncidencia}" 
                              update="@form"
                              icon="pi pi-check"
                              style="margin-top:10px;"/>
-        
-                     
+                             
             <p:button value="#{msgs.listadoUsuariosCancelar}" 
-                      outcome="/restricted/listado.xhtml" 
+                      outcome="listado" 
                       immediate="true"
-                    
-  style="margin-left: 10px;"/>
+                      style="margin-left: 10px;"/>
         </p:panel>
     </h:form>
 </f:view>

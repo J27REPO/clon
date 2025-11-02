@@ -5,66 +5,98 @@
       xmlns:ui="jakarta.faces.facelets">
 
 <h:head>
-    <title>#{msgs.incidenciasTitulo}</title>
+    <title>#{msgs.estadisticasTitulo}</title>
 </h:head>
 
 <h:body>
-    <f:view locale="#{settings.locale}">
     <p:growl id="growl" showDetail="true" sticky="false" life="3000"/>
 
     <h:form>
         <ui:include src="#{BeanLogin.isAdmin() ? '/templates/menu_admin.xhtml' : 
                           BeanLogin.isTecnico() ? '/templates/menu_tecnico.xhtml' : 
-                          '/templates/menu_usuario.xhtml'}" />
+                
+          '/templates/menu_usuario.xhtml'}" />
     </h:form>
 
-    <p:panel header="#{msgs.incidenciasTitulo}">
+    <p:panel header="#{msgs.estadisticasTitulo}">
+        <h:panelGrid columns="1" cellpadding="8">
+    
+            <h:outputText value="#{msgs.estadisticasEsados}: 
+                #{msgs.estadisticaAbierto}: #{BeanEstadisticas.numAbiertas}, 
+                #{msgs.estadisticaEnProgreso}: #{BeanEstadisticas.numProgreso}, 
+
+                #{msgs.estadisticaPendiente}: #{BeanEstadisticas.numPendiente}, 
+                #{msgs.estadisticaCerrado}: #{BeanEstadisticas.numCerradas}" />
+    
+            <h:outputText value="#{msgs.estadisticasTipo}: 
+                #{msgs.estadisticasInternet}: #{BeanEstadisticas.numInternet}, 
+            
+    #{msgs.estadisticasTelefonia}: #{BeanEstadisticas.numTelefonia}, 
+                #{msgs.estadisticasOrdenador}: #{BeanEstadisticas.numOrdenador}" />
+    
+            <h:outputText value="#{msgs.estadisticaTiempo}: #{BeanEstadisticas.tiempoMedio}" />
+
+        </h:panelGrid>
+    </p:panel>
+    
+    <p:panel header="#{msgs.estadisticaIncidencia}">
         <h:form>
-            <p:dataTable var="inc" 
-                         value="#{BeanIncidencias.listaIncidencias}" 
+            <p:dataTable 
+var="inc" 
+            value="#{BeanEstadisticas.incidenciaMasAntigua}"
                          emptyMessage="#{msgs.estadisticaIncidenciamen}"
                          paginator="true" rows="10"
                          style="width: 100%;">
-                
+          
+      
                 <p:column headerText="ID" width="50" sortBy="#{inc.id}">
                     <h:outputText value="#{inc.id}" />
                 </p:column>
                 
                 <p:column headerText="#{msgs.incidenciaTitulo}" sortBy="#{inc.titulo}">
-                    <h:outputText value="#{inc.titulo}" />
+   
+                 <h:outputText value="#{inc.titulo}" />
                 </p:column>
                 
                 <p:column headerText="#{msgs.incidenciaEstado}" width="100" sortBy="#{inc.estado}">
                     <h:outputText value="#{inc.estado}" />
-                </p:column>
+        
+        </p:column>
                 
                 <p:column headerText="#{msgs.incidenciaCategoria}" width="100" sortBy="#{inc.categoria}">
                     <h:outputText value="#{inc.categoria}" />
                 </p:column>
                 
-                <p:column headerText="#{msgs.incidenciaSolicitante}" width="150" sortBy="#{inc.solicitante.apellidos}">
+   
+             <p:column headerText="#{msgs.incidenciaSolicitante}" width="150" sortBy="#{inc.solicitante.apellidos}">
                     <h:outputText value="#{inc.solicitante.nombre} #{inc.solicitante.apellidos}" />
                 </p:column>
                 
                 <p:column headerText="#{msgs.incidenciaTecnico}" width="150" sortBy="#{inc.tecnico.apellidos}">
-                    <h:outputText value="#{inc.tecnico != null ? (inc.tecnico.nombre) : 'Pendiente'}" />
+          
+          <h:outputText value="#{inc.tecnico != null ?
+(inc.tecnico.nombre) : 'Pendiente'}" />
                 </p:column>
                 
                 <p:column headerText="#{msgs.incidenciaFecha}" width="150" sortBy="#{inc.fechaCreacion}">
                     <h:outputText value="#{inc.fechaCreacion}">
-                        <f:convertDateTime pattern="dd/MM/yyyy HH:mm" type="localDateTime" />
+                        <f:convertDateTime 
+pattern="dd/MM/yyyy HH:mm" type="localDateTime" />
                     </h:outputText>
                 </p:column>
                 
-                <p:column headerText="#{msgs.incidenciaAcciones}">
-                    <h:link outcome="detalle" value="#{msgs.incidenciaVerDetalles}">
+                <p:column headerText="Acciones">
+                    <p:button value="#{msgs.incidenciaVerDetalles}" 
+                              outcome="/restricted/detalle.xhtml"
+                              icon="pi pi-search">
                         <f:param name="id" value="#{inc.id}" />
-                    </h:link>
+     
+           </p:button>
                 </p:column>
                 
             </p:dataTable>
         </h:form>
     </p:panel>
-    </f:view>
+    
 </h:body>
 </html>

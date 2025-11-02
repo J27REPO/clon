@@ -6,14 +6,13 @@
       <h:head>
         <title>#{msgs.CrearUsuarios_subtitulo}</title>
     </h:head>
-
     <h:body>
-        <f:view locale="#{settings.locale}">
         <h:form>
         <ui:include src="#{BeanLogin.isAdmin() ? '/templates/menu_admin.xhtml' : 
         BeanLogin.isTecnico() ? '/templates/menu_tecnico.xhtml' : 
                   '/templates/menu_usuario.xhtml'}" />
-    </h:form>
+ 
+   </h:form>
 
     <h:form id="formCrearUsuario">
 
@@ -24,11 +23,14 @@
 
                 <h:outputLabel for="nombre" value="#{msgs.listadoUsuariosNombre}" />
                 <p:inputText id="nombre" value="#{BeanUsuarios.usuario.nombre}" required="true"
-                    requiredMessage="#{msgs.listadoUsuariosNombreObligatorio}" style="width:100%;" />
+          
+          requiredMessage="#{msgs.listadoUsuariosNombreObligatorio}" style="width:100%;"
+/>
 
                 <h:outputLabel for="apellidos" value="#{msgs.listadoUsuariosApellidos}" />
                 <p:inputText id="apellidos" value="#{BeanUsuarios.usuario.apellidos}" required="true"
-                    requiredMessage="#{msgs.listadoUsuariosApellidosObligatorio}" style="width:100%;" />
+                    requiredMessage="#{msgs.listadoUsuariosApellidosObligatorio}" style="width:100%;"
+/>
 
                 <h:outputLabel for="dni" value="DNI:" />
                 <p:inputText id="dni" value="#{BeanUsuarios.usuario.dni}" required="true"
@@ -37,11 +39,13 @@
                 </p:inputText>
 
 
-                <h:outputLabel for="rol" value="#{msgs.listadoUsuariosRol}" />
+    
+            <h:outputLabel for="rol" value="#{msgs.listadoUsuariosRol}" />
                 <p:selectOneMenu id="rol" value="#{BeanUsuarios.usuario.rol}" required="true"
                     requiredMessage="#{msgs.listadoUsuariosRolObligatorio}" style="width:100%;">
                     <f:selectItem itemLabel="Seleccione un rol" itemValue="" noSelectionOption="true" />
-                    <f:selectItem itemLabel="Usuario" itemValue="Usuario" />
+                   
+ <f:selectItem itemLabel="Usuario" itemValue="Usuario" />
                     <f:selectItem itemLabel="Técnico" itemValue="Tecnico" />
                 </p:selectOneMenu>
 
@@ -49,31 +53,34 @@
 
             <div style="margin-top: 15px;">
                 <p:commandButton value="#{msgs.listadoUsuariosCrear}" 
-    action="#{BeanUsuarios.salva}"
-    update="panelPassword" 
-    icon="pi pi-check" 
-    style="margin-right: 10px;" 
- />
+                    action="#{BeanUsuarios.salva}"
+                    update="panelPassword" 
+                    
+icon="pi pi-check" 
+                    style="margin-right: 10px;" 
+                />
 
-
-                <p:button value="#{msgs.listadoUsuariosCancelar}" outcome="/listado.xhtml" icon="pi pi-times"
-                    styleClass="ui-button-secondary" />
+                <p:button value="#{msgs.listadoUsuariosCancelar}" 
+                          outcome="/restricted/listadoUsuarios.xhtml" 
+                          icon="pi pi-times"
+                          styleClass="ui-button-secondary" />
             </div>
         </p:panel>
 
-        <!-- Panel para mostrar la contraseña generada -->
         <p:outputPanel id="panelPassword" autoUpdate="true" style="display:block">
-            <h:outputText value="#{msgs.crearUsuarioGenerado}: " style="font-weight:bold;" />
-            <h:outputText value="#{BeanUsuarios.usuario.password}" style="color:blue;" />
+     
+       <h:outputText value="Contraseña generada: " style="font-weight:bold;"
+/>
+            <h:outputText value="#{BeanUsuarios.usuario.password}" style="color:blue;"
+/>
             <p:commandButton value="#{msgs.listadoUsuariosContinuar}" 
             action="#{BeanUsuarios.limpiar}"
             icon="pi pi-check" 
-            style="margin-right: 10px;" 
-         />
+            style="margin-right: 10px;"
+/>
         </p:outputPanel>
         
 
     </h:form>
-        </f:view>
 </h:body>
 </html>

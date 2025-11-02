@@ -15,10 +15,21 @@
     <navigation-rule>
         <from-view-id>/login.xhtml</from-view-id>
         <navigation-case>
-            <from-outcome>exito</from-outcome>
-            <to-view-id>/restricted/listado.xhtml</to-view-id>
+            <from-outcome>Administrador</from-outcome>
+            <to-view-id>/admin/ListadoIncidenciasAdmin.xhtml</to-view-id>
             <redirect/>
         </navigation-case>
+                <navigation-case>
+            <from-outcome>Tecnico</from-outcome>
+            <to-view-id>/tecnico/ListadoIncidencias.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+                <navigation-case>
+            <from-outcome>Usuario</from-outcome>
+            <to-view-id>/usuario/ListadoIncidencias.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+
         <navigation-case>
             <from-outcome>errorLogin</from-outcome>
             <to-view-id>/login.xhtml</to-view-id>
@@ -85,7 +96,7 @@
             <to-view-id>/admin/listadoUsuarios.xhtml</to-view-id>
         </navigation-case>
 
-        
+
     </navigation-rule>
 
 </faces-config>

@@ -8,7 +8,7 @@
       xmlns:ui="jakarta.faces.facelets">
 
 <h:head>
-    <title>Nueva Incidencia</title>
+    <title>#{msgs.crearIncidencia}</title>
 </h:head>
 
 <h:body>
@@ -17,30 +17,30 @@
                           BeanLogin.isTecnico() ? '/templates/menu_tecnico.xhtml' : 
                           '/templates/menu_usuario.xhtml'}" />
 
-        <p:panel header="Crear Nueva Incidencia" style="margin-bottom: 20px;">
+        <p:panel header="#{msgs.crearIncidencian}" style="margin-bottom: 20px;">
         
             <p:messages id="msgs" showDetail="true" closable="true"/>
 
             <p:panelGrid columns="2" layout="grid" columnClasses="ui:grid-col-2, ui:grid-col-10">
-                <h:outputLabel for="titulo" value="Título:"/>
+                <h:outputLabel for="titulo" value="#{msgs.incidenciaTitulo}:"/>
                 <p:inputText id="titulo" 
                              value="#{BeanIncidencias.nuevaIncidencia.titulo}" 
                              required="true" 
-                             requiredMessage="El título es obligatorio" 
+                             requiredMessage="#{msgs.crearIncidenciaTituloObligatorio}" 
                              style="width: 100%;"/>
 
-                <h:outputLabel for="categoria" value="Categoría:"/>
+                <h:outputLabel for="categoria" value="#{msgs.incidenciaCategoria}:"/>
                 <p:selectOneMenu id="categoria" 
                                  value="#{BeanIncidencias.nuevaIncidencia.categoria}"
                                  required="true"
-                                 requiredMessage="Debe seleccionar una categoría">
-                    <f:selectItem itemLabel="Seleccione una..." itemValue="#{null}" noSelectionOption="true" />
-                    <f:selectItem itemLabel="Internet" itemValue="Internet"/>
-                    <f:selectItem itemLabel="Telefonia" itemValue="Telefonia"/>
-                    <f:selectItem itemLabel="Ordenador" itemValue="Ordenador"/>
+                                 requiredMessage="#{msgs.crearIncidenciaCategoriaObligatorio}">
+                    <f:selectItem itemLabel="#{msgs.crearIncidenciaSeleccione}" itemValue="#{null}" noSelectionOption="true" />
+                    <f:selectItem itemLabel="#{msgs.estadisticasInternet}" itemValue="Internet"/>
+                    <f:selectItem itemLabel="#{msgs.estadisticasTelefonia}" itemValue="Telefonia"/>
+                    <f:selectItem itemLabel="#{msgs.estadisticasOrdenador}" itemValue="Ordenador"/>
                 </p:selectOneMenu>
                 
-                <h:outputLabel for="descripcion" value="Descripción:"/>
+                <h:outputLabel for="#{msgs.incidenciaDescripcion}" value="Descripción:"/>
                 <p:inputTextarea id="descripcion" 
                                  value="#{BeanIncidencias.nuevaIncidencia.descripcion}" 
                                  rows="6" 
@@ -49,13 +49,13 @@
                                  requiredMessage="La descripción es obligatoria"/>
             </p:panelGrid>
             
-            <p:commandButton value="Crear Incidencia" 
+            <p:commandButton value="#{msgs.crearIncidenciacrear}" 
                              action="#{BeanIncidencias.guardarIncidencia}" 
                              update="@form"
                              icon="pi pi-check"
                              style="margin-top:10px;"/>
                              
-            <p:button value="Cancelar" 
+            <p:button value="#{msgs.listadoUsuariosCancelar}" 
                       outcome="listado" 
                       immediate="true"
                       style="margin-left: 10px;"/>

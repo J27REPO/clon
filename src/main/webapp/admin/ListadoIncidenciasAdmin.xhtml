@@ -1,22 +1,14 @@
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core"
-      xmlns:p="http://primefaces.org/ui"
-      xmlns:ui="jakarta.faces.facelets">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    template="/templates/menuAdmin.xhtml">
 
-<h:head>
-    <title>#{msgs.incidenciasTitulo}</title>
-</h:head>
+<ui:define name="subtitle">#{msgs.incidenciasTitulo}</ui:define>
 
-<h:body>
-    <f:view locale="#{settings.locale}">
-    <p:growl id="growl" showDetail="true" sticky="false" life="3000"/>
+<ui:define name="cuerpo">
 
-    <h:form>
-        <ui:include src="#{BeanLogin.isAdmin() ? '/templates/menu_admin.xhtml' : 
-                          BeanLogin.isTecnico() ? '/templates/menu_tecnico.xhtml' : 
-                          '/templates/menu_usuario.xhtml'}" />
-    </h:form>
 
     <p:panel header="#{msgs.incidenciasTitulo}">
         <h:form>
@@ -26,9 +18,6 @@
                          paginator="true" rows="10"
                          style="width: 100%;">
                 
-                <p:column headerText="ID" width="50" sortBy="#{inc.id}">
-                    <h:outputText value="#{inc.id}" />
-                </p:column>
                 
                 <p:column headerText="#{msgs.incidenciaTitulo}" sortBy="#{inc.titulo}">
                     <h:outputText value="#{inc.titulo}" />
@@ -63,6 +52,6 @@
             </p:dataTable>
         </h:form>
     </p:panel>
-    </f:view>
-</h:body>
-</html>
+</ui:define>
+
+</ui:composition>

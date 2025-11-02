@@ -1,22 +1,14 @@
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core"
-      xmlns:p="http://primefaces.org/ui"
-      xmlns:ui="jakarta.faces.facelets">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    template="/templates/menuAdmin.xhtml">
 
-<h:head>
-    <title>#{msgs.estadisticasTitulo}</title>
-</h:head>
+    <ui:define name="subtitle">#{msgs.estadisticasTitulo}</ui:define>
 
-<h:body>
-    <f:view locale="#{settings.locale}">
+<ui:define name="cuerpo"> 
     <p:growl id="growl" showDetail="true" sticky="false" life="3000"/>
-
-    <h:form>
-        <ui:include src="#{BeanLogin.isAdmin() ? '/templates/menu_admin.xhtml' : 
-                          BeanLogin.isTecnico() ? '/templates/menu_tecnico.xhtml' : 
-                          '/templates/menu_usuario.xhtml'}" />
-    </h:form>
 
     <p:panel header="#{msgs.estadisticasTitulo}">
         <h:panelGrid columns="1" cellpadding="8">
@@ -70,6 +62,6 @@
         </h:form>
     </p:panel>
     
-    </f:view>
-</h:body>
-</html>
+</ui:define>
+
+</ui:composition>

@@ -1,20 +1,13 @@
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="http://xmlns.jcp.org/jsf/html"
-      xmlns:f="http://xmlns.jcp.org/jsf/core"
-      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
-      xmlns:p="http://primefaces.org/ui">
-      <h:head>
-        <title>#{msgs.CrearUsuarios_subtitulo}</title>
-    </h:head>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    template="/templates/menuAdmin.xhtml">
 
-    <h:body>
-        <f:view locale="#{settings.locale}">
-        <h:form>
-        <ui:include src="#{BeanLogin.isAdmin() ? '/templates/menu_admin.xhtml' : 
-        BeanLogin.isTecnico() ? '/templates/menu_tecnico.xhtml' : 
-                  '/templates/menu_usuario.xhtml'}" />
-    </h:form>
+<ui:define name="subtitle">#{msgs.CrearUsuarios_subtitulo}</ui:define>
 
+<ui:define name="cuerpo">
     <h:form id="formCrearUsuario">
 
         <p:panel header="#{msgs.CrearUsuariosAlta}" style="margin-bottom: 20px;">
@@ -78,6 +71,6 @@
         
 
     </h:form>
-        </f:view>
-</h:body>
-</html>
+</ui:define>
+
+</ui:composition>

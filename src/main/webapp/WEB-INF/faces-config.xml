@@ -78,12 +78,14 @@
     </navigation-rule>
 
         <navigation-rule>
-        <from-view-id>/restricted/crearUsuario.xhtml</from-view-id>
+        <from-view-id>/admin/crearUsuario.xhtml</from-view-id>
 
         <navigation-case>
             <from-outcome>limpiar</from-outcome>
-            <to-view-id>/restricted/listadoUsuarios.xhtml</to-view-id>
+            <to-view-id>/admin/listadoUsuarios.xhtml</to-view-id>
         </navigation-case>
+
+        
     </navigation-rule>
 
 </faces-config>

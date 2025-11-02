@@ -14,29 +14,43 @@ public class ComentarioServiceImpl implements ComentarioService {
 
     @Override
     public void save(Comentario comentario) throws Exception {
+        
+        
         if (comentario == null) {
             throw new Exception("El comentario no puede ser nulo");
-            
         }
         if (comentario.getIncidenciaId() <= 0) {
             throw new Exception("El ID de la incidencia no es válido");
-            
         }
-        comentarioDAO.save(comentario);
+        if (comentario.getTexto() == null || comentario.getTexto().trim().isEmpty()) {
+            throw new Exception("El texto del comentario no puede estar vacío");
+        }
+        
+       
+        try {
+            comentarioDAO.save(comentario);
+        } catch (Exception e) {
+            throw new Exception("Error al guardar el comentario: " + e.getMessage());
+        }
     }
 
     @Override
     public List<Comentario> findByIncidenciaId(long incidenciaId) throws Exception {
         
-        List<Comentario> comentariosPlanos = comentarioDAO.findByIncidenciaId(incidenciaId);
-        
-        for (Comentario com : comentariosPlanos) {
-            if (com.getAutorDni() != null) {
-                Usuario autor = usuarioDAO.findByDni(com.getAutorDni());
-                com.setAutor(autor);
+        try {
+            List<Comentario> comentariosPlanos = comentarioDAO.findByIncidenciaId(incidenciaId);
+            
+            for (Comentario com : comentariosPlanos) {
+                if (com.getAutorDni() != null) {
+                    Usuario autor = usuarioDAO.findByDni(com.getAutorDni());
+                    com.setAutor(autor);
+                }
             }
+            
+            return comentariosPlanos;
+            
+        } catch (Exception e) {
+            throw new Exception("Error al recuperar los comentarios: " + e.getMessage());
         }
-        
-        return comentariosPlanos;
     }
 }

@@ -5,9 +5,9 @@ import java.util.List;
 import es.tew.model.Usuario;
 
 public interface UsuarioService {
-    List<Usuario> getUsuarios();
-    int saveUsuario(Usuario Usuario);
-    boolean UsuarioExiste(Usuario usuario);
+    List<Usuario> getUsuarios() throws Exception;
+    int saveUsuario(Usuario Usuario) throws Exception;
+    boolean UsuarioExiste(Usuario usuario) throws Exception;
     String generarcontraseña();
-    List<Usuario> getTecnicos();
+    List<Usuario> getTecnicos() throws Exception;
 }

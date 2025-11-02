@@ -14,69 +14,81 @@ import es.tew.model.Incidencia;
 public class EstadisticasServiceImpl implements EstadisticasService {
 
     @Override
-    public HashMap<String, Integer> contIncidenciasPorEstado() {
-        return PersistenceFactory.getHistorialEstadosDAO().contarIncidenciasEstado();
-    }
-
-    @Override
-    public Map<String, Integer> contIncidenciasPorCategoria() {
-        return PersistenceFactory.getIncidenciaDAO().incidenciasCategoria();
-    }
-
-    @Override
-    public String tiempoMedioResolucion() {
-        List<HistorialEstado> h = PersistenceFactory.getHistorialEstadosDAO().HistorialEstadoCerrada();   // Fechas de cierre
-        List<HistorialEstado> a = PersistenceFactory.getHistorialEstadosDAO().HistorialEstadoAbierta_C(h); // Fechas de apertura correspondientes
-    
-        if (h == null || a == null || h.isEmpty() || a.isEmpty()) {
-            System.out.println("Listas de historial nulas o vacías.");
-            return "No hay incidencias para calcular";
+    public HashMap<String, Integer> contIncidenciasPorEstado() throws Exception {
+        try {
+            return PersistenceFactory.getHistorialEstadosDAO().contarIncidenciasEstado();
+        } catch (Exception e) {
+            throw new Exception("Error al contar incidencias por estado: " + e.getMessage());
         }
-    
-        long totalSegundos = 0;
-        int contador = 0;
-    
-        Iterator<HistorialEstado> itH = h.iterator();
-        Iterator<HistorialEstado> itA = a.iterator();
-    
-        while (itH.hasNext() && itA.hasNext()) {
-            LocalDateTime cierre = itH.next().getFecha();
-            LocalDateTime apertura = itA.next().getFecha();
-    
-            System.out.println("Apertura: " + apertura + ", Cierre: " + cierre);
-    
-            if (cierre != null && apertura != null) {
-                long diferencia = java.time.Duration.between(apertura, cierre).getSeconds();
-                System.out.println("Diferencia en segundos: " + diferencia);
-                totalSegundos += diferencia;
-                contador++;
+    }
+
+    @Override
+    public Map<String, Integer> contIncidenciasPorCategoria() throws Exception {
+        try {
+            return PersistenceFactory.getIncidenciaDAO().incidenciasCategoria();
+        } catch (Exception e) {
+            throw new Exception("Error al contar incidencias por categoría: " + e.getMessage());
+        }
+    }
+
+    @Override
+    public String tiempoMedioResolucion() throws Exception {
+        try {
+            List<HistorialEstado> h = PersistenceFactory.getHistorialEstadosDAO().HistorialEstadoCerrada(); // Fechas de cierre
+            List<HistorialEstado> a = PersistenceFactory.getHistorialEstadosDAO().HistorialEstadoAbierta_C(h); // Fechas de apertura correspondientes
+
+            if (h == null || a == null || h.isEmpty() || a.isEmpty()) {
+                return "No hay incidencias para calcular";
             }
+
+            long totalSegundos = 0;
+            int contador = 0;
+
+            Iterator<HistorialEstado> itH = h.iterator();
+            Iterator<HistorialEstado> itA = a.iterator();
+
+            while (itH.hasNext() && itA.hasNext()) {
+                LocalDateTime cierre = itH.next().getFecha();
+                LocalDateTime apertura = itA.next().getFecha();
+
+                if (cierre != null && apertura != null) {
+                    long diferencia = java.time.Duration.between(apertura, cierre).getSeconds();
+                    totalSegundos += diferencia;
+                    contador++;
+                }
+            }
+
+            if (contador == 0) {
+                return "No hay incidencias para calcular";
+            }
+
+            long promedioSegundos = totalSegundos / contador;
+            Duration duracionPromedio = Duration.ofSeconds(promedioSegundos);
+
+            long dias = duracionPromedio.toDays();
+            long horas = duracionPromedio.toHours() % 24;
+            long minutos = duracionPromedio.toMinutes() % 60;
+            long segundos = duracionPromedio.getSeconds() % 60;
+
+            String tiempoMedioStr = dias + " días " + horas + " horas " + minutos + " minutos " + segundos + " segundos";
+
+            return tiempoMedioStr;
+        } catch (Exception e) {
+            throw new Exception("Error al calcular el tiempo medio: " + e.getMessage());
         }
-    
-        if (contador == 0) {
-            System.out.println("No hay incidencias para calcular.");
-            return "No hay incidencias para calcular";
-        }
-    
-        long promedioSegundos = totalSegundos / contador;
-        Duration duracionPromedio = Duration.ofSeconds(promedioSegundos);
-    
-        long dias = duracionPromedio.toDays();
-        long horas = duracionPromedio.toHours() % 24;
-        long minutos = duracionPromedio.toMinutes() % 60;
-        long segundos = duracionPromedio.getSeconds() % 60;
-    
-        String tiempoMedioStr = dias + " días " + horas + " horas " + minutos + " minutos " + segundos + " segundos";
-        System.out.println("Tiempo medio calculado: " + tiempoMedioStr);
-    
-        return tiempoMedioStr;
     }
 
     @Override
-    public Incidencia IncidenciaMasAntigua() {
-        HistorialEstado HistorialEstado = PersistenceFactory.getHistorialEstadosDAO().IncidenciaMasAntigua();
-        return PersistenceFactory.getIncidenciaDAO().findByIncidencia(HistorialEstado);
-
+    public Incidencia IncidenciaMasAntigua() throws Exception  {
+        try {
+            HistorialEstado HistorialEstado = PersistenceFactory.getHistorialEstadosDAO().IncidenciaMasAntigua();
+            if (HistorialEstado == null) {
+                return null; // O lanzar new Exception("No hay incidencias antiguas") si se prefiere
+            }
+            return PersistenceFactory.getIncidenciaDAO().findByIncidencia(HistorialEstado);
+        } catch (Exception e) {
+            throw new Exception("Error al obtener la incidencia más antigua: " + e.getMessage());
+        }
     }
     
     

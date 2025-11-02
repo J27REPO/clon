@@ -116,7 +116,6 @@ public class UsuarioDAOImpl implements UsuarioDAO{
             } }
             catch (SQLException e) {
                 e.printStackTrace();
-                throw new RuntimeException(e);
             }
         } catch (ClassNotFoundException e) {
             e.printStackTrace();

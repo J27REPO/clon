@@ -33,12 +33,14 @@ public class BeanLogin implements Serializable {
     }
 
     public String login() {
-        try {
+        FacesContext jsfCtx = FacesContext.getCurrentInstance();
+        ResourceBundle bundle = jsfCtx.getApplication().getResourceBundle(jsfCtx, "msgs");
+        FacesMessage msg ;
+               try {
+ 
             Optional<Usuario> fromService = userService.getUsuarioLogin(user);
             if (fromService.isEmpty()) {
-                FacesContext jsfCtx = FacesContext.getCurrentInstance();
-                ResourceBundle bundle = jsfCtx.getApplication().getResourceBundle(jsfCtx, "msgs");
-                FacesMessage msg = new FacesMessage(FacesMessage.SEVERITY_WARN, bundle.getString("login_error"), null);
+                msg = new FacesMessage(FacesMessage.SEVERITY_WARN, bundle.getString("error_login"), null);
                 jsfCtx.addMessage(null, msg);
                 return "errorLogin";
             }
@@ -49,6 +51,7 @@ public class BeanLogin implements Serializable {
             return "exito";
         } catch (Exception e) {
             return "errorLogin";
+
         }
     }
 

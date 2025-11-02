@@ -3,7 +3,6 @@ package es.tew.business;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
-import java.util.ArrayList;
 
 import es.tew.infraestructure.PersistenceFactory;
 import es.tew.model.HistorialEstado; 

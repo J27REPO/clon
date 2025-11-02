@@ -2,9 +2,11 @@ package es.tew.presentation;
 
 import java.io.Serializable;
 import java.util.HashMap;
+
 import java.util.Map;
 import es.tew.business.EstadisticasService;
 import es.tew.infraestructure.ServiceFactory;
+import es.tew.model.HistorialEstado;
 import es.tew.model.Incidencia;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
@@ -27,7 +29,7 @@ public class BeanEstadisticas implements Serializable{
  private int numOrdenador;
  private String tiempoMedio;
  private Incidencia incidenciaMasAntigua;
-
+ private HistorialEstado historialMasAntiguo;
     @PostConstruct
     public void init() {
         try{
@@ -43,7 +45,13 @@ public class BeanEstadisticas implements Serializable{
     numOrdenador  = estadisticasCategorias.get("Ordenador");    
     tiempoMedio=estadisticasService.tiempoMedioResolucion();
     try {
-        incidenciaMasAntigua = estadisticasService.IncidenciaMasAntigua();
+        historialMasAntiguo = estadisticasService.historialMasAntiguo();
+        incidenciaMasAntigua = estadisticasService.incidenciaPorHistorial(historialMasAntiguo);
+        System.out.println("Titulo"+ getIncidenciaMasAntigua().getTitulo());
+        System.out.println("creación: " +getIncidenciaMasAntigua().getFechaCreacion());
+        System.out.println("Ultima"+ getHistorialMasAntiguo().getFecha());
+        System.out.println("Estado"+ getHistorialMasAntiguo().getEstadoNuevo());
+        System.out.println("Categoría"+ getIncidenciaMasAntigua().getCategoria());
     } catch (NullPointerException npe) {
         incidenciaMasAntigua = null;
         System.err.println("No se pudo calcular la incidencia más antigua: " + npe.getMessage());
@@ -148,6 +156,12 @@ public class BeanEstadisticas implements Serializable{
 
     public void setIncidenciaMasAntigua(Incidencia incidenciaMasAntigua) {
         this.incidenciaMasAntigua = incidenciaMasAntigua;
+    }
+    public HistorialEstado getHistorialMasAntiguo() {
+        return historialMasAntiguo;
+    }
+    public void setHistorialMasAntiguo(HistorialEstado historialMasAntiguo) {
+        this.historialMasAntiguo = historialMasAntiguo;
     }
 
 

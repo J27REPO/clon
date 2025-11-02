@@ -14,6 +14,12 @@ public class HistorialEstado implements Serializable {
     public HistorialEstado(int int1, LocalDateTime timestamp) {
     incidenciaId=int1;
     fecha=timestamp;}
+    public HistorialEstado(int i, LocalDateTime localDateTime, String string) {
+    incidenciaId=i;
+    fecha=localDateTime;
+    estadoNuevo=string;
+
+    }
     public HistorialEstado() {
     }
     public static long getSerialversionuid() {

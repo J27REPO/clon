@@ -8,14 +8,16 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 import java.sql.DriverManager;
 import java.sql.Connection;
 
 import es.tew.model.HistorialEstado;
-import es.tew.model.Incidencia;
-import jakarta.validation.constraints.Null;
+
 
 public class HistorialEstadoDAOImpl implements HistorialEstadoDAO {
 
@@ -215,57 +217,53 @@ public List<HistorialEstado> HistorialEstadoAbierta_C(List<HistorialEstado> h) {
 public HistorialEstado IncidenciaMasAntigua() {
     System.out.println("Buscando la incidencia más antigua pendiente...");
     List<HistorialEstado> abiertas = new ArrayList<>();
-    List<HistorialEstado> cerradas = new ArrayList<>();
-    HistorialEstado hist=new HistorialEstado();
+    // Usamos un Set para almacenar los IDs de las incidencias cerradas para un filtrado rápido
+    Set<Integer> idsIncidenciasCerradas = new HashSet<>(); 
+
     try {
         Class.forName("org.hsqldb.jdbc.JDBCDriver");
         try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
              Statement stmt = con.createStatement()) {
 
-            // Incidencias abiertas
+            // 1. Obtener todos los registros de historial donde el estado fue 'Abierta'
             ResultSet rsAbiertas = stmt.executeQuery(
-                "SELECT INCIDENCIA, FECHA FROM HISTORIALESTADOS WHERE ESTADO_NUEVO='Abierta'");
+                "SELECT INCIDENCIA, FECHA,ESTADO_NUEVO FROM HISTORIALESTADOS WHERE ESTADO_NUEVO='Abierta'");
             while (rsAbiertas.next()) {
                 abiertas.add(new HistorialEstado(
                     rsAbiertas.getInt("INCIDENCIA"),
-                    rsAbiertas.getObject("FECHA", LocalDateTime.class)
+                    rsAbiertas.getObject("FECHA", LocalDateTime.class),
+                    rsAbiertas.getString("ESTADO_NUEVO")
                 ));
             }
 
-            // Incidencias cerradas
+            // 2. Obtener los IDs de todas las incidencias que tienen un estado 'Cerrada'
+            // Solo necesitamos el ID, no la fecha ni otros datos.
             ResultSet rsCerradas = stmt.executeQuery(
-                "SELECT INCIDENCIA, FECHA FROM HISTORIALESTADOS WHERE ESTADO_NUEVO='Cerrada'");
+                "SELECT INCIDENCIA FROM HISTORIALESTADOS WHERE ESTADO_NUEVO='Cerrada'");
+            
             while (rsCerradas.next()) {
-                cerradas.add(new HistorialEstado(
-                    rsCerradas.getInt("INCIDENCIA"),
-                    rsCerradas.getObject("FECHA", LocalDateTime.class)
-                ));
+                idsIncidenciasCerradas.add(rsCerradas.getInt("INCIDENCIA"));
             }
         }
 
-        if (abiertas.isEmpty()) {
-            System.out.println("La lista de historial abierta es nula.");
-        }
-        if (cerradas.isEmpty()) {
-            System.out.println("La lista de historial cerrada es nula.");
-        }
-        Iterator<HistorialEstado> itr= cerradas.iterator();
-        while(itr.hasNext()){
-            hist=itr.next();
-            if (abiertas.contains(hist)) {
-                abiertas.remove(hist);
-            }
-
-        }
+        // --- INICIO DEL FILTRADO: EL CAMBIO CRUCIAL ---
+        // Eliminar de la lista 'abiertas' cualquier elemento cuya ID 
+        // esté presente en el Set de IDs cerradas.
+        abiertas.removeIf(hist -> idsIncidenciasCerradas.contains(hist.getIncidenciaId()));
+        // --- FIN DEL FILTRADO ---
 
         if (abiertas.isEmpty()) {
             System.out.println("No hay incidencias pendientes.");
             return null; // No hay incidencias pendientes
         }
 
+        // 3. Ordenamos las incidencias *pendientes* por fecha para encontrar la más antigua.
         abiertas.sort(Comparator.comparing(HistorialEstado::getFecha));
-        System.out.println("Incidencia más antigua pendiente: " + abiertas.get(0).getIncidenciaId());
-        return abiertas.get(0); // La más antigua
+        
+        HistorialEstado masAntigua = abiertas.get(0);
+        
+        System.out.println("Incidencia más antigua pendiente: " + masAntigua.getIncidenciaId());
+        return masAntigua; // La más antigua
 
     } catch (SQLException e) {
         e.printStackTrace();
@@ -275,7 +273,6 @@ public HistorialEstado IncidenciaMasAntigua() {
         throw new RuntimeException(e);
     }
 }
-
 }
     
 

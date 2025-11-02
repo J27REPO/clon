@@ -198,7 +198,8 @@ public class IncidenciaDAOImpl implements IncidenciaDAO {
 
     @Override
     public Incidencia findByIncidencia(HistorialEstado id) {
-        String SQL = "SELECT * FROM INCIDENCIAS WHERE ID = ?";
+       Incidencia incidencia = new Incidencia();
+        String SQL = "SELECT ID,TITULO,CATEGORIA,FECHA_CREACION FROM INCIDENCIAS WHERE ID = ?";
         try {
             Class.forName("org.hsqldb.jdbc.JDBCDriver");
             try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
@@ -206,12 +207,15 @@ public class IncidenciaDAOImpl implements IncidenciaDAO {
                 pstmt.setInt(1, id.getIncidenciaId());
                 try (ResultSet rs = pstmt.executeQuery()) {
                     if (rs.next()) {
-                        return buildIncidenciaFromResultSet(rs);
+                        incidencia.setId(rs.getInt("ID"));
+                       incidencia.setTitulo(rs.getString("TITULO"));
+                       incidencia.setCategoria(rs.getString("CATEGORIA"));
+                       incidencia.setFechaCreacion(rs.getObject("FECHA_CREACION", LocalDateTime.class));
                     }
                 }
             } catch (SQLException e) { e.printStackTrace(); throw new RuntimeException(e); }
         } catch (ClassNotFoundException e) { e.printStackTrace(); throw new RuntimeException(e); }
-        return null; 
+        return incidencia; 
     }
 
    

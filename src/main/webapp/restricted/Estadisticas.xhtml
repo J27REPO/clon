@@ -40,52 +40,36 @@
         </h:panelGrid>
     </p:panel>
     
+
     <p:panel header="#{msgs.estadisticaIncidencia}">
         <h:form>
-            <p:dataTable var="inc" 
-            value="#{BeanEstadisticas.incidenciaMasAntigua}"
-                         emptyMessage="#{msgs.estadisticaIncidenciamen}"
-                         paginator="true" rows="10"
-                         style="width: 100%;">
-                
-                <p:column headerText="ID" width="50" sortBy="#{inc.id}">
-                    <h:outputText value="#{inc.id}" />
-                </p:column>
-                
-                <p:column headerText="#{msgs.incidenciaTitulo}" sortBy="#{inc.titulo}">
-                    <h:outputText value="#{inc.titulo}" />
-                </p:column>
-                
-                <p:column headerText="#{msgs.incidenciaEstado}" width="100" sortBy="#{inc.estado}">
-                    <h:outputText value="#{inc.estado}" />
-                </p:column>
-                
-                <p:column headerText="#{msgs.incidenciaCategoria}" width="100" sortBy="#{inc.categoria}">
-                    <h:outputText value="#{inc.categoria}" />
-                </p:column>
-                
-                <p:column headerText="#{msgs.incidenciaSolicitante}" width="150" sortBy="#{inc.solicitante.apellidos}">
-                    <h:outputText value="#{inc.solicitante.nombre} #{inc.solicitante.apellidos}" />
-                </p:column>
-                
-                <p:column headerText="#{msgs.incidenciaTecnico}" width="150" sortBy="#{inc.tecnico.apellidos}">
-                    <h:outputText value="#{inc.tecnico != null ? (inc.tecnico.nombre) : 'Pendiente'}" />
-                </p:column>
-                
-                <p:column headerText="#{msgs.incidenciaFecha}" width="150" sortBy="#{inc.fechaCreacion}">
-                    <h:outputText value="#{inc.fechaCreacion}">
-                        <f:convertDateTime pattern="dd/MM/yyyy HH:mm" type="localDateTime" />
-                    </h:outputText>
-                </p:column>
-                
-                <p:column headerText="#{msgs.incidenciaAcciones}">
-                    <p:commandButton value="#{msgs.incidenciaVerDetalles}" action="#{BeanEstadisticas.redireccion}" />
-
-                </p:column>
-                
-            </p:dataTable>
+            <p:panelGrid columns="2" rendered="#{BeanEstadisticas.incidenciaMasAntigua != null}">
+                <h:outputLabel value="#{msgs.incidenciaTitulo}:" />
+                <h:outputText value="#{BeanEstadisticas.incidenciaMasAntigua.titulo}" />
+    
+                <h:outputLabel value="Fecha creación:" />
+                <h:outputText value="#{BeanEstadisticas.incidenciaMasAntigua.fechaCreacion}">
+                    <f:convertDateTime pattern="dd/MM/yyyy HH:mm" type="localDateTime"/>
+                </h:outputText>
+    
+                <h:outputLabel value="Última actualización:" />
+                <h:outputText value="#{BeanEstadisticas.historialMasAntiguo.fecha}">
+                    <f:convertDateTime pattern="dd/MM/yyyy HH:mm" type="localDateTime"/>
+                </h:outputText>
+    
+                <h:outputLabel value="Estado actual:" />
+                <h:outputText value="#{BeanEstadisticas.historialMasAntiguo.estadoNuevo}" />
+    
+                <h:outputLabel value="Categoría:" />
+                <h:outputText value="#{BeanEstadisticas.incidenciaMasAntigua.categoria}" />
+            </p:panelGrid>
+    
+            <p:commandButton value="#{msgs.incidenciaVerDetalles}" 
+                             action="#{BeanEstadisticas.redireccion}" 
+                             icon="pi pi-search" />
         </h:form>
     </p:panel>
+    
     </f:view>
 </h:body>
 </html>

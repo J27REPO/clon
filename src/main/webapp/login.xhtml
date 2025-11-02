@@ -15,7 +15,7 @@
         
             <p:messages id="messages" showDetail="false" showSummary="true" closable="true" />
             
-            <h:panelGrid columns="3" cellpadding="5" columnClasses="etiqueta, campo">
+            <h:panelGrid columns="2" cellpadding="5" columnClasses="etiqueta, campo">
             
                 <h:outputLabel for="dni" value="DNI:" />
                 <p:inputText id="dni"
@@ -23,7 +23,7 @@
                 required="true"
                 requiredMessage="#{msgs.listadoUsuariosDNIObligatorio}">
                 <f:validateRegex pattern="[0-9]{8}[A-Za-z]"
-                    validatorMessage="#{msgs.listadoUsuariosDNIInvalido}" />
+                    validatorMessage="DNi no valido" />
    </p:inputText>
 
    

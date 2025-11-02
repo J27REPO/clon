@@ -61,7 +61,7 @@
 
         <!-- Panel para mostrar la contraseña generada -->
         <p:outputPanel id="panelPassword" autoUpdate="true" style="display:block">
-            <h:outputText value="Contraseña generada: " style="font-weight:bold;" />
+            <h:outputText value="#{msgs.crearUsuarioGenerado}: " style="font-weight:bold;" />
             <h:outputText value="#{BeanUsuarios.usuario.password}" style="color:blue;" />
             <p:commandButton value="#{msgs.listadoUsuariosContinuar}" 
             action="#{BeanUsuarios.limpiar}"

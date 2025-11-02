@@ -12,4 +12,5 @@ public interface UsuarioDAO {
     Optional<Usuario> getUsuarioLogin(Usuario loginUsuario);
     Usuario findTecnicoConMenosIncidencias();
     Usuario findByDni(String dni);
+    List<Usuario> getTecnicos();
 }

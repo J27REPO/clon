@@ -20,5 +20,7 @@ public interface IncidenciaDAO {
 
    
     List<Incidencia> findBySolicitanteDni(String solicitanteDni);
+    void update(Incidencia incidencia);
+    
     
 }

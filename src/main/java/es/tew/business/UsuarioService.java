@@ -9,4 +9,5 @@ public interface UsuarioService {
     int saveUsuario(Usuario Usuario);
     boolean UsuarioExiste(Usuario usuario);
     String generarcontraseña();
+    List<Usuario> getTecnicos();
 }

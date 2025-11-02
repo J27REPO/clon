@@ -134,6 +134,33 @@ public class IncidenciaDAOImpl implements IncidenciaDAO {
         } catch (ClassNotFoundException e) { e.printStackTrace(); throw new RuntimeException(e); }
         return incidencias;
     }
+    @Override
+    public void update(Incidencia incidencia) {
+        String SQL = "UPDATE INCIDENCIAS SET TECNICO = ? WHERE ID = ?";
+        
+        try {
+            Class.forName("org.hsqldb.jdbc.JDBCDriver");
+            try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
+                 PreparedStatement pstmt = con.prepareStatement(SQL)) {
+                
+                if (incidencia.getTecnico() != null) {
+                    pstmt.setString(1, incidencia.getTecnico().getDni());
+                } else {
+                    pstmt.setNull(1, java.sql.Types.VARCHAR); // Si se desasigna
+                }
+                pstmt.setInt(2, incidencia.getId());
+                
+                pstmt.executeUpdate();
+
+            } catch (SQLException e) {
+                e.printStackTrace();
+                throw new RuntimeException(e);
+            }
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
+    }
 
     
     private Incidencia buildIncidenciaFromResultSet(ResultSet rs) throws SQLException {

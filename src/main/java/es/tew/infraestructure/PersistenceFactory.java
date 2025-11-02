@@ -1,4 +1,6 @@
 package es.tew.infraestructure;
+import es.tew.persistence.ComentarioDAO;
+import es.tew.persistence.ComentarioDAOImpl;
 import es.tew.persistence.HistorialEstadoDAO;
 import es.tew.persistence.HistorialEstadoDAOImpl;
 import es.tew.persistence.IncidenciaDAO;
@@ -18,6 +20,8 @@ public static IncidenciaDAO getIncidenciaDAO() {
     public static HistorialEstadoDAO getHistorialEstadosDAO() {
         return new HistorialEstadoDAOImpl();
     }
-
+    public static ComentarioDAO getComentarioDAO() {
+        return new ComentarioDAOImpl();
+    }
     
 }

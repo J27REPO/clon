@@ -89,7 +89,11 @@ public class IncidenciaServiceImpl implements IncidenciaService {
         
         return incidenciaGuardada;
     }
-    
+    @Override
+    public void updateIncidencia(Incidencia incidencia) throws Exception {
+
+        incidenciaDAO.update(incidencia);
+    }
  
     private void hydrateIncidencia(Incidencia inc) {
         

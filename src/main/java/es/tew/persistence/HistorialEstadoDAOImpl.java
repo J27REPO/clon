@@ -3,6 +3,9 @@ package es.tew.persistence;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.sql.DriverManager;
 
 import java.sql.Connection;
@@ -65,6 +68,42 @@ public class HistorialEstadoDAOImpl implements HistorialEstadoDAO {
             throw new RuntimeException(e);
         }
         return null;
+    }
+    @Override
+    public List<HistorialEstado> findByIncidenciaId(long incidenciaId) {
+        String SQL = "SELECT * FROM HISTORIALESTADOS " +
+                     "WHERE INCIDENCIA = ? " +
+                     "ORDER BY FECHA ASC";
+        
+        List<HistorialEstado> historial = new ArrayList<>();
+
+        try {
+            Class.forName("org.hsqldb.jdbc.JDBCDriver");
+            try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
+                 PreparedStatement pstmt = con.prepareStatement(SQL)) {
+                 
+                pstmt.setLong(1, incidenciaId);
+                
+                try (ResultSet rs = pstmt.executeQuery()) {
+                    while (rs.next()) {
+                        HistorialEstado h = new HistorialEstado();
+                        h.setId(rs.getInt("ID"));
+                        h.setIncidenciaId(rs.getInt("INCIDENCIA"));
+                        h.setFecha(rs.getObject("FECHA", LocalDateTime.class));
+                        h.setEstadoAnterior(rs.getString("ESTADO_ANTERIOR"));
+                        h.setEstadoNuevo(rs.getString("ESTADO_NUEVO"));
+                        historial.add(h);
+                    }
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+                throw new RuntimeException(e);
+            }
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
+        return historial;
     }
     }
     

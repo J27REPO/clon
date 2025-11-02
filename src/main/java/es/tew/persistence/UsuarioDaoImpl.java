@@ -203,6 +203,35 @@ public class UsuarioDAOImpl implements UsuarioDAO{
         }
         return null;  
     }
+
+    @Override
+    public List<Usuario> getTecnicos() {
+        String SQL = "SELECT DNI, ROL, NOMBRE, APELLIDOS FROM USUARIOS WHERE ROL = 'Tecnico'";
+        List<Usuario> tecnicos = new ArrayList<>();
+        try {
+            Class.forName("org.hsqldb.jdbc.JDBCDriver");
+            try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
+                 Statement stmt = con.createStatement();
+                 ResultSet rs = stmt.executeQuery(SQL)) {
+                 
+                while (rs.next()) {
+                    Usuario u = new Usuario();
+                    u.setDni(rs.getString("DNI"));
+                    u.setRol(rs.getString("ROL"));
+                    u.setNombre(rs.getString("NOMBRE"));
+                    u.setApellidos(rs.getString("APELLIDOS"));
+                    tecnicos.add(u);
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+                throw new RuntimeException(e);
+            }
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
+        return tecnicos;
+    }
     }
 
     

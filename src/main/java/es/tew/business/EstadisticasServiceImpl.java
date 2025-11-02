@@ -5,6 +5,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
+
 import es.tew.infraestructure.PersistenceFactory;
 import es.tew.model.HistorialEstado;
 
@@ -32,11 +34,11 @@ public class EstadisticasServiceImpl implements EstadisticasService {
         Iterator<HistorialEstado> itA = a.iterator();
     
         while (itH.hasNext() && itA.hasNext()) {
-            Timestamp timeh = itH.next().getFecha(); // Fecha de cierre
-            Timestamp timea = itA.next().getFecha(); // Fecha de apertura
+            LocalDateTime timeh = itH.next().getFecha(); // Fecha de cierre
+            LocalDateTime timea = itA.next().getFecha(); // Fecha de apertura
     
             if (timeh != null && timea != null) {
-                long diferencia = timeh.getTime() - timea.getTime(); // Diferencia en milisegundos
+                long diferencia = java.sql.Timestamp.valueOf(timeh).getTime() - java.sql.Timestamp.valueOf(timea).getTime();
                 totalTiempo += diferencia;
                 contador++;
             }

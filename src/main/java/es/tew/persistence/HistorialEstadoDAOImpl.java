@@ -4,13 +4,14 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.sql.DriverManager;
-
+import java.security.Timestamp;
 import java.sql.Connection;
 
 import es.tew.model.HistorialEstado;
@@ -150,7 +151,7 @@ public List<HistorialEstado> HistorialEstadoCerrada() {
                 List<HistorialEstado> Historial = new ArrayList<>();
                 
                 while (rs.next()) {
-                    Historial.add(new HistorialEstado(rs.getInt("INCIDENCIA"), rs.getTimestamp("FECHA")) );           
+                    Historial.add(new HistorialEstado(rs.getInt("INCIDENCIA"), rs.getObject("FECHA",LocalDateTime.class)) );           
                 }
                 return Historial;
 
@@ -182,7 +183,7 @@ public List<HistorialEstado> HistorialEstadoAbierta_C(List<HistorialEstado> h) {
                 ResultSet rs = pstmt.executeQuery();
 
                 if (rs.next()) {  // Hay que mover rs.next() para leer datos
-                    Historial.add(new HistorialEstado(rs.getInt("INCIDENCIA"), rs.getTimestamp("FECHA")));
+                    Historial.add(new HistorialEstado(rs.getInt("INCIDENCIA"), rs.getObject("FECHA",LocalDateTime.class)));
                 }
             } catch (SQLException e) {
                 e.printStackTrace();

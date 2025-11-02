@@ -2,13 +2,14 @@ package es.tew.model;
 
 import java.io.Serializable;
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 
 public class Incidencia implements Serializable {
     private int id;
     private String titulo;
     private String descripcion;
-    private Timestamp fechaCreacion;
+    private LocalDateTime fechaCreacion;
     private String categoria;
     private Usuario solicitante;
     private Usuario tecnico;
@@ -34,10 +35,10 @@ public class Incidencia implements Serializable {
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
     }
-    public Timestamp getFechaCreacion() {
+    public LocalDateTime getFechaCreacion() {
         return fechaCreacion;
     }
-    public void setFechaCreacion(Timestamp fechaCreacion) {
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
         this.fechaCreacion = fechaCreacion;
     }
     public String getCategoria() {

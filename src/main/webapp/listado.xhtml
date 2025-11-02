@@ -9,6 +9,7 @@
 </h:head>
 
 <h:body>
+    <f:view locale="#{settings.locale}">
     <p:growl id="growl" showDetail="true" sticky="false" life="3000"/>
 
     <h:form>
@@ -64,5 +65,6 @@
             </p:dataTable>
         </h:form>
     </p:panel>
+    </f:view>
 </h:body>
 </html>

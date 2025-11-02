@@ -12,6 +12,7 @@
 </h:head>
 
 <h:body>
+    <f:view locale="#{settings.locale}">
     <h:form id="formCrear">
         <ui:include src="#{BeanLogin.isAdmin() ? '/templates/menu_admin.xhtml' : 
                           BeanLogin.isTecnico() ? '/templates/menu_tecnico.xhtml' : 
@@ -61,5 +62,6 @@
                       style="margin-left: 10px;"/>
         </p:panel>
     </h:form>
+</f:view>
 </h:body>
 </html>

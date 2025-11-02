@@ -8,6 +8,7 @@
         <title>#{msgs.listadoUsuarios_subtitulo}</title>
     </h:head>
     <h:body>
+        <f:view locale="#{settings.locale}">
     <!-- Menú dinámico según rol -->
     <h:form>
         <ui:include src="#{BeanLogin.isAdmin() ? '/templates/menu_admin.xhtml' : 
@@ -42,5 +43,6 @@
             </p:dataTable>
         </h:form>
     </p:panel>
+        </f:view>
 </h:body>
 </html>

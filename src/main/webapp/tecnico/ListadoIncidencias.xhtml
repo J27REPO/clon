@@ -1,0 +1,51 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    template="../templates/menuTecnico.xhtml">
+
+<ui:define name="subtitle">#{msgs.incidenciasTitulo}</ui:define>
+
+<ui:define name="cuerpo">
+
+    <p:growl id="growl" showDetail="true" sticky="false" life="3000"/>
+
+
+    <p:panel header="#{msgs.incidenciasTitulo}">
+        <h:form>
+            <p:dataTable var="inc" 
+                         value="#{BeanIncidencias.listaIncidencias}" 
+                         emptyMessage="#{msgs.estadisticaIncidenciamen}"
+                         paginator="true" rows="10"
+                         style="width: 100%;">
+                
+                <p:column headerText="#{msgs.incidenciaTitulo}" sortBy="#{inc.titulo}">
+                    <h:outputText value="#{inc.titulo}" />
+                </p:column>
+
+                <p:column headerText="#{msgs.incidenciaFecha}" width="150" sortBy="#{inc.fechaCreacion}">
+                    <h:outputText value="#{inc.fechaCreacion}">
+                        <f:convertDateTime pattern="dd/MM/yyyy HH:mm" type="localDateTime" />
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="#{msgs.incidenciaEstado}" width="100" sortBy="#{inc.estado}">
+                    <h:outputText value="#{inc.estado}" />
+                </p:column>
+
+                
+ 
+                
+                <p:column headerText="#{msgs.incidenciaAcciones}">
+                    <h:link outcome="detalleUsuario" value="#{msgs.incidenciaVerDetalles}">
+                        <f:param name="id" value="#{inc.id}" />
+                    </h:link>
+                </p:column>
+                
+            </p:dataTable>
+        </h:form>
+    </p:panel>
+</ui:define>
+
+</ui:composition>

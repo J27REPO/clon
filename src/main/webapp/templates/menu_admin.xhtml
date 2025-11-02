@@ -24,13 +24,17 @@
 
         <p:menuitem value="#{msgs.CerrarSesion}" 
                     action="#{BeanLogin.logout}" 
-                    icon="pi pi-sign-out" />
+                    icon="pi pi-sign-out"
+                    immediate="true" />
 
         <f:facet name="options">
             <h:commandLink value="#{msgs.enlaceIdiomaES}" 
-                           actionListener="#{settings.setSpanish}" />
+                           actionListener="#{settings.setSpanish}"
+                           immediate="true" />
+                           
             <h:commandLink value="#{msgs.enlaceIdiomaEN}" 
-                           actionListener="#{settings.setEnglish}" />
+                           actionListener="#{settings.setEnglish}"
+                           immediate="true" />
         </f:facet>
 
     </p:menubar>

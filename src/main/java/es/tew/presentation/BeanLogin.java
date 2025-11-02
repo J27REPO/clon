@@ -61,6 +61,7 @@ public class BeanLogin implements Serializable {
         try {
             Map<String, Object> session = FacesContext.getCurrentInstance().getExternalContext().getSessionMap();
             session.remove("LOGGEDIN_USER");
+            iniciaUser();
             return "exitoLogout";
         } catch (Exception e) {
             return "error";

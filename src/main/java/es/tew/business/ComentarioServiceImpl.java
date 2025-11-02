@@ -14,7 +14,14 @@ public class ComentarioServiceImpl implements ComentarioService {
 
     @Override
     public void save(Comentario comentario) throws Exception {
-        
+        if (comentario == null) {
+            throw new Exception("El comentario no puede ser nulo");
+            
+        }
+        if (comentario.getIncidenciaId() <= 0) {
+            throw new Exception("El ID de la incidencia no es válido");
+            
+        }
         comentarioDAO.save(comentario);
     }
 

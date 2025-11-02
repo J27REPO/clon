@@ -16,7 +16,7 @@
         <from-view-id>/login.xhtml</from-view-id>
         <navigation-case>
             <from-outcome>exito</from-outcome>
-            <to-view-id>/listado.xhtml</to-view-id>
+            <to-view-id>/restricted/listado.xhtml</to-view-id>
             <redirect/>
         </navigation-case>
         <navigation-case>
@@ -35,26 +35,26 @@
     </navigation-rule>
     
     <navigation-rule>
-        <from-view-id>/listado.xhtml</from-view-id>
+        <from-view-id>/restricted/listado.xhtml</from-view-id>
         
         <navigation-case>
             <from-outcome>detalleIncidencia</from-outcome>
-            <to-view-id>/detalle.xhtml</to-view-id>
+            <to-view-id>/restricted/detalle.xhtml</to-view-id>
         </navigation-case>
         
         <navigation-case>
             <from-outcome>crearIncidencia</from-outcome>
-            <to-view-id>/crearIncidencia.xhtml</to-view-id>
+            <to-view-id>/restricted/crearIncidencia.xhtml</to-view-id>
         </navigation-case>
         
         </navigation-rule>
 
     <navigation-rule>
-        <from-view-id>/crearIncidencia.xhtml</from-view-id>
+        <from-view-id>/restricted/crearIncidencia.xhtml</from-view-id>
         
         <navigation-case>
             <from-outcome>exitoCreacion</from-outcome>
-            <to-view-id>/listado.xhtml</to-view-id>
+            <to-view-id>/restricted/listado.xhtml</to-view-id>
             <redirect/>
         </navigation-case>
     </navigation-rule>
@@ -65,24 +65,24 @@
 
         <navigation-case>
             <from-outcome>Usuario</from-outcome>
-            <to-view-id>/listado.xhtml</to-view-id>
+            <to-view-id>/restricted/listado.xhtml</to-view-id>
         </navigation-case>
         <navigation-case>
             <from-outcome>Tecnico</from-outcome>
-            <to-view-id>/listado.xhtml</to-view-id>
+            <to-view-id>/restricted/listado.xhtml</to-view-id>
         </navigation-case>
         <navigation-case>
             <from-outcome>Administrador</from-outcome>
-            <to-view-id>/listado.xhtml</to-view-id>
+            <to-view-id>/restricted/listado.xhtml</to-view-id>
         </navigation-case>
     </navigation-rule>
 
         <navigation-rule>
-        <from-view-id>/crearUsuario.xhtml</from-view-id>
+        <from-view-id>/restricted/crearUsuario.xhtml</from-view-id>
 
         <navigation-case>
             <from-outcome>limpiar</from-outcome>
-            <to-view-id>/listadoUsuarios.xhtml</to-view-id>
+            <to-view-id>/restricted/listadoUsuarios.xhtml</to-view-id>
         </navigation-case>
     </navigation-rule>
 

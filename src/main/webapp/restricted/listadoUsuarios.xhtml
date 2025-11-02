@@ -8,33 +8,34 @@
         <title>#{msgs.listadoUsuarios_subtitulo}</title>
     </h:head>
     <h:body>
-        <f:view locale="#{settings.locale}">
-    <!-- Menú dinámico según rol -->
     <h:form>
         <ui:include src="#{BeanLogin.isAdmin() ? '/templates/menu_admin.xhtml' : 
         BeanLogin.isTecnico() ? '/templates/menu_tecnico.xhtml' : 
-                  '/templates/menu_usuario.xhtml'}" />
+           
+       '/templates/menu_usuario.xhtml'}" />
     </h:form>
 
-    <!-- Panel de listado de usuarios -->
     <p:panel header="#{msgs.listadoUsuarios_subtitulo}">
         <h:form>
             <p:dataTable var="usr" 
                          value="#{BeanUsuarios.usuarios}"
                          emptyMessage="#{msgs.listadoUsuariosemtyMessage}"
-                         paginator="true" rows="10"
+ 
+                        paginator="true" rows="10"
                          style="width: 100%;">
 
                 <p:column headerText="DNI" width="120" sortBy="#{usr.dni}">
                     <h:outputText value="#{usr.dni}" />
-                </p:column>
+        
+        </p:column>
 
                 <p:column headerText="#{msgs.listadoUsuariosNombre}" sortBy="#{usr.nombre}">
                     <h:outputText value="#{usr.nombre}" />
                 </p:column>
 
                 <p:column headerText="#{msgs.listadoUsuariosApellidos}" sortBy="#{usr.apellidos}">
-                    <h:outputText value="#{usr.apellidos}" />
+                  
+  <h:outputText value="#{usr.apellidos}" />
                 </p:column>
 
                 <p:column headerText="#{msgs.listadoUsuariosRol}" width="120" sortBy="#{usr.rol}">
@@ -42,7 +43,7 @@
                 </p:column>
             </p:dataTable>
         </h:form>
-    </p:panel>
-        </f:view>
+   
+ </p:panel>
 </h:body>
 </html>

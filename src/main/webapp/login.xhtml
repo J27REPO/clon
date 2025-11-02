@@ -21,7 +21,7 @@
                 <p:inputText id="dni"
                              value="#{BeanLogin.user.dni}"
                              required="true"
-                             requiredMessage="El DNI es obligatorio">
+                             requiredMessage="#{msgs.listadoUsuariosDNIObligatorio}">
                     <f:validateRegex pattern="^\d{8}[A-Za-z]$" />
                 </p:inputText>
             
@@ -29,7 +29,7 @@
                 <p:password id="password"
                              value="#{BeanLogin.user.password}"
                              required="true"
-                             requiredMessage="La contraseña es obligatoria"
+                             requiredMessage="#{msgs.login_contrasenaObligatoria}"
                              feedback="false" />
             
             </h:panelGrid>

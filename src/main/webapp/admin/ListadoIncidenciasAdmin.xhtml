@@ -30,7 +30,7 @@
                 </p:column>
                 
                 <p:column headerText="Fecha de la ultima actualizacion" width="150" sortBy="#{inc.fechaCreacion}">
-                    <h:outputText value="#{inc.fechaCreacion}">
+                    <h:outputText value="#{BeanIncidencias.obtenerHistorialPorIncidencia(inc.id)}">
                         <f:convertDateTime pattern="dd/MM/yyyy HH:mm" type="localDateTime" />
                     </h:outputText>
                 </p:column>

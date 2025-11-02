@@ -42,5 +42,11 @@ public class HistorialEstadoServiceImpl implements HistorialEstadoService {
             throw new Exception("Error al guardar el historial: " + e.getMessage());
         }
     }
+
+    @Override
+    public HistorialEstado findLatestEstadoByIncidenciaIdInt(int id) {
+
+        return PersistenceFactory.getHistorialEstadosDAO().findLatestEstadoByIncidenciaIdInt(id);
+    }
     
 }

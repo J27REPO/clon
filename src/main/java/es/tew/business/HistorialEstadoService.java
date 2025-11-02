@@ -7,6 +7,6 @@ public interface HistorialEstadoService {
     
     List<HistorialEstado> findByIncidenciaId(long incidenciaId) throws Exception;
     void save(HistorialEstado historial) throws Exception;
-    
+    HistorialEstado findLatestEstadoByIncidenciaIdInt(int id);
  
 }

@@ -21,4 +21,6 @@ public interface HistorialEstadoDAO {
     List<HistorialEstado> HistorialEstadoAbierta_C(List<HistorialEstado> h);
     HashMap<String, Integer> contarIncidenciasEstado();
     HistorialEstado IncidenciaMasAntigua();
+
+    HistorialEstado findLatestEstadoByIncidenciaIdInt(int incidenciaId);
 }

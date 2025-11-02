@@ -273,6 +273,37 @@ public HistorialEstado IncidenciaMasAntigua() {
         throw new RuntimeException(e);
     }
 }
-}
-    
 
+@Override
+public HistorialEstado findLatestEstadoByIncidenciaIdInt(int incidenciaId) {
+    HistorialEstado HistorialEstado = new HistorialEstado();
+    String SQL = "SELECT FECHA FROM HISTORIALESTADOS " +
+                 "WHERE INCIDENCIA = ? " +
+                 "ORDER BY FECHA DESC " +
+                 "LIMIT 1";
+    
+    try {
+        Class.forName("org.hsqldb.jdbc.JDBCDriver");
+        try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
+             PreparedStatement pstmt = con.prepareStatement(SQL)) {
+             
+            pstmt.setLong(1, incidenciaId);
+            
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                     HistorialEstado.setFecha(rs.getObject("FECHA", LocalDateTime.class));
+                     return HistorialEstado;
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
+    } catch (ClassNotFoundException e) {
+        e.printStackTrace();
+        throw new RuntimeException(e);
+    }
+    return null;
+}
+
+}

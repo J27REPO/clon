@@ -1,24 +1,29 @@
 package es.tew.presentation;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
-import java.util.ArrayList; 
+import java.util.ArrayList;
 
+import es.tew.business.EstadisticasService;
+import es.tew.business.HistorialEstadoService;
 import es.tew.business.IncidenciaService;
-import es.tew.infraestructure.ServiceFactory; 
+import es.tew.infraestructure.ServiceFactory;
+import es.tew.model.HistorialEstado;
 import es.tew.model.Incidencia;
 import es.tew.model.Usuario;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 @Named("BeanIncidencias")
 @jakarta.faces.view.ViewScoped
 public class BeanIncidencias implements Serializable {
-
+    private final HistorialEstadoService historialService = ServiceFactory.getHistorialEstadoService();
     private static final long serialVersionUID = 1L;
     private IncidenciaService incidenciaService;
     private Incidencia nuevaIncidencia;    
@@ -45,7 +50,10 @@ public class BeanIncidencias implements Serializable {
         }
     }
 
- 
+    public LocalDateTime obtenerHistorialPorIncidencia(int incidenciaId) {
+        return historialService.findLatestEstadoByIncidenciaIdInt(incidenciaId).getFecha();
+    }
+
     public String guardarIncidencia() {
         try {
             Usuario solicitante = getSessionUser();

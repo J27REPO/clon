@@ -17,6 +17,7 @@ import jakarta.inject.Named;
 @SessionScoped
 public class BeanLogin implements Serializable {
 
+    
     private final LoginService userService = ServiceFactory.getLoginService();
     private Usuario user = new Usuario();
 

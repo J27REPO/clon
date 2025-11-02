@@ -53,7 +53,10 @@ public class BeanEstadisticas implements Serializable{
     e.printStackTrace();
 }
         }
-    
+        public String redireccion() {
+            return "detalle.xhtml?id=" + incidenciaMasAntigua.getId() + "&faces-redirect=true";
+        }
+        
 
     public EstadisticasService getEstadisticasService() {
         return estadisticasService;

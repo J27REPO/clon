@@ -224,7 +224,7 @@ public HistorialEstado IncidenciaMasAntigua() {
 
             // Incidencias abiertas
             ResultSet rsAbiertas = stmt.executeQuery(
-                "SELECT INCIDENCIA, FECHA FROM HISTORIALESTADOS WHERE ESTADO_NUEVO='Abierto'");
+                "SELECT INCIDENCIA, FECHA FROM HISTORIALESTADOS WHERE ESTADO_NUEVO='Abierta'");
             while (rsAbiertas.next()) {
                 abiertas.add(new HistorialEstado(
                     rsAbiertas.getInt("INCIDENCIA"),

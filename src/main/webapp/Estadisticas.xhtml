@@ -5,7 +5,7 @@
       xmlns:ui="jakarta.faces.facelets">
 
 <h:head>
-    <title>Gestión de Incidencias - Listado</title>
+    <title></title>
 </h:head>
 
 <h:body>
@@ -78,9 +78,8 @@
                 </p:column>
                 
                 <p:column headerText="Acciones">
-                    <h:link outcome="detalle" value="Ver Detalle">
-                        <f:param name="id" value="#{inc.id}" />
-                    </h:link>
+                    <p:commandButton value="Ver detalle" action="#{BeanEstadisticas.redireccion}" />
+
                 </p:column>
                 
             </p:dataTable>

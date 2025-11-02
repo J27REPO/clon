@@ -12,11 +12,35 @@ public class HistorialEstadoServiceImpl implements HistorialEstadoService {
     @Override
     public List<HistorialEstado> findByIncidenciaId(long incidenciaId) throws Exception {
         
-        return historialDAO.findByIncidenciaId(incidenciaId);
+        if (incidenciaId <= 0) {
+            throw new Exception("El ID de la incidencia no es válido");
+        }
+        
+        try {
+            return historialDAO.findByIncidenciaId(incidenciaId);
+        } catch (Exception e) {
+            throw new Exception("Error al recuperar el historial: " + e.getMessage());
+        }
     }
+    
     @Override
     public void save(HistorialEstado historial) throws Exception {
-        historialDAO.save(historial);
+        
+        if (historial == null) {
+            throw new Exception("El objeto historial no puede ser nulo");
+        }
+        if (historial.getIncidenciaId() <= 0) {
+            throw new Exception("El ID de la incidencia en el historial no es válido");
+        }
+        if (historial.getEstadoNuevo() == null || historial.getEstadoNuevo().trim().isEmpty()) {
+            throw new Exception("El estado nuevo no puede estar vacío");
+        }
+        
+        try {
+            historialDAO.save(historial);
+        } catch (Exception e) {
+            throw new Exception("Error al guardar el historial: " + e.getMessage());
+        }
     }
     
 }

@@ -7,8 +7,8 @@ import es.tew.model.Incidencia;
 
 public interface EstadisticasService {
     
-public HashMap<String,Integer> contIncidenciasPorEstado(); 
-public Map<String,Integer> contIncidenciasPorCategoria(); 
-public String tiempoMedioResolucion();
-public Incidencia IncidenciaMasAntigua();
+public HashMap<String,Integer> contIncidenciasPorEstado() throws Exception; 
+public Map<String,Integer> contIncidenciasPorCategoria() throws Exception; 
+public String tiempoMedioResolucion() throws Exception;
+public Incidencia IncidenciaMasAntigua() throws Exception;
 }

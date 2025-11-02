@@ -88,7 +88,9 @@
                     </p:column>
                  </p:dataTable>
                  <p:separator/>
-                 <p:panel header="Añadir Comentario" style="margin-top: 15px;">
+                 
+                 <p:panel header="Añadir Comentario" style="margin-top: 15px;"
+                          rendered="#{BeanLogin.isLogged()}">
                      <h:panelGrid columns="1" style="width: 100%;">
                          <p:inputTextarea value="#{BeanDetalle.nuevoComentario.texto}" rows="3" style="width: 98%" placeholder="Escribe tu comentario aquí..." required="true" requiredMessage="El comentario no puede estar vacío"/>
                          <p:commandButton value="Publicar Comentario" action="#{BeanDetalle.addComentario}" update="detalleForm" icon="pi pi-comment"/>
@@ -109,7 +111,7 @@
                     <p:column headerText="Estado Nuevo">
                         <h:outputText value="#{hist.estadoNuevo}" style="font-weight: bold;"/>
                     </p:column>
-                    </p:dataTable>
+                 </p:dataTable>
             </p:tab>
         </p:tabView>
         

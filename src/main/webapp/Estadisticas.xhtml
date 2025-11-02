@@ -5,7 +5,7 @@
       xmlns:ui="jakarta.faces.facelets">
 
 <h:head>
-    <title></title>
+    <title>#{msgs.estadisticasTitulo}</title>
 </h:head>
 
 <h:body>
@@ -17,33 +17,33 @@
                           '/templates/menu_usuario.xhtml'}" />
     </h:form>
 
-    <p:panel header="Estadísticas de Incidencias">
+    <p:panel header="#{msgs.estadisticasTitulo}">
         <h:panelGrid columns="1" cellpadding="8">
     
             <!-- Estados de incidencias -->
-            <h:outputText value="Estados: 
-                Abiertas: #{BeanEstadisticas.numAbiertas}, 
-                En progreso: #{BeanEstadisticas.numProgreso}, 
-                Pendiente de usuario: #{BeanEstadisticas.numPendiente}, 
-                Cerradas: #{BeanEstadisticas.numCerradas}" />
+            <h:outputText value="#{msgs.estadisticasEsados}: 
+                #{msgs.estadisticaAbierto}: #{BeanEstadisticas.numAbiertas}, 
+                #{msgs.estadisticaEnProgreso}: #{BeanEstadisticas.numProgreso}, 
+                #{msgs.estadisticaPendiente}: #{BeanEstadisticas.numPendiente}, 
+                #{msgs.estadisticaCerrado}: #{BeanEstadisticas.numCerradas}" />
     
             <!-- Tipos de incidencias -->
-            <h:outputText value="Tipos: 
-                Internet: #{BeanEstadisticas.numInternet}, 
-                Telefonía: #{BeanEstadisticas.numTelefonia}, 
-                Ordenador: #{BeanEstadisticas.numOrdenador}" />
+            <h:outputText value="#{msgs.estadisticasTipo}: 
+                #{msgs.estadisticasInternet}: #{BeanEstadisticas.numInternet}, 
+                #{msgs.estadisticasTelefonia}: #{BeanEstadisticas.numTelefonia}, 
+                #{msgs.estadisticasOrdenador}: #{BeanEstadisticas.numOrdenador}" />
     
             <!-- Tiempo medio -->
-            <h:outputText value="Tiempo medio de resolución: #{BeanEstadisticas.tiempoMedio}" />
+            <h:outputText value="#{msgs.estadisticaTiempo}: #{BeanEstadisticas.tiempoMedio}" />
 
         </h:panelGrid>
     </p:panel>
     
-    <p:panel header="Listado de Incidencias">
+    <p:panel header="#{msgs.estadisticaIncidencia}">
         <h:form>
             <p:dataTable var="inc" 
             value="#{BeanEstadisticas.incidenciaMasAntigua}"
-                         emptyMessage="No hay incidencias que mostrar"
+                         emptyMessage="#{msgs.estadisticaIncidenciamen}"
                          paginator="true" rows="10"
                          style="width: 100%;">
                 
@@ -51,34 +51,34 @@
                     <h:outputText value="#{inc.id}" />
                 </p:column>
                 
-                <p:column headerText="Título" sortBy="#{inc.titulo}">
+                <p:column headerText="#{msgs.incidenciaTitulo}" sortBy="#{inc.titulo}">
                     <h:outputText value="#{inc.titulo}" />
                 </p:column>
                 
-                <p:column headerText="Estado" width="100" sortBy="#{inc.estado}">
+                <p:column headerText="#{msgs.incidenciaEstado}" width="100" sortBy="#{inc.estado}">
                     <h:outputText value="#{inc.estado}" />
                 </p:column>
                 
-                <p:column headerText="Categoría" width="100" sortBy="#{inc.categoria}">
+                <p:column headerText="#{msgs.incidenciaCategoria}" width="100" sortBy="#{inc.categoria}">
                     <h:outputText value="#{inc.categoria}" />
                 </p:column>
                 
-                <p:column headerText="Solicitante" width="150" sortBy="#{inc.solicitante.apellidos}">
+                <p:column headerText="#{msgs.incidenciaSolicitante}" width="150" sortBy="#{inc.solicitante.apellidos}">
                     <h:outputText value="#{inc.solicitante.nombre} #{inc.solicitante.apellidos}" />
                 </p:column>
                 
-                <p:column headerText="Técnico Asignado" width="150" sortBy="#{inc.tecnico.apellidos}">
+                <p:column headerText="#{msgs.incidenciaTecnico}" width="150" sortBy="#{inc.tecnico.apellidos}">
                     <h:outputText value="#{inc.tecnico != null ? (inc.tecnico.nombre) : 'Pendiente'}" />
                 </p:column>
                 
-                <p:column headerText="Fecha Creación" width="150" sortBy="#{inc.fechaCreacion}">
+                <p:column headerText="#{msgs.incidenciaFecha}" width="150" sortBy="#{inc.fechaCreacion}">
                     <h:outputText value="#{inc.fechaCreacion}">
                         <f:convertDateTime pattern="dd/MM/yyyy HH:mm" type="localDateTime" />
                     </h:outputText>
                 </p:column>
                 
                 <p:column headerText="Acciones">
-                    <p:commandButton value="Ver detalle" action="#{BeanEstadisticas.redireccion}" />
+                    <p:commandButton value="#{msgs.incidenciaVerDetalles}" action="#{BeanEstadisticas.redireccion}" />
 
                 </p:column>
                 

@@ -24,6 +24,7 @@ public class BeanIncidencias implements Serializable {
     private Incidencia nuevaIncidencia;    
     private List<Incidencia> listaIncidencias;
 
+    
 
     @PostConstruct
     public void init() {

@@ -44,13 +44,13 @@
         
         <navigation-case>
             <from-outcome>crearIncidencia</from-outcome>
-            <to-view-id>/restricted/crearIncidencia.xhtml</to-view-id>
+            <to-view-id>/usuario/.xhtml</to-view-id>
         </navigation-case>
         
         </navigation-rule>
 
     <navigation-rule>
-        <from-view-id>/restricted/crearIncidencia.xhtml</from-view-id>
+        <from-view-id>/usuario/crearIncidencia.xhtml</from-view-id>
         
         <navigation-case>
             <from-outcome>exitoCreacion</from-outcome>

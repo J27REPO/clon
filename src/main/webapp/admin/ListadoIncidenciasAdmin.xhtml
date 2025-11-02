@@ -1,0 +1,68 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <title>#{msgs.incidenciasTitulo}</title>
+</h:head>
+
+<h:body>
+    <f:view locale="#{settings.locale}">
+    <p:growl id="growl" showDetail="true" sticky="false" life="3000"/>
+
+    <h:form>
+        <ui:include src="#{BeanLogin.isAdmin() ? '/templates/menu_admin.xhtml' : 
+                          BeanLogin.isTecnico() ? '/templates/menu_tecnico.xhtml' : 
+                          '/templates/menu_usuario.xhtml'}" />
+    </h:form>
+
+    <p:panel header="#{msgs.incidenciasTitulo}">
+        <h:form>
+            <p:dataTable var="inc" 
+                         value="#{BeanIncidencias.listaIncidencias}" 
+                         emptyMessage="#{msgs.estadisticaIncidenciamen}"
+                         paginator="true" rows="10"
+                         style="width: 100%;">
+                
+                <p:column headerText="ID" width="50" sortBy="#{inc.id}">
+                    <h:outputText value="#{inc.id}" />
+                </p:column>
+                
+                <p:column headerText="#{msgs.incidenciaTitulo}" sortBy="#{inc.titulo}">
+                    <h:outputText value="#{inc.titulo}" />
+                </p:column>
+
+                <p:column headerText="Fecha Creacion" width="150" sortBy="#{inc.fechaCreacion}">
+                    <h:outputText value="#{inc.fechaCreacion}">
+                        <f:convertDateTime pattern="dd/MM/yyyy HH:mm" type="localDateTime" />
+                    </h:outputText>
+                </p:column>
+                
+                <p:column headerText="Fecha de la ultima actualizacion" width="150" sortBy="#{inc.fechaCreacion}">
+                    <h:outputText value="#{inc.fechaCreacion}">
+                        <f:convertDateTime pattern="dd/MM/yyyy HH:mm" type="localDateTime" />
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="#{msgs.incidenciaEstado}" width="100" sortBy="#{inc.estado}">
+                    <h:outputText value="#{inc.estado}" />
+                </p:column>
+
+                <p:column headerText="#{msgs.incidenciaCategoria}" width="100" sortBy="#{inc.categoria}">
+                    <h:outputText value="#{inc.categoria}" />
+                </p:column>
+
+                <p:column headerText="#{msgs.incidenciaAcciones}">
+                    <h:link outcome="detalle" value="#{msgs.incidenciaVerDetalles}">
+                        <f:param name="id" value="#{inc.id}" />
+                    </h:link>
+                </p:column>
+                
+            </p:dataTable>
+        </h:form>
+    </p:panel>
+    </f:view>
+</h:body>
+</html>

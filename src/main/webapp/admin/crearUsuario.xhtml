@@ -50,14 +50,18 @@
             <div style="margin-top: 15px;">
                 <p:commandButton value="#{msgs.listadoUsuariosCrear}" 
     action="#{BeanUsuarios.salva}"
-    update="panelPassword" 
+    update="panelPassword msgs" 
     icon="pi pi-check" 
     style="margin-right: 10px;" 
  />
 
-
-                <p:button value="#{msgs.listadoUsuariosCancelar}" outcome="/listado.xhtml" icon="pi pi-times"
-                    styleClass="ui-button-secondary" />
+ <p:commandButton value="#{msgs.listadoUsuariosCancelar}" 
+ action="#{BeanUsuarios.limpiar2}"
+ update="formCrearUsuario panelPassword" 
+ process="@this" 
+ immediate="true" 
+ icon="pi pi-times"
+ styleClass="ui-button-secondary" />
             </div>
         </p:panel>
 

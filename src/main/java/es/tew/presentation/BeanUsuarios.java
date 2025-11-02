@@ -2,16 +2,19 @@ package es.tew.presentation;
 
 import java.io.Serializable;
 import java.util.List;
+import java.util.ResourceBundle;
 
 import es.tew.business.UsuarioService;
 import es.tew.infraestructure.ServiceFactory;
 import es.tew.model.Usuario;
 import jakarta.annotation.PostConstruct;
-import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Named;
 
 @Named("BeanUsuarios")
-@SessionScoped
+@ViewScoped
 public class BeanUsuarios implements Serializable{
 
  private final UsuarioService UsuarioService = ServiceFactory.getUsuarioService();
@@ -45,6 +48,13 @@ public String salva() {
     try {
 
         if (UsuarioService.UsuarioExiste(usuario)) {
+
+            FacesContext jsfCtx = FacesContext.getCurrentInstance();
+            ResourceBundle bundle = jsfCtx.getApplication().getResourceBundle(jsfCtx, "msgs");
+            FacesMessage msgs ;
+            msgs = new FacesMessage(FacesMessage.SEVERITY_WARN, bundle.getString("UsuarioExiste"), null);
+            jsfCtx.addMessage(null, msgs);
+            System.out.println("Usuario ya existe");
             return null;
         } else {
             usuario.setPassword(UsuarioService.generarcontraseña());
@@ -63,7 +73,11 @@ public String limpiar() {
     return "limpiar";
 
 }
+public void limpiar2() {
+    usuario=new Usuario();
 
+
+}
 
 public UsuarioService getUsuarioService() {
     return UsuarioService;

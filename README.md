@@ -24,39 +24,31 @@
 
 A continuación se presenta el mapa de navegación de la aplicación:
 
-mermaid
+````mermaid
 ---
-title: JSF Navigation Map
+title: Navigation Diagram
 ---
 stateDiagram-v2
-    [*] --> login.xhtml
-
-    %% --- LOGIN FLOW ---
-    login.xhtml --> /admin/ListadoIncidenciasAdmin.xhtml: Administrador
-    login.xhtml --> /tecnico/ListadoIncidencias.xhtml: Tecnico
-    login.xhtml --> /usuario/ListadoIncidencias.xhtml: Usuario
+    login.xhtml --> admin/ListadoIncidenciasAdmin.xhtml: Administrador
+    login.xhtml --> tecnico/ListadoIncidencias.xhtml: Tecnico
+    login.xhtml --> usuario/ListadoIncidencias.xhtml: Usuario
     login.xhtml --> login.xhtml: errorLogin
 
-    %% --- LOGOUT (GLOBAL) ---
-    state "Cualquier vista (*)" as any
-    any --> login.xhtml: exitoLogout
+    admin/crearUsuario.xhtml --> admin/listadoUsuarios.xhtml: limpiar
+    admin/ListadoIncidenciasAdmin.xhtml --> admin/detalle.xhtml: detalle
+    admin/Estadisticas.xhtml --> admin/detalle.xhtml: redireccion
 
-    %% --- ADMIN FLOW ---
-    /admin/crearUsuario.xhtml --> /admin/listadoUsuarios.xhtml: limpiar
-    /admin/ListadoIncidenciasAdmin.xhtml --> /admin/detalle.xhtml: detalle
-    /admin/Estadisticas.xhtml --> /admin/detalle.xhtml: redireccion
+    tecnico/ListadoIncidencias.xhtml --> tecnico/detalleTecnico.xhtml: detalleUsuario
+    tecnico/detalleTecnico.xhtml --> tecnico/ListadoIncidencias.xhtml: volverListadoTecnico
 
-    %% --- TECNICO FLOW ---
-    /tecnico/ListadoIncidencias.xhtml --> /tecnico/detalleTecnico.xhtml: detalleUsuario
-    /tecnico/detalleTecnico.xhtml --> /tecnico/ListadoIncidencias.xhtml: volverListadoTecnico
+    usuario/crearIncidencia.xhtml --> usuario/ListadoIncidencias.xhtml: exitoCreacion
+    usuario/crearIncidencia.xhtml --> usuario/ListadoIncidencias.xhtml: ListadoIncidencias
+    usuario/ListadoIncidencias.xhtml --> usuario/detalleUsuario.xhtml: detalleUsuario
+    usuario/ListadoIncidencias.xhtml --> usuario/crearIncidencia.xhtml: crearIncidencia
+    usuario/detalleUsuario.xhtml --> usuario/ListadoIncidencias.xhtml: volverListadoUsuario
 
-    %% --- USUARIO FLOW ---
-    /usuario/crearIncidencia.xhtml --> /usuario/ListadoIncidencias.xhtml: exitoCreacion
-    /usuario/crearIncidencia.xhtml --> /usuario/ListadoIncidencias.xhtml: ListadoIncidencias
-
-    /usuario/ListadoIncidencias.xhtml --> /usuario/detalleUsuario.xhtml: detalleUsuario
-    /usuario/ListadoIncidencias.xhtml --> /usuario/crearIncidencia.xhtml: crearIncidencia
-    /usuario/detalleUsuario.xhtml --> /usuario/ListadoIncidencias.xhtml: volverListadoUsuario
+    * --> login.xhtml: exitoLogout
+````
 
 ---
 

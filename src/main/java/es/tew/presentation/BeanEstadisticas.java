@@ -2,7 +2,6 @@ package es.tew.presentation;
 
 import java.io.Serializable;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import es.tew.business.EstadisticasService;
 import es.tew.infraestructure.ServiceFactory;

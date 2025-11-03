@@ -86,7 +86,7 @@ public class IncidenciaDAOImpl implements IncidenciaDAO {
 
     @Override
     public List<Incidencia> findAll() {
-        String SQL = "SELECT * FROM INCIDENCIAS";
+        String SQL = "SELECT * FROM INCIDENCIAS ORDER BY FECHA_CREACION ASC";
         List<Incidencia> incidencias = new ArrayList<>();
         try {
             Class.forName("org.hsqldb.jdbc.JDBCDriver");
@@ -103,7 +103,7 @@ public class IncidenciaDAOImpl implements IncidenciaDAO {
 
     @Override
     public List<Incidencia> findByTecnicoDni(String tecnicoDni) {
-        String SQL = "SELECT * FROM INCIDENCIAS WHERE TECNICO = ?";
+        String SQL = "SELECT * FROM INCIDENCIAS WHERE TECNICO = ? ORDER BY FECHA_CREACION ASC";
         List<Incidencia> incidencias = new ArrayList<>();
         try {
             Class.forName("org.hsqldb.jdbc.JDBCDriver");
@@ -122,7 +122,7 @@ public class IncidenciaDAOImpl implements IncidenciaDAO {
 
     @Override
     public List<Incidencia> findBySolicitanteDni(String solicitanteDni) {
-        String SQL = "SELECT * FROM INCIDENCIAS WHERE SOLICITANTE = ?";
+        String SQL = "SELECT * FROM INCIDENCIAS WHERE SOLICITANTE = ? ORDER BY FECHA_CREACION ASC";
         List<Incidencia> incidencias = new ArrayList<>();
         try {
             Class.forName("org.hsqldb.jdbc.JDBCDriver");

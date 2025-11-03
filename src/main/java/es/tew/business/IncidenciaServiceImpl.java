@@ -67,7 +67,6 @@ public class IncidenciaServiceImpl implements IncidenciaService {
             for (Incidencia inc : incidenciasPlanas) {
                 hydrateIncidencia(inc);
             }
-            
             return incidenciasPlanas;
         } catch (Exception e) {
             throw new Exception("Error al listar incidencias: " + e.getMessage());

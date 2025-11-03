@@ -47,6 +47,7 @@ public class BeanLogin implements Serializable {
             }
             
             Map<String, Object> session = FacesContext.getCurrentInstance().getExternalContext().getSessionMap();
+            fromService.get().setPassword("");
             session.put("LOGGEDIN_USER", fromService.get());
             
             iniciaUser();

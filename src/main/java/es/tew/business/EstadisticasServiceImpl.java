@@ -84,8 +84,10 @@ public Incidencia historialMasAntiguo() throws Exception {
         List<Incidencia> incidencias = PersistenceFactory.getIncidenciaDAO().findAll();
         for (int i = incidencias.size() - 1; i >= 0; i--) {
             Incidencia devolver = incidencias.get(i);
-            
-            if (!PersistenceFactory.getHistorialEstadosDAO().findLatestEstadoByIncidenciaIdInt(devolver.getId()).equals("Cerrada")) {
+            System.out.println(devolver.toString());
+            HistorialEstado temp= PersistenceFactory.getHistorialEstadosDAO().findLatestEstadoByIncidenciaIdInt(devolver.getId());
+            String estado= temp.getEstadoNuevo();
+            if (!estado.equals("Cerrada")) {
                 return devolver; 
             }
         }

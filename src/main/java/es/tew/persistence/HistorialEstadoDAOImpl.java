@@ -276,7 +276,7 @@ public HistorialEstado IncidenciaMasAntigua() {
 @Override
 public HistorialEstado findLatestEstadoByIncidenciaIdInt(int incidenciaId) {
     HistorialEstado HistorialEstado = new HistorialEstado();
-    String SQL = "SELECT FECHA FROM HISTORIALESTADOS " +
+    String SQL = "SELECT FECHA,ESTADO_NUEVO FROM HISTORIALESTADOS " +
                  "WHERE INCIDENCIA = ? " +
                  "ORDER BY FECHA DESC " +
                  "LIMIT 1";
@@ -291,6 +291,7 @@ public HistorialEstado findLatestEstadoByIncidenciaIdInt(int incidenciaId) {
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
                      HistorialEstado.setFecha(rs.getObject("FECHA", LocalDateTime.class));
+                     HistorialEstado.setEstadoNuevo(rs.getString("ESTADO_NUEVO"));
                      return HistorialEstado;
                 }
             }

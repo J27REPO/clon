@@ -92,6 +92,12 @@ public class UsuarioServiceImpl implements UsuarioService {
         } catch (Exception e) {
             throw new Exception("Error al obtener la lista de técnicos: " + e.getMessage());
         }
+        
+    }
+
+    @Override
+    public List<Usuario> findAll() throws Exception {
+        return this.getUsuarios();        
     }
     
     

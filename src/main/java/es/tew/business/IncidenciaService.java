@@ -12,4 +12,6 @@ public interface IncidenciaService {
     List<Incidencia> listarIncidenciasPorUsuario(Usuario usuario) throws Exception;
     Optional<Incidencia> findById(Long id) throws Exception;
     void updateIncidencia(Incidencia incidencia) throws Exception;
+    List<Incidencia> findFiltered(String dniEmpleado, String estado) throws Exception;
+    public List<Incidencia> findAll() throws Exception;
 }

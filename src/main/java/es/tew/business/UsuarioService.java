@@ -10,4 +10,5 @@ public interface UsuarioService {
     boolean UsuarioExiste(Usuario usuario) throws Exception;
     String generarcontraseña();
     List<Usuario> getTecnicos() throws Exception;
+    public List<Usuario> findAll() throws Exception;
 }

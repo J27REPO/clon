@@ -174,4 +174,25 @@ public class IncidenciaServiceImpl implements IncidenciaService {
             throw new RuntimeException("Error al cargar datos adicionales para la incidencia " + inc.getId() + ": " + e.getMessage(), e);
         }
     }
+
+    @Override
+    public List<Incidencia> findFiltered(String dniEmpleado, String estado) throws Exception {
+        List<Incidencia> incidenciasPlanas = incidenciaDAO.findFiltered(dniEmpleado, estado);
+        
+        for (Incidencia inc : incidenciasPlanas) {
+            hydrateIncidencia(inc);
+        }
+        
+        return incidenciasPlanas;
+    }
+
+    @Override
+    public List<Incidencia> findAll() throws Exception {
+        // TODO Auto-generated method stub
+        List<Incidencia> incidenciasPlanas = incidenciaDAO.findAll();
+        for (Incidencia inc : incidenciasPlanas) {
+            hydrateIncidencia(inc); // Importante: Hidratamos el estado y los usuarios
+        }
+        return incidenciasPlanas;
+    }
 }

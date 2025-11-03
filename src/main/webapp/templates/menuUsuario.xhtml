@@ -1,43 +1,42 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://xmlns.jcp.org/jsf/html"
 xmlns:f="http://xmlns.jcp.org/jsf/core" xmlns:p="http://primefaces.org/ui" xmlns:ui="http://java.sun.com/jsf/facelets" >
+
 <f:view locale="#{settings.locale}">
-<h:head>
-<title>Gestioneitor - <ui:insert name="subtitle"></ui:insert></title>
-<ui:insert name="head"></ui:insert>
-</h:head>
-<h:body>
-    <f:view locale="#{settings.locale}">
-<h:form>
-    <p:menubar>
+    <h:head>
+        <title>Gestioneitor - <ui:insert name="subtitle"></ui:insert></title>
+        <ui:insert name="head"></ui:insert>
+    </h:head>
+    <h:body>
+        <h:form>
+            <p:menubar>
+        
+            <p:menuitem value="#{msgs.templateListarP}" 
+            outcome="ListadoIncidencias" 
+            icon="pi pi-list" />
+        
+            <p:menuitem value="#{msgs.CerrarSesion}" 
+            action="#{BeanLogin.logout}" 
+            icon="pi pi-sign-out" 
+            immediate="true" />
+        
+            <p:menuitem value="#{msgs.templateCrear}"
+            outcome="crearIncidencia"
+            icon="pi pi-plus" />
+        
+        
+            <f:facet name="options">
+            <h:commandLink value="#{msgs.enlaceIdiomaES}" actionListener="#{settings.setSpanish}">
+            </h:commandLink>
+            <h:commandLink value="#{msgs.enlaceIdiomaEN}" actionListener="#{settings.setEnglish}">
+            </h:commandLink>
+        
+            </f:facet>
+            </p:menubar>
+        </h:form>
+        
+        <ui:insert name="cuerpo"></ui:insert>
+        
+        </h:body>
 
-    <p:menuitem value="#{msgs.templateListarP}" 
-    outcome="ListadoIncidencias" 
-    icon="pi pi-list" />
-
-<p:menuitem value="#{msgs.CerrarSesion}" 
-    action="#{BeanLogin.logout}" 
-    icon="pi pi-sign-out" 
-    immediate="true" />
-
-<p:menuitem value="#{msgs.templateCrear}"
-    outcome="crearIncidencia"
-    icon="pi pi-plus" />
-
-
- <f:facet name="options">
-<h:commandLink value="#{msgs.enlaceIdiomaES}" actionListener="#{settings.setSpanish}">
-</h:commandLink>
-<h:commandLink value="#{msgs.enlaceIdiomaEN}" actionListener="#{settings.setEnglish}">
-</h:commandLink>
-
-</f:facet>
-    </p:menubar>
-</h:form>
-
-<ui:insert name="cuerpo"></ui:insert>
-</f:view>
-</h:body>
-</f:view>
-</html>
-
+</f:view> </html>

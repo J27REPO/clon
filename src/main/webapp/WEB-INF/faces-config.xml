@@ -19,17 +19,16 @@
             <to-view-id>/admin/ListadoIncidenciasAdmin.xhtml</to-view-id>
             <redirect/>
         </navigation-case>
-                <navigation-case>
+        <navigation-case>
             <from-outcome>Tecnico</from-outcome>
             <to-view-id>/tecnico/ListadoIncidencias.xhtml</to-view-id>
             <redirect/>
         </navigation-case>
-                <navigation-case>
+        <navigation-case>
             <from-outcome>Usuario</from-outcome>
             <to-view-id>/usuario/ListadoIncidencias.xhtml</to-view-id>
             <redirect/>
         </navigation-case>
-
         <navigation-case>
             <from-outcome>errorLogin</from-outcome>
             <to-view-id>/login.xhtml</to-view-id>
@@ -46,57 +45,78 @@
     </navigation-rule>
     
     <navigation-rule>
-        <from-view-id>/restricted/listado.xhtml</from-view-id>
-        
+        <from-view-id>/admin/crearUsuario.xhtml</from-view-id>
         <navigation-case>
-            <from-outcome>detalleIncidencia</from-outcome>
-            <to-view-id>/restricted/detalle.xhtml</to-view-id>
-        </navigation-case>
-        
-        <navigation-case>
-            <from-outcome>crearIncidencia</from-outcome>
-            <to-view-id>/usuario/.xhtml</to-view-id>
-        </navigation-case>
-        
-        </navigation-rule>
-
-    <navigation-rule>
-        <from-view-id>/usuario/crearIncidencia.xhtml</from-view-id>
-        
-        <navigation-case>
-            <from-outcome>exitoCreacion</from-outcome>
-            <to-view-id>/restricted/listado.xhtml</to-view-id>
+            <from-outcome>limpiar</from-outcome>
+            <to-view-id>/admin/listadoUsuarios.xhtml</to-view-id>
             <redirect/>
         </navigation-case>
     </navigation-rule>
 
+    <navigation-rule>
+        <from-view-id>/admin/ListadoIncidenciasAdmin.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>detalle</from-outcome>
+            <to-view-id>/admin/detalle.xhtml</to-view-id> </navigation-case>
+    </navigation-rule>
 
     <navigation-rule>
-        <from-view-id>/login.xhtml</from-view-id>
-
+        <from-view-id>/admin/Estadisticas.xhtml</from-view-id>
         <navigation-case>
-            <from-outcome>Usuario</from-outcome>
-            <to-view-id>/restricted/listado.xhtml</to-view-id>
+            <from-outcome>redireccion</from-outcome>
+            <to-view-id>/admin/detalle.xhtml</to-view-id> </navigation-case>
+    </navigation-rule>
+    
+    <navigation-rule>
+        <from-view-id>/tecnico/ListadoIncidencias.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>detalleUsuario</from-outcome>
+            <to-view-id>/tecnico/detalleTecnico.xhtml</to-view-id>
         </navigation-case>
+    </navigation-rule>
+    
+    <navigation-rule>
+        <from-view-id>/tecnico/detalleTecnico.xhtml</from-view-id>
         <navigation-case>
-            <from-outcome>Tecnico</from-outcome>
-            <to-view-id>/restricted/listado.xhtml</to-view-id>
-        </navigation-case>
-        <navigation-case>
-            <from-outcome>Administrador</from-outcome>
-            <to-view-id>/restricted/listado.xhtml</to-view-id>
+            <from-outcome>volverListadoTecnico</from-outcome>
+            <to-view-id>/tecnico/ListadoIncidencias.xhtml</to-view-id>
+            <redirect/>
         </navigation-case>
     </navigation-rule>
 
-        <navigation-rule>
-        <from-view-id>/admin/crearUsuario.xhtml</from-view-id>
-
+    <navigation-rule>
+        <from-view-id>/usuario/crearIncidencia.xhtml</from-view-id>
         <navigation-case>
-            <from-outcome>limpiar</from-outcome>
-            <to-view-id>/admin/listadoUsuarios.xhtml</to-view-id>
+            <from-outcome>exitoCreacion</from-outcome>
+            <to-view-id>/usuario/ListadoIncidencias.xhtml</to-view-id>
+            <redirect/>
         </navigation-case>
+        <navigation-case>
+            <from-outcome>ListadoIncidencias</from-outcome>
+            <to-view-id>/usuario/ListadoIncidencias.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+    </navigation-rule>
 
-
+    <navigation-rule>
+        <from-view-id>/usuario/ListadoIncidencias.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>detalleUsuario</from-outcome>
+            <to-view-id>/usuario/detalleUsuario.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>crearIncidencia</from-outcome>
+            <to-view-id>/usuario/crearIncidencia.xhtml</to-view-id>
+        </navigation-case>
+    </navigation-rule>
+    
+    <navigation-rule>
+        <from-view-id>/usuario/detalleUsuario.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>volverListadoUsuario</from-outcome>
+            <to-view-id>/usuario/ListadoIncidencias.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
     </navigation-rule>
 
 </faces-config>

@@ -16,4 +16,5 @@ public interface IncidenciaDAO {
     Map<String, Integer> incidenciasCategoria();
     void update(Incidencia incidencia);
     public Incidencia findByIncidencia(HistorialEstado he);
+    public List<Incidencia> findFiltered(String dniEmpleado, String estado);
 }

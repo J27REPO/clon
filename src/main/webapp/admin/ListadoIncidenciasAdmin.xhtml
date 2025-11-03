@@ -9,15 +9,39 @@
 
 <ui:define name="cuerpo">
 
+    <h:form id="formListado">
+        <p:panel header="#{msgs.incidenciasTitulo}">
+            
+            <p:panelGrid columns="12" layout="grid" style="margin-bottom: 20px;" 
+                         columnClasses="ui-grid-col-2, ui-grid-col-4, ui-grid-col-2, ui-grid-col-2, ui-grid-col-2">
+                
+                <h:outputLabel value="Empleado:" for="filtroEmpleado" style="font-weight: bold;"/>
+                <p:selectOneMenu id="filtroEmpleado" value="#{BeanAdminListado.filtroEmpleadoDni}" style="width: 90%;">
+                    <f:selectItem itemLabel="-- Todos los Empleados --" itemValue="#{null}" noSelectionOption="true" />
+                    <f:selectItems value="#{BeanAdminListado.listaEmpleados}" var="emp" 
+                                   itemLabel="#{emp.nombre} #{emp.apellidos}" 
+                                   itemValue="#{emp.dni}"/>
+                </p:selectOneMenu>
+                
+                <h:outputLabel value="Estado:" for="filtroEstado" style="font-weight: bold;"/>
+                <p:selectOneMenu id="filtroEstado" value="#{BeanAdminListado.filtroEstado}" style="width: 90%;">
+                    <f:selectItem itemLabel="-- Todos los Estados --" itemValue="#{null}" noSelectionOption="true" />
+                    <f:selectItems value="#{BeanAdminListado.listaEstados}"/>
+                </p:selectOneMenu>
 
-    <p:panel header="#{msgs.incidenciasTitulo}">
-        <h:form>
-            <p:dataTable var="inc" 
-                         value="#{BeanIncidencias.listaIncidencias}" 
+                <p:commandButton value="Filtrar" 
+                                 action="#{BeanAdminListado.aplicarFiltros}" 
+                                 update="tablaIncidencias"
+                                 icon="pi pi-filter"/>
+            </p:panelGrid>
+            
+            <p:dataTable id="tablaIncidencias"
+                         var="inc" 
+                         value="#{BeanAdminListado.listaIncidencias}" 
                          emptyMessage="#{msgs.estadisticaIncidenciamen}"
                          paginator="true" rows="10"
-                         style="width: 100%;">
-                
+                         style="width: 100%;"
+                         sortBy="#{inc.fechaCreacion}"  sortOrder="descending">
                 
                 <p:column headerText="#{msgs.incidenciaTitulo}" sortBy="#{inc.titulo}">
                     <h:outputText value="#{inc.titulo}" />
@@ -29,8 +53,8 @@
                     </h:outputText>
                 </p:column>
                 
-                <p:column headerText="Fecha de la ultima actualizacion" width="150" sortBy="#{inc.fechaCreacion}">
-                    <h:outputText value="#{BeanIncidencias.obtenerHistorialPorIncidencia(inc.id)}">
+                <p:column headerText="Fecha de la ultima actualizacion" width="150"> 
+                    <h:outputText value="#{BeanAdminListado.obtenerHistorialPorIncidencia(inc.id)}"> 
                         <f:convertDateTime pattern="dd/MM/yyyy HH:mm" type="localDateTime" />
                     </h:outputText>
                 </p:column>
@@ -50,8 +74,8 @@
                 </p:column>
                 
             </p:dataTable>
-        </h:form>
-    </p:panel>
+        </p:panel>
+    </h:form> 
 </ui:define>
 
 </ui:composition>

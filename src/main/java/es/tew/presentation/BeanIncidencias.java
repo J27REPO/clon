@@ -23,7 +23,10 @@ import jakarta.inject.Named;
 @Named("BeanIncidencias")
 @jakarta.faces.view.ViewScoped
 public class BeanIncidencias implements Serializable {
+    
+    // Asumo que tu interfaz de servicio y la factoría están correctas
     private final HistorialEstadoService historialService = ServiceFactory.getHistorialEstadoService();
+    
     private static final long serialVersionUID = 1L;
     private IncidenciaService incidenciaService;
     private Incidencia nuevaIncidencia;    
@@ -50,8 +53,20 @@ public class BeanIncidencias implements Serializable {
         }
     }
 
+    
     public LocalDateTime obtenerHistorialPorIncidencia(int incidenciaId) {
-        return historialService.findLatestEstadoByIncidenciaIdInt(incidenciaId).getFecha();
+        try {
+            HistorialEstado hist = historialService.findLatestEstadoByIncidenciaIdInt(incidenciaId);
+            
+            if (hist != null) {
+                return hist.getFecha();
+            }
+        
+        } catch (Exception e) {
+            System.err.println("Error obteniendo historial para ID " + incidenciaId + ": " + e.getMessage());
+        }
+        
+        return null; // Devuelve null si no hay historial o hay un error
     }
 
     public String guardarIncidencia() {
@@ -80,12 +95,13 @@ public class BeanIncidencias implements Serializable {
         }
     }
     
- 
+
     private Usuario getSessionUser() {
         Map<String, Object> session = FacesContext.getCurrentInstance().getExternalContext().getSessionMap();
         return (Usuario) session.get("LOGGEDIN_USER");
     }
 
+    // --- Getters y Setters ---
 
     public Incidencia getNuevaIncidencia() {
         return nuevaIncidencia;

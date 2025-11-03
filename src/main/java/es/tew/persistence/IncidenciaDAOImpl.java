@@ -218,5 +218,72 @@ public class IncidenciaDAOImpl implements IncidenciaDAO {
         return incidencia; 
     }
 
+
+
+    @Override
+    public List<Incidencia> findFiltered(String dniEmpleado, String estado) {
+        // TODO Auto-generated method stub
+        StringBuilder SQL = new StringBuilder("SELECT * FROM INCIDENCIAS I WHERE 1=1");
+        
+        // Usamos una lista para guardar los parámetros del PreparedStatement
+        List<Object> params = new ArrayList<>();
+        
+        // 1. Añadir filtro de Empleado (si se proporcionó)
+        if (dniEmpleado != null && !dniEmpleado.trim().isEmpty()) {
+            SQL.append(" AND (I.SOLICITANTE = ? OR I.TECNICO = ?)");
+            params.add(dniEmpleado);
+            params.add(dniEmpleado);
+        }
+        
+        // 2. Añadir filtro de Estado (si se proporcionó)
+        if (estado != null && !estado.trim().isEmpty()) {
+            // Esta subconsulta es compleja:
+            // Selecciona todas las incidencias (I.ID) donde...
+            // el último estado registrado (HE.ESTADO_NUEVO) coincida con el filtro.
+            SQL.append(" AND I.ID IN (");
+            SQL.append("   SELECT HE.INCIDENCIA FROM HISTORIALESTADOS HE");
+            SQL.append("   WHERE HE.FECHA = (SELECT MAX(H2.FECHA) FROM HISTORIALESTADOS H2 WHERE H2.INCIDENCIA = HE.INCIDENCIA)");
+            SQL.append("   AND HE.ESTADO_NUEVO = ?");
+            SQL.append(")");
+            params.add(estado);
+        }
+        
+        SQL.append(" ORDER BY I.FECHA_CREACION DESC");
+        
+        List<Incidencia> incidencias = new ArrayList<>();
+        
+        try {
+            Class.forName("org.hsqldb.jdbc.JDBCDriver");
+            try (Connection con = DriverManager.getConnection("jdbc:hsqldb:hsql://localhost/localDB", "sa", "");
+                 PreparedStatement pstmt = con.prepareStatement(SQL.toString())) {
+                
+                // 3. Asignar los parámetros dinámicos al PreparedStatement
+                int i = 1;
+                for (Object param : params) {
+                    pstmt.setObject(i++, param);
+                }
+                
+                // 4. Ejecutar consulta
+                try (ResultSet rs = pstmt.executeQuery()) {
+                    while (rs.next()) {
+                        // Reutilizamos tu método helper para construir el objeto
+                        incidencias.add(buildIncidenciaFromResultSet(rs));
+                    }
+                }
+                
+            } catch (SQLException e) { 
+                e.printStackTrace(); 
+                throw new RuntimeException(e); 
+            }
+        } catch (ClassNotFoundException e) { 
+            e.printStackTrace(); 
+            throw new RuntimeException(e); 
+        }
+        
+        return incidencias;
+    }
+        
+    
+
    
 }

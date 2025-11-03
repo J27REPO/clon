@@ -27,7 +27,8 @@ A continuación se presenta el mapa de navegación de la aplicación:
 <div style="zoom:1.5">
 
 ```mermaid
----
+
+  ---
 title: Navigation Diagram
 ---
 stateDiagram-v2
@@ -61,7 +62,7 @@ stateDiagram-v2
     %% =====================
     %% USUARIO
     %% =====================
-    usuario/ListadoIncidencias.xhtml --> usuario/detalleUsuario.xhtml: detalleUsuario
+    usuario/ListadoIncidencias.xhtml --> usuario/detalleUsuario.xhtml: verDetalles
     usuario/ListadoIncidencias.xhtml --> usuario/crearIncidencia.xhtml: crearIncidencia
     usuario/crearIncidencia.xhtml --> usuario/ListadoIncidencias.xhtml: exitoCreacion
     usuario/detalleUsuario.xhtml --> usuario/ListadoIncidencias.xhtml: volverListadoUsuario

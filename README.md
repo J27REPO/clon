@@ -24,6 +24,7 @@
 
 A continuación se presenta el mapa de navegación de la aplicación:
 
+mermaid
 ---
 title: JSF Navigation Map
 ---

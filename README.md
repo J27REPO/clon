@@ -1,6 +1,3 @@
-<p align="center">
-  <img src="/img/logo-epigijon.png" alt="EPI Gijón logo" width="200"/>
-</p>
 
 # Práctica: Tecnologías de Servidor/Tecnologías de Cliente
 
@@ -14,9 +11,9 @@
 - [Práctica 1: Tecnologías de Servidor](#práctica-1-tecnologías-de-servidor)
   - [Equipo TEW1- 12](#equipo-tew1--12)
   - [Contenido](#contenido)
-  - [Mapa de Navegación\[^1\]](#mapa-de-navegación1)
-  - [Descripción de las acciones asociadas a las transiciones de pantalla \[^2\]](#descripción-de-las-acciones-asociadas-a-las-transiciones-de-pantalla-2)
-  - [Decisiones de implementación\[^3\]](#decisiones-de-implementación3)
+  - [Mapa de Navegación](#mapa-de-navegación1)
+  - [Descripción de las acciones asociadas a las transiciones de pantalla ](#descripción-de-las-acciones-asociadas-a-las-transiciones-de-pantalla-2)
+  - [Decisiones de implementación](#decisiones-de-implementación3)
 
 ---
 

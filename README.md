@@ -31,25 +31,42 @@ A continuación se presenta el mapa de navegación de la aplicación:
 title: Navigation Diagram
 ---
 stateDiagram-v2
+    %% =====================
+    %% LOGIN FLOW
+    %% =====================
     login.xhtml --> admin/ListadoIncidenciasAdmin.xhtml: Administrador
-    login.xhtml --> tecnico/ListadoIncidencias.xhtml: Tecnico
+    login.xhtml --> tecnico/ListadoIncidencias.xhtml: Técnico
     login.xhtml --> usuario/ListadoIncidencias.xhtml: Usuario
     login.xhtml --> login.xhtml: errorLogin
-
-    admin/crearUsuario.xhtml --> admin/listadoUsuarios.xhtml: limpiar
+    
+    %% =====================
+    %% ADMINISTRADOR
+    %% =====================
     admin/ListadoIncidenciasAdmin.xhtml --> admin/detalle.xhtml: detalle
+    admin/ListadoIncidenciasAdmin.xhtml --> admin/crearUsuario.xhtml: menú
+    admin/ListadoIncidenciasAdmin.xhtml --> admin/listadoUsuarios.xhtml: menú
+    admin/ListadoIncidenciasAdmin.xhtml --> admin/Estadisticas.xhtml: menú
+    admin/crearUsuario.xhtml --> admin/listadoUsuarios.xhtml: limpiar
     admin/Estadisticas.xhtml --> admin/detalle.xhtml: redireccion
+    admin/detalle.xhtml --> admin/ListadoIncidenciasAdmin.xhtml: volverListado
+    admin/ListadoIncidenciasAdmin.xhtml --> login.xhtml: logout
 
+    %% =====================
+    %% TECNICO
+    %% =====================
     tecnico/ListadoIncidencias.xhtml --> tecnico/detalleTecnico.xhtml: detalleUsuario
     tecnico/detalleTecnico.xhtml --> tecnico/ListadoIncidencias.xhtml: volverListadoTecnico
+    tecnico/ListadoIncidencias.xhtml --> login.xhtml: logout
 
-    usuario/crearIncidencia.xhtml --> usuario/ListadoIncidencias.xhtml: exitoCreacion
-    usuario/crearIncidencia.xhtml --> usuario/ListadoIncidencias.xhtml: ListadoIncidencias
+    %% =====================
+    %% USUARIO
+    %% =====================
     usuario/ListadoIncidencias.xhtml --> usuario/detalleUsuario.xhtml: detalleUsuario
     usuario/ListadoIncidencias.xhtml --> usuario/crearIncidencia.xhtml: crearIncidencia
+    usuario/crearIncidencia.xhtml --> usuario/ListadoIncidencias.xhtml: exitoCreacion
     usuario/detalleUsuario.xhtml --> usuario/ListadoIncidencias.xhtml: volverListadoUsuario
+    usuario/ListadoIncidencias.xhtml --> login.xhtml: logout
 
-    * --> login.xhtml: exitoLogout
 
 ````
 </div>

@@ -1,169 +1,173 @@
 package es.tew.presentation;
-
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 import es.tew.business.EstadisticasService;
 import es.tew.infraestructure.ServiceFactory;
-import es.tew.model.HistorialEstado;
 import es.tew.model.Incidencia;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Named;
 
-
 @Named("BeanEstadisticas")
 @RequestScoped
 public class BeanEstadisticas implements Serializable{
 
- private final EstadisticasService estadisticasService = ServiceFactory.getEstadisticasService();
- HashMap<String,Integer> estadisticasEstados;
- Map<String,Integer> estadisticasCategorias;
- private int numAbiertas;
- private int numProgreso;
- private int numPendiente;
- private int numCerradas;
- private int numInternet;
- private int numTelefonia;
- private int numOrdenador;
- private String tiempoMedio;
- private Incidencia incidenciaMasAntigua;
- private Incidencia historialMasAntiguo;
-    @PostConstruct
-    public void init() {
-        try{
-    estadisticasCategorias=estadisticasService.contIncidenciasPorCategoria();
-    estadisticasEstados=estadisticasService.contIncidenciasPorEstado();
+private final EstadisticasService estadisticasService = ServiceFactory.getEstadisticasService();
+HashMap<String,Integer> estadisticasEstados;
+Map<String,Integer> estadisticasCategorias;
+private int numAbiertas;
+private int numProgreso;
+private int numPendiente;
+private int numCerradas;
+private int numInternet;
+private int numTelefonia;
+private int numOrdenador;
+private String tiempoMedio;
+private Incidencia incidenciaMasAntigua;
+private String estadoMasAntiguo;
 
-    numAbiertas   = estadisticasEstados.get("Abierta");
-    numProgreso   = estadisticasEstados.get("En progreso");
-    numPendiente  = estadisticasEstados.get("Pendiente de usuario");
-    numCerradas   = estadisticasEstados.get("Cerrada");    
-    numInternet   = estadisticasCategorias.get("Internet");
-    numTelefonia  = estadisticasCategorias.get("Telefonia");
-    numOrdenador  = estadisticasCategorias.get("Ordenador");    
-    tiempoMedio=estadisticasService.tiempoMedioResolucion();
-    try {
-        incidenciaMasAntigua = estadisticasService.historialMasAntiguo();
-        System.out.println("Titulo"+ getIncidenciaMasAntigua().getTitulo());
-        System.out.println("creación: " +getIncidenciaMasAntigua().getFechaCreacion());
-       // System.out.println("Ultima"+ getHistorialMasAntiguo().getFechaCreacion()); aqui iria la fecha de ultima mod
-        System.out.println("Estado"+ getHistorialMasAntiguo().getEstado());
-        System.out.println("Categoría"+ getIncidenciaMasAntigua().getCategoria());
-    } catch (NullPointerException npe) {
-        incidenciaMasAntigua = null;
-        System.err.println("No se pudo calcular la incidencia más antigua: " + npe.getMessage());
-    }
+@PostConstruct
+public void init() {
+try{
+estadisticasCategorias=estadisticasService.contIncidenciasPorCategoria();
+estadisticasEstados=estadisticasService.contIncidenciasPorEstado();
 
-} catch (Exception e) {
-    e.printStackTrace();
+numAbiertas=estadisticasEstados.get("Abierta");
+numProgreso=estadisticasEstados.get("En progreso");
+numPendiente=estadisticasEstados.get("Pendiente de usuario");
+numCerradas=estadisticasEstados.get("Cerrada");
+numInternet=estadisticasCategorias.get("Internet");
+numTelefonia=estadisticasCategorias.get("Telefonia");
+numOrdenador=estadisticasCategorias.get("Ordenador");
+tiempoMedio=estadisticasService.tiempoMedioResolucion();
+
+try{
+incidenciaMasAntigua=estadisticasService.historialMasAntiguo();
+if(incidenciaMasAntigua!=null){
+estadoMasAntiguo=estadisticasService.findLatestEstado(incidenciaMasAntigua.getId());
+System.out.println("Titulo: "+incidenciaMasAntigua.getTitulo());
+System.out.println("creación: "+incidenciaMasAntigua.getFechaCreacion());
+System.out.println("Estado: "+estadoMasAntiguo);
+System.out.println("Categoría: "+incidenciaMasAntigua.getCategoria());
+}else{
+estadoMasAntiguo="N/A";
 }
-        }
-        public String redireccion() {
-            return "detalle.xhtml?id=" + incidenciaMasAntigua.getId() + "&faces-redirect=true";
-        }
-        
+}catch(NullPointerException npe){
+incidenciaMasAntigua=null;
+estadoMasAntiguo="N/A";
+System.err.println("No se pudo calcular la incidencia más antigua: "+npe.getMessage());
+}
 
-    public EstadisticasService getEstadisticasService() {
-        return estadisticasService;
-    }
+}catch(Exception e){
+e.printStackTrace();
+}
+}
 
-    public HashMap<String, Integer> getEstadisticasEstados() {
-        return estadisticasEstados;
-    }
+public String redireccion(){
+if(incidenciaMasAntigua!=null){
+return "detalle.xhtml?id="+incidenciaMasAntigua.getId()+"&faces-redirect=true";
+}
+return null;
+}
 
-    public void setEstadisticasEstados(HashMap<String, Integer> estadisticasEstados) {
-        this.estadisticasEstados = estadisticasEstados;
-    }
+public EstadisticasService getEstadisticasService(){
+return estadisticasService;
+}
 
-    public Map<String, Integer> getEstadisticasCategorias() {
-        return estadisticasCategorias;
-    }
+public HashMap<String,Integer> getEstadisticasEstados(){
+return estadisticasEstados;
+}
 
-    public void setEstadisticasCategorias(Map<String, Integer> estadisticasCategorias) {
-        this.estadisticasCategorias = estadisticasCategorias;
-    }
+public void setEstadisticasEstados(HashMap<String,Integer> estadisticasEstados){
+this.estadisticasEstados=estadisticasEstados;
+}
 
-    public int getNumAbiertas() {
-        return numAbiertas;
-    }
+public Map<String,Integer> getEstadisticasCategorias(){
+return estadisticasCategorias;
+}
 
-    public void setNumAbiertas(int numAbiertas) {
-        this.numAbiertas = numAbiertas;
-    }
+public void setEstadisticasCategorias(Map<String,Integer> estadisticasCategorias){
+this.estadisticasCategorias=estadisticasCategorias;
+}
 
-    public int getNumProgreso() {
-        return numProgreso;
-    }
+public int getNumAbiertas(){
+return numAbiertas;
+}
 
-    public void setNumProgreso(int numProgreso) {
-        this.numProgreso = numProgreso;
-    }
+public void setNumAbiertas(int numAbiertas){
+this.numAbiertas=numAbiertas;
+}
 
-    public int getNumPendiente() {
-        return numPendiente;
-    }
+public int getNumProgreso(){
+return numProgreso;
+}
 
-    public void setNumPendiente(int numPendiente) {
-        this.numPendiente = numPendiente;
-    }
+public void setNumProgreso(int numProgreso){
+this.numProgreso=numProgreso;
+}
 
-    public int getNumCerradas() {
-        return numCerradas;
-    }
+public int getNumPendiente(){
+return numPendiente;
+}
 
-    public void setNumCerradas(int numCerradas) {
-        this.numCerradas = numCerradas;
-    }
+public void setNumPendiente(int numPendiente){
+this.numPendiente=numPendiente;
+}
 
-    public int getNumInternet() {
-        return numInternet;
-    }
+public int getNumCerradas(){
+return numCerradas;
+}
 
-    public void setNumInternet(int numInternet) {
-        this.numInternet = numInternet;
-    }
+public void setNumCerradas(int numCerradas){
+this.numCerradas=numCerradas;
+}
 
-    public int getNumTelefonia() {
-        return numTelefonia;
-    }
+public int getNumInternet(){
+return numInternet;
+}
 
-    public void setNumTelefonia(int numTelefonia) {
-        this.numTelefonia = numTelefonia;
-    }
+public void setNumInternet(int numInternet){
+this.numInternet=numInternet;
+}
 
-    public int getNumOrdenador() {
-        return numOrdenador;
-    }
+public int getNumTelefonia(){
+return numTelefonia;
+}
 
-    public void setNumOrdenador(int numOrdenador) {
-        this.numOrdenador = numOrdenador;
-    }
+public void setNumTelefonia(int numTelefonia){
+this.numTelefonia=numTelefonia;
+}
 
-    public String getTiempoMedio() {
-        return tiempoMedio;
-    }
+public int getNumOrdenador(){
+return numOrdenador;
+}
 
-    public void setTiempoMedio(String tiempoMedio) {
-        this.tiempoMedio = tiempoMedio;
-    }
+public void setNumOrdenador(int numOrdenador){
+this.numOrdenador=numOrdenador;
+}
 
-    public Incidencia getIncidenciaMasAntigua() {
-        return incidenciaMasAntigua;
-    }
+public String getTiempoMedio(){
+return tiempoMedio;
+}
 
-    public void setIncidenciaMasAntigua(Incidencia incidenciaMasAntigua) {
-        this.incidenciaMasAntigua = incidenciaMasAntigua;
-    }
-    public Incidencia getHistorialMasAntiguo() {
-        return historialMasAntiguo;
-    }
-    public void setHistorialMasAntiguo(Incidencia historialMasAntiguo) {
-        this.historialMasAntiguo = historialMasAntiguo;
-    }
+public void setTiempoMedio(String tiempoMedio){
+this.tiempoMedio=tiempoMedio;
+}
 
+public Incidencia getIncidenciaMasAntigua(){
+return incidenciaMasAntigua;
+}
 
+public void setIncidenciaMasAntigua(Incidencia incidenciaMasAntigua){
+this.incidenciaMasAntigua=incidenciaMasAntigua;
+}
 
+public String getEstadoMasAntiguo(){
+return estadoMasAntiguo;
+}
 
-
+public void setEstadoMasAntiguo(String estadoMasAntiguo){
+this.estadoMasAntiguo=estadoMasAntiguo;
+}
 }

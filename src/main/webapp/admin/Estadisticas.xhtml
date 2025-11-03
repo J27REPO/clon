@@ -1,64 +1,58 @@
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
-    xmlns:h="http://java.sun.com/jsf/html"
-    xmlns:f="http://java.sun.com/jsf/core"
-    xmlns:ui="http://java.sun.com/jsf/facelets"
-    xmlns:p="http://primefaces.org/ui"
-    template="/templates/menuAdmin.xhtml">
+xmlns:h="http://java.sun.com/jsf/html"
+xmlns:f="http://java.sun.com/jsf/core"
+xmlns:ui="http://java.sun.com/jsf/facelets"
+xmlns:p="http://primefaces.org/ui"
+template="/templates/menuAdmin.xhtml">
 
-    <ui:define name="subtitle">#{msgs.estadisticasTitulo}</ui:define>
+<ui:define name="subtitle">#{msgs.estadisticasTitulo}</ui:define>
 
-<ui:define name="cuerpo"> 
-    <p:growl id="growl" showDetail="true" sticky="false" life="3000"/>
+<ui:define name="cuerpo">
+<p:growl id="growl" showDetail="true" sticky="false" life="3000"/>
 
-    <p:panel header="#{msgs.estadisticasTitulo}">
-        <h:panelGrid columns="1" cellpadding="8">
-    
-            <!-- Estados de incidencias -->
-            <h:outputText value="#{msgs.estadisticasEsados}: 
-                #{msgs.estadisticaAbierto}: #{BeanEstadisticas.numAbiertas}, 
-                #{msgs.estadisticaEnProgreso}: #{BeanEstadisticas.numProgreso}, 
-                #{msgs.estadisticaPendiente}: #{BeanEstadisticas.numPendiente}, 
-                #{msgs.estadisticaCerrado}: #{BeanEstadisticas.numCerradas}" />
-    
-            <!-- Tipos de incidencias -->
-            <h:outputText value="#{msgs.estadisticasTipo}: 
-                #{msgs.estadisticasInternet}: #{BeanEstadisticas.numInternet}, 
-                #{msgs.estadisticasTelefonia}: #{BeanEstadisticas.numTelefonia}, 
-                #{msgs.estadisticasOrdenador}: #{BeanEstadisticas.numOrdenador}" />
-    
-            <!-- Tiempo medio -->
-            <h:outputText value="#{msgs.estadisticaTiempo}: #{BeanEstadisticas.tiempoMedio}" />
+<p:panel header="#{msgs.estadisticasTitulo}">
+<h:panelGrid columns="1" cellpadding="8">
 
-        </h:panelGrid>
-    </p:panel>
-    
+<h:outputText value="#{msgs.estadisticasEsados}: 
+#{msgs.estadisticaAbierto}: #{BeanEstadisticas.numAbiertas}, 
+#{msgs.estadisticaEnProgreso}: #{BeanEstadisticas.numProgreso}, 
+#{msgs.estadisticaPendiente}: #{BeanEstadisticas.numPendiente}, 
+#{msgs.estadisticaCerrado}: #{BeanEstadisticas.numCerradas}" />
 
-    <p:panel header="#{msgs.estadisticaIncidencia}">
-        <h:form>
-            <p:panelGrid columns="2" rendered="#{BeanEstadisticas.incidenciaMasAntigua != null}">
-                <h:outputLabel value="#{msgs.incidenciaTitulo}:" />
-                <h:outputText value="#{BeanEstadisticas.incidenciaMasAntigua.titulo}" />
-    
-                <h:outputLabel value="Fecha creación:" />
-                <h:outputText value="#{BeanEstadisticas.incidenciaMasAntigua.fechaCreacion}">
-                    <f:convertDateTime pattern="dd/MM/yyyy HH:mm" type="localDateTime"/>
-                </h:outputText>
-    
-                
-    
-                <h:outputLabel value="Estado actual:" />
-                <h:outputText value="#{BeanEstadisticas.historialMasAntiguo.estadoNuevo}" />
-    
-                <h:outputLabel value="Categoría:" />
-                <h:outputText value="#{BeanEstadisticas.incidenciaMasAntigua.categoria}" />
-            </p:panelGrid>
-    
-            <p:commandButton value="#{msgs.incidenciaVerDetalles}" 
-                             action="#{BeanEstadisticas.redireccion}" 
-                             icon="pi pi-search" />
-        </h:form>
-    </p:panel>
-    
+<h:outputText value="#{msgs.estadisticasTipo}: 
+#{msgs.estadisticasInternet}: #{BeanEstadisticas.numInternet}, 
+#{msgs.estadisticasTelefonia}: #{BeanEstadisticas.numTelefonia}, 
+#{msgs.estadisticasOrdenador}: #{BeanEstadisticas.numOrdenador}" />
+
+<h:outputText value="#{msgs.estadisticaTiempo}: #{BeanEstadisticas.tiempoMedio}" />
+
+</h:panelGrid>
+</p:panel>
+
+<p:panel header="#{msgs.estadisticaIncidencia}">
+<h:form>
+<p:panelGrid columns="2" rendered="#{BeanEstadisticas.incidenciaMasAntigua != null}">
+<h:outputLabel value="#{msgs.incidenciaTitulo}:" />
+<h:outputText value="#{BeanEstadisticas.incidenciaMasAntigua.titulo}" />
+
+<h:outputLabel value="Fecha creación:" />
+<h:outputText value="#{BeanEstadisticas.incidenciaMasAntigua.fechaCreacion}">
+<f:convertDateTime pattern="dd/MM/yyyy HH:mm" type="localDateTime"/>
+</h:outputText>
+
+<h:outputLabel value="Estado actual:" />
+<h:outputText value="#{BeanEstadisticas.estadoMasAntiguo}" />
+
+<h:outputLabel value="Categoría:" />
+<h:outputText value="#{BeanEstadisticas.incidenciaMasAntigua.categoria}" />
+</p:panelGrid>
+
+<h:outputText value="No hay incidencias pendientes o abiertas." rendered="#{BeanEstadisticas.incidenciaMasAntigua == null}" />
+
+<p:commandButton value="#{msgs.incidenciaVerDetalles}" action="#{BeanEstadisticas.redireccion}" icon="pi pi-search" rendered="#{BeanEstadisticas.incidenciaMasAntigua != null}" />
+</h:form>
+</p:panel>
+
 </ui:define>
 
 </ui:composition>

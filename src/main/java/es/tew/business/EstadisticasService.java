@@ -13,5 +13,6 @@ public HashMap<String,Integer> contIncidenciasPorEstado() throws Exception;
 public Map<String,Integer> contIncidenciasPorCategoria() throws Exception; 
 public String tiempoMedioResolucion() throws Exception;
 Incidencia incidenciaPorHistorial(HistorialEstado historial) throws Exception;
-Incidencia historialMasAntiguo() throws Exception;
+public Incidencia historialMasAntiguo() throws Exception;
+public String findLatestEstado(int incidenciaId);
 }

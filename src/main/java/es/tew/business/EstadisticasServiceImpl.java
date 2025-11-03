@@ -10,9 +10,12 @@ import java.time.LocalDateTime;
 import es.tew.infraestructure.PersistenceFactory;
 import es.tew.model.HistorialEstado;
 import es.tew.model.Incidencia;
+import es.tew.persistence.HistorialEstadoDAO;
+import es.tew.persistence.IncidenciaDAO;
 
 public class EstadisticasServiceImpl implements EstadisticasService {
-
+private final HistorialEstadoDAO historialEstadoDAO = PersistenceFactory.getHistorialEstadosDAO();
+    private final IncidenciaDAO incidenciaDAO = PersistenceFactory.getIncidenciaDAO();
     @Override
     public HashMap<String, Integer> contIncidenciasPorEstado() throws Exception {
         try {
@@ -78,25 +81,20 @@ public class EstadisticasServiceImpl implements EstadisticasService {
         }
     }
 
-   @Override
-public Incidencia historialMasAntiguo() throws Exception {
-    try {
-        List<Incidencia> incidencias = PersistenceFactory.getIncidenciaDAO().findAll();
-        for (int i = incidencias.size() - 1; i >= 0; i--) {
-            Incidencia devolver = incidencias.get(i);
-            System.out.println(devolver.toString());
-            HistorialEstado temp= PersistenceFactory.getHistorialEstadosDAO().findLatestEstadoByIncidenciaIdInt(devolver.getId());
-            String estado= temp.getEstadoNuevo();
-            if (!estado.equals("Cerrada")) {
-                return devolver; 
-            }
+    @Override
+    public Incidencia historialMasAntiguo() {
+        HistorialEstado historialMasAntiguo = historialEstadoDAO.IncidenciaMasAntigua();
+        
+        if (historialMasAntiguo == null || historialMasAntiguo.getIncidenciaId() == 0) {
+            return null; 
         }
-         
-    } catch (Exception e) {
-        throw new Exception("Error al obtener la incidencia: " + e.getMessage());
+        
+        return incidenciaDAO.findByIncidencia(historialMasAntiguo); 
     }
-    return null;  
-}
+    @Override
+    public String findLatestEstado(int incidenciaId) {
+        return historialEstadoDAO.findLatestEstadoByIncidenciaId((long) incidenciaId);
+    }
     
    
     @Override

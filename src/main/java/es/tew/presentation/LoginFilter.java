@@ -1,7 +1,5 @@
 package es.tew.presentation;
 import java.io.IOException;
-
-import jakarta.inject.Inject;
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.FilterConfig;
@@ -71,20 +69,16 @@ public class LoginFilter implements Filter {
         // 2. Lógica de permisos
         
         // Acceso de Administrador (puede entrar a cualquier parte)
-        if ("Administrador".equals(userRol)) {
+        if ("Administrador".equals(userRol) && requestURI.contains("/admin/")) {
             accesoPermitido = true;
         } 
         // Acceso de Técnico (puede entrar a técnico y usuario)
-        else if ("Tecnico".equals(userRol)) {
-            if (requestURI.contains("/tecnico/") || requestURI.contains("/usuario/")) {
+        else if ("Tecnico".equals(userRol) && requestURI.contains("/tecnico/")) {
                 accesoPermitido = true;
-            }
         } 
         // Acceso de Usuario normal (solo puede entrar a usuario)
-        else if ("Usuario".equals(userRol)) {
-            if (requestURI.contains("/usuario/")) {
+        else if ("Usuario".equals(userRol) && requestURI.contains("/usuario/")) {
                 accesoPermitido = true;
-            }
         }
 
         // 3. Resultado
@@ -98,6 +92,6 @@ public class LoginFilter implements Filter {
     }
     @Override
     public void destroy() {
-        // No es necesario
+
     }
 }

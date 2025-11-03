@@ -30,8 +30,6 @@ public class BeanEstadisticas implements Serializable{
  private String tiempoMedio;
  private Incidencia incidenciaMasAntigua;
  private HistorialEstado historialMasAntiguo;
- private List<Incidencia>incidencias;
- private List<HistorialEstado>historiales;
     @PostConstruct
     public void init() {
         try{

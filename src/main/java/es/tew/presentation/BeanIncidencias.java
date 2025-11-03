@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
 
-import es.tew.business.EstadisticasService;
 import es.tew.business.HistorialEstadoService;
 import es.tew.business.IncidenciaService;
 import es.tew.infraestructure.ServiceFactory;
@@ -17,11 +16,11 @@ import es.tew.model.Usuario;
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
-import jakarta.inject.Inject;
+import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Named;
 
 @Named("BeanIncidencias")
-@jakarta.faces.view.ViewScoped
+@ViewScoped
 public class BeanIncidencias implements Serializable {
     
     // Asumo que tu interfaz de servicio y la factoría están correctas

@@ -24,19 +24,39 @@
 
 A continuación se presenta el mapa de navegación de la aplicación:
 
-```mermaid
 ---
-title: Navigation Diagram
+title: JSF Navigation Map
 ---
 stateDiagram-v2
-    index.xhtml --> login.xhtml: iniciar sesión
-    login.xhtml --> dashboard.xhtml: éxito
-    dashboard.xhtml --> profile.xhtml: ver perfil
-    dashboard.xhtml --> settings.xhtml: configuración
-    settings.xhtml --> dashboard.xhtml: guardar cambios
-    profile.xhtml --> dashboard.xhtml: volver
-    dashboard.xhtml --> logout.xhtml: cerrar sesión
-````
+    [*] --> login.xhtml
+
+    %% --- LOGIN FLOW ---
+    login.xhtml --> /admin/ListadoIncidenciasAdmin.xhtml: Administrador
+    login.xhtml --> /tecnico/ListadoIncidencias.xhtml: Tecnico
+    login.xhtml --> /usuario/ListadoIncidencias.xhtml: Usuario
+    login.xhtml --> login.xhtml: errorLogin
+
+    %% --- LOGOUT (GLOBAL) ---
+    state "Cualquier vista (*)" as any
+    any --> login.xhtml: exitoLogout
+
+    %% --- ADMIN FLOW ---
+    /admin/crearUsuario.xhtml --> /admin/listadoUsuarios.xhtml: limpiar
+    /admin/ListadoIncidenciasAdmin.xhtml --> /admin/detalle.xhtml: detalle
+    /admin/Estadisticas.xhtml --> /admin/detalle.xhtml: redireccion
+
+    %% --- TECNICO FLOW ---
+    /tecnico/ListadoIncidencias.xhtml --> /tecnico/detalleTecnico.xhtml: detalleUsuario
+    /tecnico/detalleTecnico.xhtml --> /tecnico/ListadoIncidencias.xhtml: volverListadoTecnico
+
+    %% --- USUARIO FLOW ---
+    /usuario/crearIncidencia.xhtml --> /usuario/ListadoIncidencias.xhtml: exitoCreacion
+    /usuario/crearIncidencia.xhtml --> /usuario/ListadoIncidencias.xhtml: ListadoIncidencias
+
+    /usuario/ListadoIncidencias.xhtml --> /usuario/detalleUsuario.xhtml: detalleUsuario
+    /usuario/ListadoIncidencias.xhtml --> /usuario/crearIncidencia.xhtml: crearIncidencia
+    /usuario/detalleUsuario.xhtml --> /usuario/ListadoIncidencias.xhtml: volverListadoUsuario
+
 ---
 
 ## Descripción de las acciones asociadas a las transiciones de pantalla

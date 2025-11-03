@@ -28,7 +28,7 @@ public class BeanEstadisticas implements Serializable{
  private int numOrdenador;
  private String tiempoMedio;
  private Incidencia incidenciaMasAntigua;
- private HistorialEstado historialMasAntiguo;
+ private Incidencia historialMasAntiguo;
     @PostConstruct
     public void init() {
         try{
@@ -44,12 +44,11 @@ public class BeanEstadisticas implements Serializable{
     numOrdenador  = estadisticasCategorias.get("Ordenador");    
     tiempoMedio=estadisticasService.tiempoMedioResolucion();
     try {
-        historialMasAntiguo = estadisticasService.historialMasAntiguo();
-        incidenciaMasAntigua = estadisticasService.incidenciaPorHistorial(historialMasAntiguo);
+        incidenciaMasAntigua = estadisticasService.historialMasAntiguo();
         System.out.println("Titulo"+ getIncidenciaMasAntigua().getTitulo());
         System.out.println("creación: " +getIncidenciaMasAntigua().getFechaCreacion());
-        System.out.println("Ultima"+ getHistorialMasAntiguo().getFecha());
-        System.out.println("Estado"+ getHistorialMasAntiguo().getEstadoNuevo());
+       // System.out.println("Ultima"+ getHistorialMasAntiguo().getFechaCreacion()); aqui iria la fecha de ultima mod
+        System.out.println("Estado"+ getHistorialMasAntiguo().getEstado());
         System.out.println("Categoría"+ getIncidenciaMasAntigua().getCategoria());
     } catch (NullPointerException npe) {
         incidenciaMasAntigua = null;
@@ -156,10 +155,10 @@ public class BeanEstadisticas implements Serializable{
     public void setIncidenciaMasAntigua(Incidencia incidenciaMasAntigua) {
         this.incidenciaMasAntigua = incidenciaMasAntigua;
     }
-    public HistorialEstado getHistorialMasAntiguo() {
+    public Incidencia getHistorialMasAntiguo() {
         return historialMasAntiguo;
     }
-    public void setHistorialMasAntiguo(HistorialEstado historialMasAntiguo) {
+    public void setHistorialMasAntiguo(Incidencia historialMasAntiguo) {
         this.historialMasAntiguo = historialMasAntiguo;
     }
 

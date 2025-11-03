@@ -79,12 +79,19 @@ public class EstadisticasServiceImpl implements EstadisticasService {
     }
 
     @Override
-    public HistorialEstado historialMasAntiguo() throws Exception {
+    public Incidencia historialMasAntiguo() throws Exception {
         try {
-            return PersistenceFactory.getHistorialEstadosDAO().IncidenciaMasAntigua();
+            List<Incidencia>incidencias=PersistenceFactory.getIncidenciaDAO().findAll();
+            Iterator<Incidencia> itr=incidencias.reversed().iterator();
+            while(itr.hasNext()){
+                Incidencia devolver=itr.next();
+                if(!PersistenceFactory.getHistorialEstadosDAO().findLatestEstadoByIncidenciaIdInt(devolver.getId()).equals("Cerrada")){
+                    return devolver;
+                }
+
+            }
         } catch (Exception e) {
-            throw new Exception("Error al obtener el historial más antiguo: " + e.getMessage());
-        }
+            throw new Exception("Error al obtener la incidencia: " + e.getMessage());
     }
     
    

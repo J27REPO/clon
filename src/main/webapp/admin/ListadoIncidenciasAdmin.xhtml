@@ -15,7 +15,7 @@
             <p:panelGrid columns="12" layout="grid" style="margin-bottom: 20px;" 
                          columnClasses="ui-grid-col-2, ui-grid-col-4, ui-grid-col-2, ui-grid-col-2, ui-grid-col-2">
                 
-                <h:outputLabel value="Empleado:" for="filtroEmpleado" style="font-weight: bold;"/>
+                <h:outputLabel value="#{msgs.Empleado}:" for="filtroEmpleado" style="font-weight: bold;"/>
                 <p:selectOneMenu id="filtroEmpleado" value="#{BeanAdminListado.filtroEmpleadoDni}" style="width: 90%;">
                     <f:selectItem itemLabel="-- Todos los Empleados --" itemValue="#{null}" noSelectionOption="true" />
                     <f:selectItems value="#{BeanAdminListado.listaEmpleados}" var="emp" 
@@ -23,13 +23,13 @@
                                    itemValue="#{emp.dni}"/>
                 </p:selectOneMenu>
                 
-                <h:outputLabel value="Estado:" for="filtroEstado" style="font-weight: bold;"/>
+                <h:outputLabel value="#{msgs.incidenciaEstado}:" for="filtroEstado" style="font-weight: bold;"/>
                 <p:selectOneMenu id="filtroEstado" value="#{BeanAdminListado.filtroEstado}" style="width: 90%;">
                     <f:selectItem itemLabel="-- Todos los Estados --" itemValue="#{null}" noSelectionOption="true" />
                     <f:selectItems value="#{BeanAdminListado.listaEstados}"/>
                 </p:selectOneMenu>
 
-                <p:commandButton value="Filtrar" 
+                <p:commandButton value="#{msgs.Filtrar}" 
                                  action="#{BeanAdminListado.aplicarFiltros}" 
                                  update="tablaIncidencias"
                                  icon="pi pi-filter"/>
@@ -47,13 +47,13 @@
                     <h:outputText value="#{inc.titulo}" />
                 </p:column>
 
-                <p:column headerText="Fecha Creacion" width="150" sortBy="#{inc.fechaCreacion}">
+                <p:column headerText="#{msgs.incidenciaFecha}" width="150" sortBy="#{inc.fechaCreacion}">
                     <h:outputText value="#{inc.fechaCreacion}">
                         <f:convertDateTime pattern="dd/MM/yyyy HH:mm" type="localDateTime" />
                     </h:outputText>
                 </p:column>
                 
-                <p:column headerText="Fecha de la ultima actualizacion" width="150"> 
+                <p:column headerText="#{msgs.ListadoIncidenciasFecha}" width="150"> 
                     <h:outputText value="#{BeanAdminListado.obtenerHistorialPorIncidencia(inc.id)}"> 
                         <f:convertDateTime pattern="dd/MM/yyyy HH:mm" type="localDateTime" />
                     </h:outputText>

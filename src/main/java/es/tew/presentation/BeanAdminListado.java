@@ -3,7 +3,6 @@ package es.tew.presentation;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.ArrayList;
 import java.util.Arrays; 
 
 import es.tew.business.IncidenciaService;

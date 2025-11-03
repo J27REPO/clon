@@ -76,44 +76,121 @@ stateDiagram-v2
 
 ## Descripción de las acciones asociadas a las transiciones de pantalla
 
-1. index.xhtml → login.xhtml (iniciar sesión):
-El usuario accede a la página de inicio y selecciona la opción para iniciar sesión, redirigiéndose al formulario de autenticación.
+### Login
 
-2. login.xhtml → dashboard.xhtml (éxito):
-Tras ingresar credenciales válidas, el sistema valida al usuario y lo redirige al panel principal.
+login.xhtml → admin/ListadoIncidenciasAdmin.xhtml:
+Transición realizada tras un inicio de sesión correcto de un usuario con rol Administrador. Acción ejecutada desde el método login() del bean BeanLogin.
 
-3. dashboard.xhtml → profile.xhtml (ver perfil):
-Desde el panel principal, el usuario puede acceder a su perfil para visualizar y editar información personal.
+login.xhtml → tecnico/ListadoIncidencias.xhtml:
+Transición realizada tras un inicio de sesión correcto de un usuario con rol Técnico.
 
-4. dashboard.xhtml → settings.xhtml (configuración):
-El usuario puede acceder a la configuración de la aplicación para personalizar opciones.
+login.xhtml → usuario/ListadoIncidencias.xhtml:
+Transición realizada tras un inicio de sesión correcto de un usuario con rol Usuario.
 
-5. settings.xhtml → dashboard.xhtml (guardar cambios):
-Una vez realizadas las modificaciones en la configuración, el usuario guarda los cambios y regresa al panel principal.
+login.xhtml → login.xhtml:
+Transición que se produce cuando hay un error de autenticación (errorLogin).
 
-6. profile.xhtml → dashboard.xhtml (volver):
-Desde la página de perfil, el usuario puede regresar al panel principal.
+### Administrador
 
-7. dashboard.xhtml → logout.xhtml (cerrar sesión):
-El usuario puede cerrar sesión desde el panel principal, redirigiéndose a la página de cierre de sesión.
+ListadoIncidenciasAdmin.xhtml → detalle.xhtml:
+Enlace que permite consultar el detalle de una incidencia seleccionada.
+Acción disparada por el <h:link outcome="detalle">.
+
+ListadoIncidenciasAdmin.xhtml → crearUsuario.xhtml:
+Navegación mediante el menú lateral del template admin (<p:menuitem outcome="crearUsuario">).
+
+ListadoIncidenciasAdmin.xhtml → listadoUsuarios.xhtml:
+Navegación mediante el menú (<p:menuitem outcome="listadoUsuarios">).
+
+ListadoIncidenciasAdmin.xhtml → Estadisticas.xhtml:
+Navegación mediante el menú (<p:menuitem outcome="Estadisticas">).
+
+crearUsuario.xhtml → listadoUsuarios.xhtml:
+Acción de limpiar formulario o volver tras crear un usuario correctamente.
+Outcome definido como "limpiar" en el faces-config.xml.
+
+Estadisticas.xhtml → detalle.xhtml:
+Transición producida al seleccionar un elemento que redirige al detalle de incidencia.
+
+detalle.xhtml → ListadoIncidenciasAdmin.xhtml:
+Acción de volver al listado principal, mediante un botón con outcome "volverListado".
+
+ListadoIncidenciasAdmin.xhtml → login.xhtml:
+Acción de cerrar sesión (#{BeanLogin.logout}), definida como "exitoLogout" en faces-config.xml.
+
+### Técnico
+
+ListadoIncidencias.xhtml → detalleTecnico.xhtml:
+Enlace en el listado que permite consultar los detalles de una incidencia asignada.
+Acción disparada por <h:link outcome="detalleTecnico">.
+
+detalleTecnico.xhtml → ListadoIncidencias.xhtml:
+Botón de volver al listado de incidencias del técnico.
+
+ListadoIncidencias.xhtml → login.xhtml:
+Acción de logout desde el menú del template técnico.
+
+### Usuario
+
+ListadoIncidencias.xhtml → detalleUsuario.xhtml:
+Enlace que permite ver los detalles de una incidencia concreta del usuario.
+Acción disparada por <h:link outcome="detalleUsuario">.
+
+ListadoIncidencias.xhtml → crearIncidencia.xhtml:
+Enlace o botón que permite crear una nueva incidencia.
+
+crearIncidencia.xhtml → ListadoIncidencias.xhtml:
+Transición tras un envío exitoso del formulario de creación de incidencia (exitoCreacion).
+
+detalleUsuario.xhtml → ListadoIncidencias.xhtml:
+Botón de volver al listado principal de incidencias.
+
+ListadoIncidencias.xhtml → login.xhtml:
+Acción de cerrar sesión, mediante el menú del template usuario.
+
+
 
 ---
 ## Decisiones de implementación
 
-1. alidación de credenciales:
-Se implementó un sistema de autenticación basado en tokens para garantizar la seguridad en el inicio de sesión.
+1. Gestión de Autenticación y Sesión (CDI y JSF)
+Bean de Sesión: Se utiliza un bean de CDI (@Named("BeanLogin")) con ámbito de sesión (@SessionScoped) para gestionar el estado del usuario logueado.
 
-2. Gestión de sesiones:
-Se utilizó una librería de manejo de sesiones para mantener el estado del usuario mientras navega por la aplicación.
+Almacenamiento en Sesión HTTP: Tras un login exitoso, el objeto Usuario completo se almacena directamente en el SessionMap de FacesContext (que es una abstracción de la HttpSession) bajo la clave "LOGGEDIN_USER".
 
-3. Diseño responsivo:
-Todas las páginas se diseñaron utilizando CSS y frameworks como Bootstrap para garantizar una experiencia óptima en dispositivos móviles y de escritorio.
+Lógica de Roles en el Bean: El BeanLogin no solo gestiona el login/logout, sino que también centraliza la comprobación de roles con métodos auxiliares (isAdmin(), isTecnico(), isUsuario()). Estos métodos consultan el SessionMap para verificar el rol del usuario actual.
 
-4. Navegación dinámica:
-Se emplearon rutas dinámicas y controladores para gestionar las transiciones entre pantallas de manera eficiente.
+2. Control de Acceso y Seguridad (Servlet Filter)
+Filtrado de Peticiones: Se ha optado por un jakarta.servlet.Filter (@WebFilter) llamado LoginFilter para proteger las áreas privadas.
 
-5. Persistencia de datos:
-Los datos del usuario se almacenan en una base de datos relacional, y se accede a ellos mediante un ORM para facilitar las operaciones CRUD.
+Patrones de URL Protegidos: El filtro intercepta todas las peticiones a /admin/*, /tecnico/* y /usuario/*.
 
-6. Manejo de errores:
-Se añadieron páginas de error personalizadas para manejar casos como credenciales inválidas o errores en el servidor.
+Lógica de Autorización (RBAC):
+
+El filtro comprueba si existe el atributo "LOGGEDIN_USER" en la HttpSession. Si no existe, redirige a /login.xhtml.
+
+Si el usuario existe, se extrae su rol (.getRol()).
+
+Se implementa una lógica de permisos jerárquica:
+
+Administrador: Puede acceder a todo.
+
+Tecnico: Puede acceder a /tecnico/* y /usuario/*, pero no a /admin/*.
+
+Usuario: Solo puede acceder a /usuario/*.
+
+Cualquier intento de acceso no autorizado es redirigido a la página de login.
+
+3. Navegación (JSF Navegación Declarativa)
+Navegación basada en faces-config.xml: Todo el flujo de navegación de la aplicación se define de forma declarativa en WEB-INF/faces-config.xml usando <navigation-rule>.
+
+Outcomes Dinámicos desde el Bean: La navegación principal tras el login es dinámica. El método BeanLogin.login() devuelve un outcome (String) que coincide con el rol del usuario. faces-config.xml mapea estos outcomes ("Administrador", "Tecnico", "Usuario") a las páginas de inicio de cada rol.
+
+Redirecciones (Redirect): La mayoría de las navegaciones clave (login, logout, creación) incluyen la etiqueta <redirect/>. Esto fuerza al navegador a realizar una nueva petición GET, limpiando la URL y previniendo reenvíos de formulario.
+
+4. Internacionalización (i18n)
+Gestión de Idioma (Bean de Sesión): Se utiliza un bean de sesión (@Named("settings"), BeanSettings.java) para almacenar el Locale (idioma) seleccionado por el usuario.
+
+Cambio de Idioma: Los métodos setSpanish() y setEnglish() en BeanSettings actualizan el Locale en el ViewRoot de FacesContext.
+
+Resource Bundles: El faces-config.xml declara el resource bundle base (es.tew.Messages) bajo la variable msgs. Esto permite a JSF cargar automáticamente los ficheros .properties (ej. messages_es.properties, messages_en.properties) según el Locale almacenado en el BeanSettings.

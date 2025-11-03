@@ -24,7 +24,9 @@
 
 A continuación se presenta el mapa de navegación de la aplicación:
 
-````mermaid
+<div style="zoom:1.5">
+
+```mermaid
 ---
 title: Navigation Diagram
 ---
@@ -48,7 +50,9 @@ stateDiagram-v2
     usuario/detalleUsuario.xhtml --> usuario/ListadoIncidencias.xhtml: volverListadoUsuario
 
     * --> login.xhtml: exitoLogout
+
 ````
+</div>
 
 ---
 
